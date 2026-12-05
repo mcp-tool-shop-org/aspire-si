@@ -17,7 +17,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "a62171941986ec3e79f77afc5dd3e56034472916050d8d666c5df9f45e1b583f",
+          "hash": "9226ae39c779b53038660dd716fd76416fa67b0bd33dedb6fe5e8b51108bfd74",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -6012,6 +6012,58 @@
       "files": [
         {
           "hash": "4d1af33a2e3c480ef5d642447c3293255bd4f240fcb9367cefae0ccc6fb5394a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
@@ -6029,6 +6081,38 @@
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -6069,6 +6153,92 @@
         },
         {
           "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -6077,11 +6247,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "51a569a647b341d65be92eaee9518393fd8ecf8e52586559ac7a9dfde5656f84",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -6167,6 +6364,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/core/test_losses_comprehensive.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6208,6 +6406,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_analysis_comprehensive.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6222,6 +6421,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_analysis_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6230,6 +6430,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_config_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6239,6 +6440,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_critic_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6249,6 +6451,7 @@
             "integrations/code/data.py"
           ],
           "path": "tests/integrations/code/test_code_data.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6269,6 +6472,7 @@
             "tests/integrations/code/conftest.py"
           ],
           "path": "tests/integrations/code/test_code_data_extra.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6278,6 +6482,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_teachers_comprehensive.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6297,6 +6502,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/integrations/code/test_code_teachers_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6321,6 +6527,7 @@
             "tests/integrations/code/conftest.py"
           ],
           "path": "tests/integrations/code/test_code_trainer_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6334,6 +6541,7 @@
             "integrations/forge/image_critic.py"
           ],
           "path": "tests/integrations/forge/test_image_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6345,7 +6553,8 @@
             "integrations/forge/__init__.py",
             "integrations/forge/preload.py"
           ],
-          "path": "tests/integrations/forge/test_preload.py"
+          "path": "tests/integrations/forge/test_preload.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -6357,6 +6566,7 @@
             "integrations/forge/vision_teacher.py"
           ],
           "path": "tests/integrations/forge/test_vision_teacher.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6372,6 +6582,7 @@
             "integrations/isaac/trainer.py"
           ],
           "path": "tests/integrations/isaac/test_config.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6386,6 +6597,7 @@
             "integrations/isaac/motion_teacher.py"
           ],
           "path": "tests/integrations/isaac/test_isaac_wrapper.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6399,6 +6611,7 @@
             "integrations/isaac/motion_teacher.py"
           ],
           "path": "tests/integrations/isaac/test_motion_teacher.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6420,6 +6633,7 @@
             "integrations/isaac/trajectory_critic.py"
           ],
           "path": "tests/integrations/isaac/test_trainer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6434,6 +6648,7 @@
             "integrations/isaac/trajectory_critic.py"
           ],
           "path": "tests/integrations/isaac/test_trajectory_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6447,6 +6662,7 @@
             "aspire/perception/character.py"
           ],
           "path": "tests/perception/test_character.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6455,6 +6671,7 @@
             "aspire/perception/character.py"
           ],
           "path": "tests/perception/test_character_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6463,6 +6680,7 @@
             "aspire/perception/controlled_chaos.py"
           ],
           "path": "tests/perception/test_controlled_chaos.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6475,6 +6693,7 @@
             "aspire/perception/controlled_chaos.py"
           ],
           "path": "tests/perception/test_controlled_chaos_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6485,6 +6704,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/perception/test_empathy_evaluation.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6496,6 +6716,7 @@
             "aspire/perception/theory_of_mind.py"
           ],
           "path": "tests/perception/test_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6504,6 +6725,7 @@
             "aspire/perception/metacognition.py"
           ],
           "path": "tests/perception/test_metacognition.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6516,6 +6738,7 @@
             "aspire/perception/metacognition.py"
           ],
           "path": "tests/perception/test_metacognition_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6524,6 +6747,7 @@
             "aspire/perception/syntropy.py"
           ],
           "path": "tests/perception/test_syntropy.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6535,6 +6759,7 @@
             "aspire/perception/syntropy.py"
           ],
           "path": "tests/perception/test_syntropy_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6543,6 +6768,7 @@
             "aspire/perception/theory_of_mind.py"
           ],
           "path": "tests/perception/test_theory_of_mind.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6554,6 +6780,7 @@
             "aspire/perception/theory_of_mind.py"
           ],
           "path": "tests/perception/test_theory_of_mind_more.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6569,6 +6796,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/performance/test_dialogue_cache_performance.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6587,6 +6815,7 @@
             "examples/sft-experiment/build_equivalence.py"
           ],
           "path": "tests/test_build_equivalence.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6600,6 +6829,7 @@
             "aspire/critic/__init__.py"
           ],
           "path": "tests/test_checkpoint_safety.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6629,7 +6859,8 @@
             "aspire/__init__.py",
             "aspire/cli.py"
           ],
-          "path": "tests/test_cli.py"
+          "path": "tests/test_cli.py",
+          "pytestStyle": true
         },
         {
           "hash": "a2866fdbdeb086ff7962172ba880e8b45ece53cb7932f56c83aae5e48c40f4e3",
@@ -6640,6 +6871,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_cli_errors.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6660,6 +6892,7 @@
             "integrations/code/config.py"
           ],
           "path": "tests/test_code_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6668,6 +6901,7 @@
             "aspire/config.py"
           ],
           "path": "tests/test_config.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6681,6 +6915,7 @@
             "aspire/critic/shared.py"
           ],
           "path": "tests/test_coverage_critic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6696,6 +6931,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_coverage_dialogue.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6704,6 +6940,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/test_coverage_losses.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6721,6 +6958,7 @@
             "aspire/teachers/openai.py"
           ],
           "path": "tests/test_coverage_teachers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6733,6 +6971,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_coverage_trainer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6742,6 +6981,7 @@
             "aspire/critic/head.py"
           ],
           "path": "tests/test_critic_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6767,6 +7007,7 @@
             "examples/sft-experiment/second_planter.py"
           ],
           "path": "tests/test_critic_heads.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6781,6 +7022,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_critic_init_seed.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6792,6 +7034,7 @@
             "aspire/critic/shared.py"
           ],
           "path": "tests/test_critics.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6810,6 +7053,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_dialogue.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6826,6 +7070,7 @@
             "aspire/teachers/base.py"
           ],
           "path": "tests/test_dialogue_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6846,6 +7091,7 @@
             "examples/sft-experiment/fast_heads.py"
           ],
           "path": "tests/test_fast_heads.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6868,6 +7114,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_geometry.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6892,6 +7139,7 @@
             "aspire/judge.py"
           ],
           "path": "tests/test_judge.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6911,6 +7159,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/test_losses_combined.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6921,6 +7170,7 @@
             "aspire/losses/student.py"
           ],
           "path": "tests/test_losses_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6932,7 +7182,8 @@
           "importsFiles": [
             "examples/sft-experiment/matched_set.py"
           ],
-          "path": "tests/test_matched_set.py"
+          "path": "tests/test_matched_set.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -6971,6 +7222,7 @@
             "tests/test_coverage_teachers.py"
           ],
           "path": "tests/test_real_run_fixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -6981,7 +7233,8 @@
           "importsFiles": [
             "examples/sft-experiment/recheck.py"
           ],
-          "path": "tests/test_recheck.py"
+          "path": "tests/test_recheck.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -7025,6 +7278,7 @@
             "examples/sft-experiment/sft.py"
           ],
           "path": "tests/test_sft_experiment.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7043,6 +7297,7 @@
             "examples/sft-experiment/sft.py"
           ],
           "path": "tests/test_sft_properties.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7059,6 +7314,7 @@
             "examples/sft-experiment/skeptic_pairs.py"
           ],
           "path": "tests/test_skeptic.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7070,6 +7326,7 @@
             "examples/sft-experiment/surprisal_baseline.py"
           ],
           "path": "tests/test_surprisal_baseline.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7081,6 +7338,7 @@
             "aspire/teachers/registry.py"
           ],
           "path": "tests/test_teachers.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7090,6 +7348,7 @@
             "aspire/teachers/claude.py"
           ],
           "path": "tests/test_teachers_claude.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7099,6 +7358,7 @@
             "aspire/teachers/local.py"
           ],
           "path": "tests/test_teachers_local.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7108,6 +7368,7 @@
             "aspire/teachers/openai.py"
           ],
           "path": "tests/test_teachers_openai.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7123,6 +7384,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_trainer.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7131,6 +7393,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_trainer_edge_cases.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7140,6 +7403,7 @@
             "aspire/trainer.py"
           ],
           "path": "tests/test_trainer_unit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7148,6 +7412,7 @@
             "examples/sft-experiment/typicality.py"
           ],
           "path": "tests/test_typicality.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7156,6 +7421,7 @@
             "examples/verifier-distill/s1_nli_critic.py"
           ],
           "path": "tests/test_verifier_s1.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7175,6 +7441,7 @@
             "examples/verifier-distill/s2_interview_tag.py"
           ],
           "path": "tests/test_verifier_s2.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7214,6 +7481,7 @@
             "examples/verifier-distill/sim_guard_chain.py"
           ],
           "path": "tests/test_verifier_s2_guard_sim.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7261,6 +7529,7 @@
             "tests/test_verifier_s2_train.py"
           ],
           "path": "tests/test_verifier_s2_t0_pass.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -7283,11 +7552,13 @@
             "examples/verifier-distill/quote_rule.py"
           ],
           "path": "tests/test_verifier_s2_train.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
           "hash": "36758350f1be5ce63e1116535f2047f53138bf1dd05df8db5324d90ba0b4467a",
           "path": "tests/test_windows_compatibility.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         }
       ],
@@ -7974,9 +8245,9 @@
       "to": "integrations"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "3526218dd0ecc147ea25f5d3bc94acd7ac93cd58",
+    "commit": "2fcc1a1f840f61fd2b0e2c4955b9815980480e12",
     "tracked": 292
   },
   "landings": [
@@ -8507,7 +8778,71 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.0",
+      "version": "0.42.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.4.14",
+      "version": "7.4.14",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
   "testFiles": 85,
