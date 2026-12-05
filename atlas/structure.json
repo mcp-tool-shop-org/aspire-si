@@ -17,15 +17,15 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "cc63f903476f82de5f97c2c076f0d03d10e528c95d1ddc5adc441ec16c98e8e8",
+          "hash": "a62171941986ec3e79f77afc5dd3e56034472916050d8d666c5df9f45e1b583f",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "cf1ad38464c54f14127d46750a5763f224b286cac09ac46aafc8ebbcd993f3ff",
+          "hash": "186759944a5f149676ed74fa56af1ce15d77a355c81f2bf01149174c95598e75",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "f4b24dadbe31b1b2812396ebfd7cb7d2939ac1adaa2971a340e2ea1f70dd359d",
+          "hash": "9d7851cac1da338922b10b6e475d1206a1a7d7f069a439029cec5c3c0900b791",
           "path": ".github/workflows/release.yml"
         }
       ],
@@ -6015,11 +6015,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c0653a8ecd00aba7b66cbe7ad317735ae1fecb0139315f53a943bccef151ada1",
+          "hash": "567953e4a486782523d749e3236a571c1cafe4fa22edda135b05c42f36125264",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "94643a24381ca43296261ff90186d0de0f0a7cd94690b813d1b1bb5f13186e3c",
+          "hash": "6522714195b2642711fb540d4f07f11fcff877c137a6f579590859313acf9073",
           "path": "site/package.json"
         },
         {
@@ -7254,7 +7254,7 @@
             "test_the_trainers_own_step0_pass_is_the_same_call",
             "test_v11_freezes_still_apply_in_the_mode"
           ],
-          "hash": "741d81b53d7b62bec3f8bf0d460236feec54a16ad3d65a603665340c4e4bf2f9",
+          "hash": "3735046dafef4bc1d9d45ba185cef67817a50ec3d17713a0a8d65c979e4f7658",
           "importsFiles": [
             "examples/verifier-distill/s2_grpo_smoke.py",
             "examples/verifier-distill/s2_v11_config.py",
@@ -7976,7 +7976,7 @@
   ],
   "engine": "1.26.0",
   "generatedFrom": {
-    "commit": "78ae66688aadf1905fe46cbd1b8ee32a7574cd1f",
+    "commit": "3526218dd0ecc147ea25f5d3bc94acd7ac93cd58",
     "tracked": 292
   },
   "landings": [
