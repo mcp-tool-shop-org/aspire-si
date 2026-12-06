@@ -7,6 +7,7 @@ import json
 from collections.abc import Iterator
 from pathlib import Path
 
+from aspire import __version__ as _aspire_version
 from aspire.dialogue.generator import DialogueGenerator, GeneratedDialogue
 from aspire.teachers.base import (
     DialogueHistory,
@@ -14,6 +15,15 @@ from aspire.teachers.base import (
     EvaluationDimension,
     TeacherEvaluation,
 )
+
+# The metadata key under which the cache signature (the generation-relevant config and seed a
+# dialogue was produced under) is stored in each cache file.
+_SIGNATURE_KEY = "cache_signature"
+
+
+def _canonical_signature(signature: dict) -> str:
+    """A stable JSON string for a cache signature, so equal configs hash the same."""
+    return json.dumps(signature, sort_keys=True, default=str)
 
 
 def _evaluation_from_dict(data: dict) -> TeacherEvaluation:
@@ -74,18 +84,66 @@ class DialogueManager:
         generator: DialogueGenerator,
         cache_dir: Path | None = None,
         use_cache: bool = True,
+        seed: int | None = None,
+        cache_signature: dict | None = None,
     ):
         self.generator = generator
         self.cache_dir = cache_dir or Path("dialogue_cache")
         self.use_cache = use_cache
+        self.seed = seed
+        # Extra signature fields the caller pins (e.g. the student's configured model name, which
+        # the loaded model may not carry); merged over the values read live from the generator.
+        self._signature_overrides = dict(cache_signature or {})
 
         if use_cache:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
+    @property
+    def cache_signature(self) -> dict:
+        """The generation-relevant config a dialogue depends on, read live from the generator.
+
+        Runs that share an ``output_dir`` (and therefore a cache) must not reuse each other's
+        dialogues when any of this differs: a reused dialogue was produced by a different student,
+        teacher, turn budget, sampling setting, seed, or aspire version. Folding it into the cache
+        key means a mismatch lands on a different file (a miss that regenerates), and storing it in
+        the cache metadata lets a load reject a stale hit rather than silently trust it.
+        """
+        gen = self.generator
+        student = getattr(gen, "student_model", None)
+        student_name = None
+        if student is not None:
+            config = getattr(student, "config", None)
+            student_name = getattr(config, "name_or_path", None) or getattr(
+                student, "name_or_path", None
+            )
+        teacher = getattr(gen, "teacher", None)
+        signature = {
+            "aspire_version": _aspire_version,
+            "teacher": getattr(teacher, "name", None),
+            "student_model": student_name,
+            "max_dialogue_turns": getattr(gen, "max_turns", None),
+            "evaluate_each_turn": getattr(gen, "evaluate_each_turn", None),
+            "student_max_length": getattr(gen, "student_max_length", None),
+            "student_temperature": getattr(gen, "student_temperature", None),
+            "seed": self.seed,
+        }
+        signature.update(self._signature_overrides)
+        # The signature is persisted to and compared through JSON, so every value must be a JSON
+        # primitive. Anything else (an unset attribute, a test double) is dropped to None so it
+        # neither breaks serialization nor leaks an unstable repr into the key.
+        return {
+            key: (value if isinstance(value, (str, int, float, bool)) or value is None else None)
+            for key, value in signature.items()
+        }
+
     def _get_cache_key(self, prompt: str) -> str:
-        """Generate cache key for a prompt."""
-        # Include teacher name in key since different teachers = different dialogues
-        key_string = f"{self.generator.teacher.name}:{prompt}"
+        """Generate cache key for a prompt.
+
+        The key covers the full generation signature (student, teacher, turn budget, sampling,
+        seed, aspire version) and not just the teacher name, so two runs sharing an ``output_dir``
+        under mismatched config/seed can never collide on the same cache file.
+        """
+        key_string = f"{_canonical_signature(self.cache_signature)}:{prompt}"
         return hashlib.md5(key_string.encode()).hexdigest()
 
     def _get_cache_path(self, prompt: str) -> Path:
@@ -105,6 +163,16 @@ class DialogueManager:
             with open(cache_path) as f:
                 data = json.load(f)
 
+            # A cached entry whose stored signature differs from this run's is a mismatched
+            # dialogue (different config/seed): treat it as a miss so it regenerates rather than
+            # being silently reused. Entries without a signature predate this field and are
+            # accepted for backward compatibility.
+            cached_signature = data.get(_SIGNATURE_KEY)
+            if cached_signature is not None and _canonical_signature(
+                cached_signature
+            ) != _canonical_signature(self.cache_signature):
+                return None
+
             return _dialogue_from_dict(data)
         except (json.JSONDecodeError, KeyError):
             return None
@@ -123,6 +191,7 @@ class DialogueManager:
             "final_response": dialogue.scored_response,
             "final_evaluation": dialogue.final_evaluation.to_dict(),
             "metadata": dialogue.metadata,
+            _SIGNATURE_KEY: self.cache_signature,
             "turns": [
                 {
                     "challenge": turn.challenge.content,

@@ -191,6 +191,11 @@ class AspireTrainer:
         self.dialogue_manager = DialogueManager(
             generator=self.dialogue_generator,
             cache_dir=config.training.output_dir / "dialogue_cache",
+            # The cache is keyed on the full generation signature (seed + model name included), so
+            # a run that reuses an output_dir under a different seed/config regenerates instead of
+            # silently replaying dialogues built under the old settings.
+            seed=config.seed,
+            cache_signature={"student_model": config.student.model_name_or_path},
         )
         self.dialogue_formatter = DialogueFormatter(format_type="chat")
 
