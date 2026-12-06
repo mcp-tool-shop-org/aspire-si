@@ -115,14 +115,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-      - name: Install the project with optional extras (CPU torch)
-        # Audit the resolved dependency tree the project actually pins, including the
-        # cloud SDKs and wandb. CPU torch keeps the install small; CUDA wheels are gigabytes.
-        # Install non-editably then uninstall aspire-si so pip-audit --strict audits the full
-        # dependency graph without tripping on an unpublished editable distribution.
+      - name: Install the project with optional extras
+        # Install from PyPI (no +cpu local tag) so pip-audit --strict resolves torch
+        # against PyPI's vulnerability database cleanly, then uninstall aspire-si so
+        # the audit covers the full dependency tree without failing on local metadata.
         run: |
           python -m pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install ".[all]"
           pip uninstall -y aspire-si
           pip install pip-audit
