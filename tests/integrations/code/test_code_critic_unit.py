@@ -134,7 +134,7 @@ class TestCodeEncoder:
             pretrained_model="some/model",
         )
 
-        mock_model_cls.from_pretrained.assert_called_once_with("some/model")
+        mock_model_cls.from_pretrained.assert_called_once_with("some/model", use_safetensors=True)
         mock_tok_cls.from_pretrained.assert_called_once_with("some/model")
         assert enc.tokenizer == "tok"
         assert isinstance(enc.projection, nn.Linear)

@@ -366,6 +366,7 @@ def dialogue(
         model,
         device_map="auto",
         torch_dtype="auto",
+        use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
     )
 
     # Create teacher

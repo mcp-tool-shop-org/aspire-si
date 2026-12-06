@@ -12,6 +12,7 @@ After training, the model self-refines code using the internalized critic.
 
 from __future__ import annotations
 
+import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -114,6 +115,10 @@ class AspireCodeTrainer:
                 wandb.init(project=config.training.wandb_project)
             except ImportError:
                 self.use_wandb = False
+        else:
+            # wandb off: never import or initialise it, and make sure a stray later
+            # import can't open a run or phone home.
+            os.environ.setdefault("WANDB_MODE", "disabled")
 
     def _load_student_model(self, model_name: str):
         """Load a HuggingFace model as student."""
@@ -131,6 +136,7 @@ class AspireCodeTrainer:
                 model_name,
                 torch_dtype=torch.float16,
                 device_map="auto" if self.device == "cuda" else None,
+                use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
             )
 
             # Apply LoRA if configured

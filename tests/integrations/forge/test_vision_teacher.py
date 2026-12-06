@@ -418,6 +418,20 @@ class TestGPT4VisionTeacher:
         assert critique.prompt_adherence_score == 0
 
 
+class TestMissingCloudSDK:
+    """Without the cloud SDK, constructing a vision teacher must fail with an actionable hint."""
+
+    def test_claude_vision_requires_anthropic(self, monkeypatch):
+        monkeypatch.setattr(vt, "anthropic", None)
+        with pytest.raises(ImportError, match=r"aspire-si\[cloud\]"):
+            vt.ClaudeVisionTeacher(api_key="k")
+
+    def test_gpt_vision_requires_openai(self, monkeypatch):
+        monkeypatch.setattr(vt, "openai", None)
+        with pytest.raises(ImportError, match=r"aspire-si\[cloud\]"):
+            vt.GPT4VisionTeacher(api_key="k")
+
+
 class TestGetVisionTeacher:
     """Tests for the get_vision_teacher factory."""
 

@@ -6,7 +6,10 @@ import json
 import os
 import re
 
-import anthropic
+try:
+    import anthropic
+except ImportError:  # pragma: no cover - anthropic is an optional [cloud] extra
+    anthropic = None
 
 from aspire.errors import AspireError, missing_api_key
 from aspire.teachers.base import (
@@ -77,6 +80,12 @@ class ClaudeTeacher(BaseTeacher):
     ):
         super().__init__(name=name, description=description, **kwargs)
         self.model = model
+
+        if anthropic is None:
+            raise ClaudeTeacherError(
+                "The 'anthropic' SDK is required for ClaudeTeacher but is not installed.",
+                hint='Install the cloud extra: pip install "aspire-si[cloud]"',
+            )
 
         # Check for API key with helpful error message
         resolved_key = api_key or os.environ.get("ANTHROPIC_API_KEY")

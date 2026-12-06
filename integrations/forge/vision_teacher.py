@@ -13,8 +13,15 @@ from dataclasses import dataclass, field
 from typing import Any
 from PIL import Image
 
-import anthropic
-import openai
+try:
+    import anthropic
+except ImportError:  # pragma: no cover - anthropic is an optional [cloud] extra
+    anthropic = None
+
+try:
+    import openai
+except ImportError:  # pragma: no cover - openai is an optional [cloud] extra
+    openai = None
 
 
 @dataclass
@@ -144,6 +151,11 @@ class ClaudeVisionTeacher(BaseVisionTeacher):
     ):
         super().__init__(name="Claude Vision", **kwargs)
         self.model = model
+        if anthropic is None:
+            raise ImportError(
+                "The 'anthropic' SDK is required for ClaudeVisionTeacher but is not installed. "
+                'Install the cloud extra: pip install "aspire-si[cloud]"'
+            )
         self.client = anthropic.AsyncAnthropic(api_key=api_key)
 
     async def critique(
@@ -249,6 +261,11 @@ class GPT4VisionTeacher(BaseVisionTeacher):
     ):
         super().__init__(name="GPT-4 Vision", **kwargs)
         self.model = model
+        if openai is None:
+            raise ImportError(
+                "The 'openai' SDK is required for GPT4VisionTeacher but is not installed. "
+                'Install the cloud extra: pip install "aspire-si[cloud]"'
+            )
         self.client = openai.AsyncOpenAI(api_key=api_key)
 
     async def critique(

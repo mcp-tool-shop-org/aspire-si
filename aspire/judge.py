@@ -159,6 +159,7 @@ class Judge:
             quantization_config=quantization_config,
             device_map={"": device},
             torch_dtype=torch.bfloat16 if device != "cpu" else torch.float32,
+            use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
         )
         if adapter:
             from peft import PeftModel

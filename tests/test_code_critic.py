@@ -270,7 +270,7 @@ class TestCodeEncoder:
         )
 
         assert hasattr(encoder, "backbone")
-        mock_model_class.from_pretrained.assert_called_with("microsoft/codebert-base")
+        mock_model_class.from_pretrained.assert_called_with("microsoft/codebert-base", use_safetensors=True)
 
     @patch("transformers.AutoModel")
     @patch("transformers.AutoTokenizer")
