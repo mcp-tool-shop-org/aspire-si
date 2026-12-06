@@ -753,21 +753,22 @@
             {
               "in": "_evaluation_from_dict",
               "kind": "except",
-              "line": 26
+              "line": 36
             },
             {
               "in": "_load_from_cache",
               "kind": "except",
-              "line": 109
+              "line": 177
             },
             {
               "in": "iterate_cached",
               "kind": "except",
-              "line": 219
+              "line": 288
             }
           ],
-          "hash": "ccb6f469863fbefa9a14bc6cf49ec6c683c617022c5459ecbd081c0a6deecd7a",
+          "hash": "c50c2ebcb19241a792a745d9defeff11dae226d08227dfd51bf5b63c944b268b",
           "importsFiles": [
+            "aspire/__init__.py",
             "aspire/dialogue/generator.py",
             "aspire/teachers/base.py"
           ],
@@ -1637,25 +1638,25 @@
             {
               "in": "_build_critic",
               "kind": "raise",
-              "line": 309
+              "line": 314
             },
             {
               "in": "_init_optimizers",
               "kind": "raise",
-              "line": 349
+              "line": 354
             },
             {
               "in": "_init_optimizers",
               "kind": "raise",
-              "line": 357
+              "line": 362
             },
             {
               "in": "_write_geometry",
               "kind": "except",
-              "line": 474
+              "line": 479
             }
           ],
-          "hash": "4c3c6d8813d2bb1e358490b3baf228374001975beea0a6d6aaee4803a8f46505",
+          "hash": "87c436d88b43952fbb0707295d96a39a213f5f24c6e535116e5935e0c8c5d2f2",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1758,7 +1759,7 @@
             {
               "calls": [
                 {
-                  "line": 665,
+                  "line": 670,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
@@ -7045,8 +7046,16 @@
             "sample_dialogue_history",
             "sample_generated_dialogue"
           ],
-          "hash": "b2b72ad4cedf3fb4a07c76f4b78096fd452bfdd1ef634399ec7fe4f416c1f64c",
+          "hash": "e0512246f85882cbd944d898b7ecf3853edc3f567334a8fb7506c8974aebcf2d",
+          "importOrder": [
+            "aspire/dialogue/formatter.py",
+            "aspire/dialogue/generator.py",
+            "aspire/dialogue/manager.py",
+            "aspire/teachers/base.py",
+            "aspire/__init__.py"
+          ],
           "importsFiles": [
+            "aspire/__init__.py",
             "aspire/dialogue/formatter.py",
             "aspire/dialogue/generator.py",
             "aspire/dialogue/manager.py",
@@ -8247,7 +8256,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "2fcc1a1f840f61fd2b0e2c4955b9815980480e12",
+    "commit": "2ecbc1ac9e650dc653bd7fc5c8618c691858e328",
     "tracked": 292
   },
   "landings": [
