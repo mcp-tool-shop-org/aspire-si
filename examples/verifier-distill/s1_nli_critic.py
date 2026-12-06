@@ -204,8 +204,18 @@ def provenance(
     }
 
 
-def pick_device(core, name: str) -> str:
-    """NPU or CPU by name; "iGPU" only as an Intel GPU found by its full name. Never the RTX 5090."""
+def pick_device(core, name: str, *, allow_uncalibrated_device: bool = False) -> str:
+    """NPU or CPU by name; "iGPU" only as an Intel GPU found by its full name. Never the RTX 5090.
+
+    The Intel NPU and iGPU are not calibrated for this critic, so they fail closed: picking one
+    raises ``SystemExit`` unless ``allow_uncalibrated_device`` (the ``--allow-uncalibrated-device``
+    flag) is set. CPU is calibrated and works by default.
+    """
+    if name in ("NPU", "iGPU") and not allow_uncalibrated_device:
+        raise SystemExit(
+            f"refusing uncalibrated device {name!r}: the Intel {name} is not calibrated for this "
+            "critic; pass --allow-uncalibrated-device to run on it anyway"
+        )
     if name in ("NPU", "CPU"):
         if name not in core.available_devices:
             raise SystemExit(f"{name} not visible to OpenVINO")
@@ -258,6 +268,12 @@ def main() -> int:  # pragma: no cover - needs the rig
         "--rnd-commit", required=True, help="the rnd commit the chain and gold are checked out at"
     )
     ap.add_argument("--device", choices=("NPU", "iGPU", "CPU"), required=True)
+    ap.add_argument(
+        "--allow-uncalibrated-device",
+        action="store_true",
+        default=False,
+        help="run on the uncalibrated Intel NPU or iGPU (fail-closed off by default)",
+    )
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--timeout", type=float, default=10.0, help="seconds per call before the run stops")
     ap.add_argument("--limit", type=int, default=None, help="score only the first N pairs (a dry check)")
@@ -280,7 +296,7 @@ def main() -> int:  # pragma: no cover - needs the rig
         pairs = pairs[: a.limit]
 
     core = ov.Core()
-    device = pick_device(core, a.device)
+    device = pick_device(core, a.device, allow_uncalibrated_device=a.allow_uncalibrated_device)
     health_before = npu_health()
     require_healthy_start(health_before)
     tok = AutoTokenizer.from_pretrained(NLI_MODEL, revision=NLI_REVISION)

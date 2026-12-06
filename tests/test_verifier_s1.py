@@ -121,12 +121,30 @@ class TestDeviceGuard:
                 "NPU": "Intel(R) AI Boost",
             }
         )
-        assert s1.pick_device(core, "iGPU") == "GPU.1"
-        assert s1.pick_device(core, "NPU") == "NPU"
+        # NPU/iGPU are uncalibrated and need the opt-in to resolve at all.
+        assert s1.pick_device(core, "iGPU", allow_uncalibrated_device=True) == "GPU.1"
+        assert s1.pick_device(core, "NPU", allow_uncalibrated_device=True) == "NPU"
         with pytest.raises(SystemExit):
-            s1.pick_device(_Core({"GPU.0": "NVIDIA GeForce RTX 5090"}), "iGPU")
+            s1.pick_device(
+                _Core({"GPU.0": "NVIDIA GeForce RTX 5090"}), "iGPU", allow_uncalibrated_device=True
+            )
         with pytest.raises(SystemExit):
             s1.pick_device(core, "GPU.0")
+
+    def test_uncalibrated_npu_and_igpu_fail_closed_by_default(self):
+        core = _Core({"CPU": "Intel CPU", "GPU.1": "Intel(R) Graphics (iGPU)", "NPU": "Intel(R) AI Boost"})
+        for name in ("NPU", "iGPU"):
+            with pytest.raises(SystemExit, match="allow-uncalibrated-device"):
+                s1.pick_device(core, name)
+
+    def test_the_opt_in_lets_the_uncalibrated_devices_through(self):
+        core = _Core({"CPU": "Intel CPU", "GPU.1": "Intel(R) Graphics (iGPU)", "NPU": "Intel(R) AI Boost"})
+        assert s1.pick_device(core, "NPU", allow_uncalibrated_device=True) == "NPU"
+        assert s1.pick_device(core, "iGPU", allow_uncalibrated_device=True) == "GPU.1"
+
+    def test_cpu_is_calibrated_and_works_without_the_opt_in(self):
+        core = _Core({"CPU": "Intel CPU", "NPU": "Intel(R) AI Boost"})
+        assert s1.pick_device(core, "CPU") == "CPU"
 
     def test_a_hung_call_times_out(self):
         import time

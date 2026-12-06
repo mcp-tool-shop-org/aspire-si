@@ -6241,6 +6241,7 @@ class TestDrawSetting:
             "stopped",
             "readout",
             "verdict",
+            "gates_identity",
             "save_all",
             "save_all_sha256",
             "stack_versions",
@@ -6356,6 +6357,7 @@ class TestDrawSetting:
             "stopped": None,
             "readout": base_readout,
             "verdict": "S2-DRY",
+            "gates_identity": s2.verify_gates_identity(),
             "save_all": True,
             "save_all_sha256": s2.hashlib.sha256((a.out / "s2-hf-save-all.jsonl.gz").read_bytes()).hexdigest(),
         }
@@ -8213,6 +8215,7 @@ class TestDefaultPathLiteralExpectation:
             "stopped": None,
             "readout": expected_readout,
             "verdict": "S2-LIMITED",
+            "gates_identity": s2.verify_gates_identity(),
             "save_all": True,
             "save_all_sha256": s2.hashlib.sha256((a.out / "s2-hf-save-all.jsonl.gz").read_bytes()).hexdigest(),
         }

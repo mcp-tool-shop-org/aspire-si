@@ -31,12 +31,12 @@
           "tests"
         ]
       },
-      "cohesion": 1,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "aspire",
-      "qualifyingSourceCommits": 14,
+      "qualifyingSourceCommits": 15,
       "rebaseline": null
     },
     {
@@ -88,7 +88,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "integrations",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -138,7 +138,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 69,
+      "qualifyingSourceCommits": 70,
       "rebaseline": null
     }
   ],
@@ -161,8 +161,8 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 13,
-        "lines": 206,
+        "commits": 14,
+        "lines": 222,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -291,8 +291,8 @@
         "path": "aspire/__init__.py"
       },
       {
-        "commits": 7,
-        "lines": 937,
+        "commits": 8,
+        "lines": 938,
         "path": "aspire/cli.py"
       },
       {
@@ -316,8 +316,8 @@
         "path": "aspire/critic/head.py"
       },
       {
-        "commits": 1,
-        "lines": 228,
+        "commits": 2,
+        "lines": 233,
         "path": "aspire/critic/separate.py"
       },
       {
@@ -356,8 +356,8 @@
         "path": "aspire/geometry.py"
       },
       {
-        "commits": 2,
-        "lines": 344,
+        "commits": 3,
+        "lines": 345,
         "path": "aspire/judge.py"
       },
       {
@@ -431,8 +431,8 @@
         "path": "aspire/teachers/base.py"
       },
       {
-        "commits": 5,
-        "lines": 373,
+        "commits": 6,
+        "lines": 384,
         "path": "aspire/teachers/claude.py"
       },
       {
@@ -441,13 +441,13 @@
         "path": "aspire/teachers/composite.py"
       },
       {
-        "commits": 7,
-        "lines": 1085,
+        "commits": 8,
+        "lines": 1086,
         "path": "aspire/teachers/local.py"
       },
       {
-        "commits": 3,
-        "lines": 228,
+        "commits": 4,
+        "lines": 239,
         "path": "aspire/teachers/openai.py"
       },
       {
@@ -461,13 +461,13 @@
         "path": "aspire/teachers/registry.py"
       },
       {
-        "commits": 14,
-        "lines": 943,
+        "commits": 15,
+        "lines": 944,
         "path": "aspire/trainer.py"
       },
       {
-        "commits": 23,
-        "lines": 515,
+        "commits": 24,
+        "lines": 523,
         "path": "atlas/README.md"
       },
       {
@@ -476,18 +476,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 23,
-        "lines": 1731,
+        "commits": 24,
+        "lines": 1747,
         "path": "atlas/page.json"
       },
       {
-        "commits": 23,
-        "lines": 8269,
+        "commits": 24,
+        "lines": 8343,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 23,
-        "lines": 16683,
+        "commits": 24,
+        "lines": 16716,
         "path": "atlas/structure.json"
       },
       {
@@ -971,8 +971,8 @@
         "path": "integrations/code/analysis.py"
       },
       {
-        "commits": 1,
-        "lines": 649,
+        "commits": 2,
+        "lines": 651,
         "path": "integrations/code/code_critic.py"
       },
       {
@@ -1001,8 +1001,8 @@
         "path": "integrations/code/examples/train_critic.py"
       },
       {
-        "commits": 5,
-        "lines": 594,
+        "commits": 6,
+        "lines": 600,
         "path": "integrations/code/trainer.py"
       },
       {
@@ -1041,8 +1041,8 @@
         "path": "integrations/forge/scripts/aspire_train.py"
       },
       {
-        "commits": 3,
-        "lines": 345,
+        "commits": 4,
+        "lines": 366,
         "path": "integrations/forge/vision_teacher.py"
       },
       {
@@ -1086,8 +1086,8 @@
         "path": "integrations/isaac/motion_teacher.py"
       },
       {
-        "commits": 5,
-        "lines": 717,
+        "commits": 6,
+        "lines": 721,
         "path": "integrations/isaac/trainer.py"
       },
       {
@@ -1106,8 +1106,8 @@
         "path": "passport.json"
       },
       {
-        "commits": 13,
-        "lines": 164,
+        "commits": 14,
+        "lines": 211,
         "path": "pyproject.toml"
       },
       {
@@ -1276,8 +1276,8 @@
         "path": "tests/integrations/code/test_code_config_unit.py"
       },
       {
-        "commits": 2,
-        "lines": 1130,
+        "commits": 3,
+        "lines": 1132,
         "path": "tests/integrations/code/test_code_critic_unit.py"
       },
       {
@@ -1321,8 +1321,8 @@
         "path": "tests/integrations/forge/test_preload.py"
       },
       {
-        "commits": 2,
-        "lines": 892,
+        "commits": 3,
+        "lines": 906,
         "path": "tests/integrations/forge/test_vision_teacher.py"
       },
       {
@@ -1446,8 +1446,8 @@
         "path": "tests/test_cli_errors.py"
       },
       {
-        "commits": 1,
-        "lines": 1026,
+        "commits": 2,
+        "lines": 1028,
         "path": "tests/test_code_critic.py"
       },
       {
@@ -1551,6 +1551,11 @@
         "path": "tests/test_recheck.py"
       },
       {
+        "commits": 1,
+        "lines": 195,
+        "path": "tests/test_safe_loading.py"
+      },
+      {
         "commits": 16,
         "lines": 2326,
         "path": "tests/test_sft_experiment.py"
@@ -1646,9 +1651,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-06T00:22:29.680Z",
+  "generatedAt": "2026-12-06T08:58:31.513Z",
   "generatedFrom": {
-    "commit": "2ecbc1ac9e650dc653bd7fc5c8618c691858e328"
+    "commit": "9051d6d1c7d2421d99f72eb2abe3fd34212ab954"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1858,57 +1863,50 @@
     {
       "a": "aspire/__init__.py",
       "b": "pyproject.toml",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
-    },
-    {
-      "a": "aspire/config.py",
-      "b": "aspire/trainer.py",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
+      "strength": 0.555556
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 16,
-      "shared": 16,
+      "either": 17,
+      "shared": 17,
       "strength": 1
     },
     {
@@ -1950,16 +1948,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-05T19:10:28-05:00",
-    "inScopeFiles": 297,
+    "headDate": "2026-12-06T03:33:21-05:00",
+    "inScopeFiles": 299,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 118,
+    "qualifyingCommits": 119,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-09T00:10:28.000Z",
+    "since": "2026-06-09T08:33:21.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
