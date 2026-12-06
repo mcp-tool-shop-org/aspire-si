@@ -59,6 +59,8 @@ class TestShape:
         # A 1.1 export states its step axis and scalar source; checkpoints only for blocks.
         assert (meta["step_axis"], meta["scalar_source"]) == ("training_step", "live")
         assert "checkpoints" not in meta
+        # Training-order steps are time, and live scores are not replayed.
+        assert meta["steps_are_time"] is True and meta["replayed_scores"] is False
         steps = document["trajectory"]["timesteps"]
         assert len(steps) == 12
         assert steps[0]["t"] == 0.0 and steps[-1]["t"] == 1.0
@@ -78,6 +80,31 @@ class TestShape:
         meta = rec.build()["run_metadata"]
         assert (meta["step_axis"], meta["checkpoints"], meta["scalar_source"]) == (
             "checkpoint_by_item", 3, "fixed_per_item")
+        # Checkpoint blocks are not time; fixed-per-item scores are replayed, not live.
+        assert meta["steps_are_time"] is False and meta["replayed_scores"] is True
+
+    def test_replayed_scalar_source_is_flagged_without_changing_the_time_axis(self):
+        rec = recorder(scalar_source="replayed")
+        for i in range(3):
+            rec.record_step([float(i), 0.0], {"clarity": 5.0})
+        meta = rec.build()["run_metadata"]
+        assert meta["steps_are_time"] is True and meta["replayed_scores"] is True
+
+    def test_evaluator_metadata_defaults_to_an_empty_mapping(self):
+        evaluators = line_run().build()["evaluators"]
+        assert evaluators["metadata"] == {}
+
+    def test_evaluator_metadata_is_stamped_inside_the_evaluators_block(self):
+        rec = recorder(evaluator_metadata={"critic": "nli-deberta", "calibrated": True})
+        for i in range(3):
+            rec.record_step([float(i), 0.0], {"clarity": 5.0}, {"P1": 2.0 + i})
+        document = rec.build()
+        assert document["evaluators"]["metadata"] == {"critic": "nli-deberta", "calibrated": True}
+        # The top-level shape is unchanged by the new block.
+        assert set(document) == {
+            "schema_version", "run_metadata", "reduction", "trajectory",
+            "scalars", "geometry", "evaluators", "failures",
+        }
 
     @pytest.mark.parametrize(
         "kwargs",

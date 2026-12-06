@@ -1,16 +1,17 @@
 # aspire-si: how it works
 
-Mapped at 2026-12-06 from commit 2ecbc1a by Atlas 1.28.0.
+Mapped at 2026-12-06 from commit 9051d6d by Atlas 1.28.0.
 
 ## What this is
 
 ASPIRE training system (student, critic, teachers) with a training-dynamics export for ScalarScope (written by a person)
 
-8 parts, mostly Python (185 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
+8 parts, mostly Python (187 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2026-12-05 (2fcc1a1)
+## What changed since 2026-12-06 (2ecbc1a)
 
-Nothing structural changed since 2026-12-05; 3 files changed content.
+- examples/verifier-distill/ is now also read by tests/test_verifier_s2_track_c3.py.
+- 2 files added and 22 changed content, across 6 parts.
 
 ## What comes in
 
@@ -47,7 +48,6 @@ CI writes nothing this map can see.
 
 - **examples/sft-experiment/critic_heads.py** and **examples/sft-experiment/critic_heads_run.py** changed together in 8 of 10 commits, inside the examples part.
 - **examples/verifier-distill/s2_grpo_smoke.py** and **tests/test_verifier_s2.py** changed together in 15 of 20 commits, and the tests part imports the examples part.
-- **aspire/config.py** and **aspire/trainer.py** changed together in 4 of 8 commits, inside the aspire part.
 
 1 file changed together with its own test, as expected.
 

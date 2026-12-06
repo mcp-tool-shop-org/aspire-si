@@ -1732,6 +1732,237 @@ def check_frozen_env(
     }
 
 
+# -- the runtime gate package identity (aspire_si_gates) ---------------------------------------------------
+def verify_gates_identity(
+    expected_sha256: str | None = None,
+    *,
+    identity_fn: Callable[[], Mapping[str, Any]] | None = None,
+) -> dict:
+    """Read the runtime gate package's identity and check it, fail-closed, for the run receipt.
+
+    ``identity_fn`` defaults to ``aspire_si_gates.gates_identity`` (CPU-only, reads no hardware); tests
+    inject it. The returned record (``version``, ``sha256``, ``expected_sha256``, ``ok``) is recorded
+    into the receipt under ``"gates_identity"``. The run stops before any heavy setup when the identity
+    is unreadable, when it is missing/blank its ``version`` or ``sha256``, or when ``expected_sha256`` is
+    given and the package's sha256 does not match it.
+    """
+    if identity_fn is None:  # pragma: no cover - the real package read is exercised via the default arg
+        import aspire_si_gates
+
+        identity_fn = aspire_si_gates.gates_identity
+    try:
+        identity = identity_fn()
+    except Exception as exc:  # noqa: BLE001 - any failure to read the identity is fail-closed
+        raise SystemExit(f"refusing to start (gates_identity_unreadable): {exc!r}") from exc
+    version = identity.get("version") if isinstance(identity, Mapping) else None
+    sha256 = identity.get("sha256") if isinstance(identity, Mapping) else None
+    if not (isinstance(version, str) and version.strip() and isinstance(sha256, str) and sha256.strip()):
+        raise SystemExit(f"refusing to start (gates_identity_invalid): {identity!r}")
+    actual = sha256.strip().lower()
+    record: dict[str, Any] = {"version": version, "sha256": actual, "expected_sha256": None, "ok": True}
+    if expected_sha256 is not None:
+        expected = str(expected_sha256).strip().lower()
+        record["expected_sha256"] = expected
+        if actual != expected:
+            raise SystemExit(
+                f"refusing to start (gates_identity_mismatch): "
+                f"expected gates sha256 {expected}, got {actual}"
+            )
+    return record
+
+
+# -- the host page-cache memory-projection guard (the G4 lesson) -------------------------------------------
+HOST_MEMORY_SAFETY_MARGIN = 0.10  # projected use must leave at least this fraction of total RAM free
+
+
+def evaluate_host_memory(
+    projected_bytes: int,
+    *,
+    memory_reader: Callable[[], Mapping[str, Any]],
+    margin: float = HOST_MEMORY_SAFETY_MARGIN,
+    label: str = "model_setup",
+) -> dict[str, Any]:
+    """Project whether the heavy host setup fits in RAM / the page cache, returning a structured record.
+
+    ``memory_reader`` returns a mapping with ``total`` and ``available`` bytes (the live reader reads the
+    host; tests inject a stub). This is the pure decision, taking no action: it never raises. Levels:
+
+    - ``"ok"``: the projection leaves at least ``margin`` of total RAM free.
+    - ``"refuse"`` with reason ``"host_memory_margin"``: the projection fits but eats into the margin.
+    - ``"refuse"`` with reason ``"host_memory_insufficient"``: the projection exceeds available memory.
+    - ``"refuse"`` with reason ``"host_memory_unreadable"``: the reader failed or gave unusable numbers.
+    """
+    projected = int(projected_bytes)
+    try:
+        reading = memory_reader()
+        total = int(reading["total"])
+        available = int(reading["available"])
+    except Exception as exc:  # noqa: BLE001 - an unreadable host memory is fail-closed
+        return {
+            "label": label,
+            "level": "refuse",
+            "refused": True,
+            "reason": "host_memory_unreadable",
+            "margin": float(margin),
+            "projected_bytes": projected,
+            "error": repr(exc),
+        }
+    if total <= 0 or available < 0:
+        return {
+            "label": label,
+            "level": "refuse",
+            "refused": True,
+            "reason": "host_memory_unreadable",
+            "margin": float(margin),
+            "projected_bytes": projected,
+            "total_bytes": total,
+            "available_bytes": available,
+        }
+    margin_bytes = int(total * float(margin))
+    headroom = available - projected
+    record: dict[str, Any] = {
+        "label": label,
+        "margin": float(margin),
+        "projected_bytes": projected,
+        "total_bytes": total,
+        "available_bytes": available,
+        "margin_bytes": margin_bytes,
+        "projected_headroom_bytes": headroom,
+    }
+    if headroom < 0:
+        record.update(level="refuse", refused=True, reason="host_memory_insufficient")
+    elif headroom < margin_bytes:
+        record.update(level="refuse", refused=True, reason="host_memory_margin")
+    else:
+        record.update(level="ok", refused=False, reason=None)
+    return record
+
+
+def require_host_memory(
+    projected_bytes: int,
+    *,
+    memory_reader: Callable[[], Mapping[str, Any]],
+    margin: float = HOST_MEMORY_SAFETY_MARGIN,
+    label: str = "model_setup",
+    emit: Callable[[str], None] = print,
+) -> dict[str, Any]:
+    """Enforce :func:`evaluate_host_memory` fail-closed before heavy setup.
+
+    Emits the structured record as one JSON line (for the receipt and the log) and raises ``SystemExit``
+    when the projection is refused. Returns the record when the host has room to spare.
+    """
+    record = evaluate_host_memory(
+        projected_bytes, memory_reader=memory_reader, margin=margin, label=label
+    )
+    emit(json.dumps({"host_memory_guard": record}))
+    if record["refused"]:
+        raise SystemExit(
+            f"refusing to start ({record['reason']}): projected {projected_bytes} bytes for {label!r} "
+            f"against host memory {record}"
+        )
+    return record
+
+
+# host-side setup footprint estimate for the 8B student (weights staging + page cache), bytes.
+HOST_SETUP_PROJECTED_BYTES = 64 * 1024**3
+
+
+def read_host_memory() -> dict[str, int]:  # pragma: no cover - reads the live host RAM
+    """Total and available host RAM in bytes, for the page-cache projection guard."""
+    names = getattr(os, "sysconf_names", {})
+    if hasattr(os, "sysconf") and "SC_PAGE_SIZE" in names and "SC_PHYS_PAGES" in names:
+        page = os.sysconf("SC_PAGE_SIZE")
+        total = page * os.sysconf("SC_PHYS_PAGES")
+        available = page * os.sysconf("SC_AVPHYS_PAGES")
+        return {"total": int(total), "available": int(available)}
+    import ctypes
+
+    class _MemStatus(ctypes.Structure):
+        _fields_ = [
+            ("dwLength", ctypes.c_ulong),
+            ("dwMemoryLoad", ctypes.c_ulong),
+            ("ullTotalPhys", ctypes.c_ulonglong),
+            ("ullAvailPhys", ctypes.c_ulonglong),
+            ("ullTotalPageFile", ctypes.c_ulonglong),
+            ("ullAvailPageFile", ctypes.c_ulonglong),
+            ("ullTotalVirtual", ctypes.c_ulonglong),
+            ("ullAvailVirtual", ctypes.c_ulonglong),
+            ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+        ]
+
+    status = _MemStatus()
+    status.dwLength = ctypes.sizeof(_MemStatus)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status))
+    return {"total": int(status.ullTotalPhys), "available": int(status.ullAvailPhys)}
+
+
+# -- the configurable rollout truncation stop line ---------------------------------------------------------
+def validate_max_truncation_rate(value: float | None) -> float | None:
+    """The ``--max-truncation-rate`` ceiling: None (off) or a rate in [0, 1]."""
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        raise SystemExit(f"--max-truncation-rate must be a number in [0, 1], got {value!r}")
+    rate = float(value)
+    if not (0.0 <= rate <= 1.0):
+        raise SystemExit(f"--max-truncation-rate must be in [0, 1], got {value!r}")
+    return rate
+
+
+def rollout_truncation_counts(
+    steps: Sequence[Mapping[str, Any]], *, window: int | None = None
+) -> tuple[int, int]:
+    """Total (completions, truncated) over the steps, or the last ``window`` of them.
+
+    Each step contributes counts read from ``completions_n``/``truncated_n`` (the training step records),
+    falling back to ``completions``/``truncated`` and then ``truncations``.
+    """
+    rows = list(steps)
+    if window is not None and int(window) > 0:
+        rows = rows[-int(window) :]
+    completions = sum(int(s.get("completions_n", s.get("completions", 0)) or 0) for s in rows)
+    truncated = sum(
+        int(s.get("truncated_n", s.get("truncated", s.get("truncations", 0))) or 0) for s in rows
+    )
+    return completions, truncated
+
+
+def evaluate_truncation_ceiling(
+    steps: Sequence[Mapping[str, Any]],
+    *,
+    max_truncation_rate: float | None,
+    window: int | None = None,
+    step: int | None = None,
+) -> dict[str, Any] | None:
+    """The rollout truncation stop line, as a pure check over the step/window counts.
+
+    Returns ``None`` when the ceiling is off (``max_truncation_rate is None``), when no completions were
+    seen, or when the truncation rate (truncated / completions) is within the ceiling. When the rate
+    strictly exceeds the ceiling it returns a structured stop receipt (``reason``, ``truncation_rate``,
+    ``max_truncation_rate``, counts) that makes :func:`verdict_line` return ``"S2-STOPPED"``.
+    """
+    if max_truncation_rate is None:
+        return None
+    completions, truncated = rollout_truncation_counts(steps, window=window)
+    if completions <= 0:
+        return None
+    rate = truncated / completions
+    if rate <= float(max_truncation_rate):
+        return None
+    receipt: dict[str, Any] = {
+        "reason": "rollout_truncation_ceiling",
+        "truncation_rate": round(rate, 6),
+        "max_truncation_rate": float(max_truncation_rate),
+        "completions": completions,
+        "truncated": truncated,
+    }
+    if window is not None:
+        receipt["window"] = int(window)
+    if step is not None:
+        receipt["step"] = int(step)
+    return receipt
+
+
 def require_single_nvidia_gpu(gpus: list[dict]) -> dict:
     """The one NVIDIA GPU, or a refusal: nothing else is ever used."""
     if len(gpus) != 1:
@@ -2071,6 +2302,7 @@ def build_receipt(
     adapter_files_sha256: Mapping[str, str] | None = None,
     stack_versions: Mapping[str, str | None] | None = None,
     pip_freeze_sha256: str | None = None,
+    gates_identity: Mapping[str, Any] | None = None,
 ) -> dict:
     out = {
         "test": "S2",
@@ -2109,6 +2341,8 @@ def build_receipt(
         "readout": result,
         "verdict": verdict,
     }
+    if gates_identity is not None:
+        out["gates_identity"] = dict(gates_identity)
     if dtype_census_record is not None:
         out["dtype_census"] = dtype_census_record
     if save_all is not None:
@@ -7788,6 +8022,7 @@ def execute(
         raise SystemExit(f"--stress-prefix must be >= 0, got {a.stress_prefix}")
     if getattr(a, "groups_per_update", GROUPS_PER_STEP) < 1:
         raise SystemExit(f"--groups-per-update must be >= 1, got {a.groups_per_update}")
+    max_truncation_rate = validate_max_truncation_rate(getattr(a, "max_truncation_rate", None))
     if rollout_only and getattr(a, "stress_prefix", 0) > 0:
         raise SystemExit("refusing to start: --rollout-only cannot be used with --stress-prefix > 0")
     draw_mode = str(getattr(a, "draw", "first") or "first")
@@ -8025,6 +8260,11 @@ def execute(
     else:
         gpu = rig.preflight()
         guard = gpu.get("guard")
+    # The runtime gate package's identity, checked fail-closed before any heavy setup.
+    gates_identity_record = verify_gates_identity(getattr(a, "gates_sha256", None))
+    # The host page-cache / RAM projection guard (the G4 lesson): fail closed before the model loads.
+    if not a.dry and build is real_bundle:
+        require_host_memory(HOST_SETUP_PROJECTED_BYTES, memory_reader=read_host_memory)
     bundle = build(a)
     if bool(getattr(a, "postpass", False)) or getattr(a, "checkpoint", None) is not None:
         if not bundle.get("adapter_loaded"):
@@ -8578,6 +8818,12 @@ def execute(
         residual_band_doc = (
             mean_residual_by_k_band(group_residuals) if prepass_baseline_k is not None else None
         )
+        if stopped is None and not training_run and max_truncation_rate is not None:
+            trunc_ceiling_stop = evaluate_truncation_ceiling(
+                steps, max_truncation_rate=max_truncation_rate
+            )
+            if trunc_ceiling_stop is not None:
+                stopped = trunc_ceiling_stop
         if training_run:
             remaining = int(a.steps) - start_step
             sau = getattr(a, "stop_after_updates", None)
@@ -8777,6 +9023,7 @@ def execute(
             adapter_files_sha256=adapter_files_sha,
             stack_versions=frozen_env["stack_versions"],
             pip_freeze_sha256=frozen_env["pip_freeze_sha256"],
+            gates_identity=gates_identity_record,
         )
         if training_block is not None:
             receipt["training"] = training_block
@@ -9875,6 +10122,23 @@ def build_parser() -> argparse.ArgumentParser:
         "--code-commit",
         default=None,
         help="--t0-pass only: the 40-hex aspire-si commit to record when this copy is not a git checkout",
+    )
+    ap.add_argument(
+        "--gates-sha256",
+        default=None,
+        help=(
+            "the expected aspire_si_gates identity sha256; the run stops fail-closed before any heavy "
+            "setup when the installed gate package's sha256 does not match it"
+        ),
+    )
+    ap.add_argument(
+        "--max-truncation-rate",
+        type=float,
+        default=None,
+        help=(
+            "stop the run (S2-STOPPED) when the rollout truncation rate (truncated / completions) over "
+            "the steps strictly exceeds this ceiling in [0, 1]; off by default"
+        ),
     )
     return ap
 

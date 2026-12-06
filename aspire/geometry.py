@@ -83,6 +83,8 @@ class GeometryRecorder:
     step_axis: str = "training_step"
     checkpoints: int | None = None
     scalar_source: str = "live"
+    # Optional free-form metadata stamped inside the export's ``evaluators`` block.
+    evaluator_metadata: Mapping[str, Any] | None = None
     _steps: list[_Step] = field(default_factory=list, init=False, repr=False)
     _pending: list[_Step] = field(default_factory=list, init=False, repr=False)
 
@@ -103,11 +105,24 @@ class GeometryRecorder:
             raise ValueError("window must be 1 or more.")
 
     def _axis_metadata(self) -> dict[str, Any]:
-        """The 1.1 fields: what a step is, and where the scalars come from."""
-        fields: dict[str, Any] = {"step_axis": self.step_axis, "scalar_source": self.scalar_source}
+        """The 1.1 fields: what a step is, and where the scalars come from.
+
+        ``steps_are_time`` says the step axis is training order (so the t axis is time);
+        ``replayed_scores`` says the scalars were not scored live at each step.
+        """
+        fields: dict[str, Any] = {
+            "step_axis": self.step_axis,
+            "scalar_source": self.scalar_source,
+            "steps_are_time": self.step_axis == "training_step",
+            "replayed_scores": self.scalar_source != "live",
+        }
         if self.step_axis == "checkpoint_by_item":
             fields["checkpoints"] = int(self.checkpoints or 0)
         return fields
+
+    def _evaluator_metadata(self) -> dict[str, Any]:
+        """The ``evaluators`` block's metadata: the caller's mapping, or a clean empty default."""
+        return dict(self.evaluator_metadata or {})
 
     def __len__(self) -> int:
         return len(self._steps)
@@ -253,7 +268,11 @@ class GeometryRecorder:
                 ],
             },
             "geometry": {"eigenvalues": eigenvalues, "anisotropy": anisotropy},
-            "evaluators": {"latent_dim": len(dimensions), "professors": professors},
+            "evaluators": {
+                "latent_dim": len(dimensions),
+                "professors": professors,
+                "metadata": self._evaluator_metadata(),
+            },
             "failures": _dips(times, score_matrix, dimensions, self.dip_threshold, self.dip_window),
         }
 

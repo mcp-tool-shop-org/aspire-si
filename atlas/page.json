@@ -41,26 +41,34 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 2,
       "assigned": 0,
-      "changed": 3,
+      "changed": 22,
       "moved": 0,
-      "parts": 2,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "landing",
+        "sentence": "examples/verifier-distill/ is now also read by tests/test_verifier_s2_track_c3.py.",
+        "subjects": [
+          "examples/verifier-distill/",
+          "tests/test_verifier_s2_track_c3.py"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-05; 3 files changed content.",
+        "sentence": "2 files added and 22 changed content, across 6 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "2fcc1a1f840f61fd2b0e2c4955b9815980480e12",
-      "generatedAt": "2026-12-05T19:35:22.972Z"
+      "commit": "2ecbc1ac9e650dc653bd7fc5c8618c691858e328",
+      "generatedAt": "2026-12-06T00:22:29.680Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -92,21 +100,6 @@
       ],
       "relation": "b-imports-a",
       "shared": 15
-    },
-    {
-      "a": "aspire/config.py",
-      "b": "aspire/trainer.py",
-      "either": 8,
-      "partLabels": [
-        "aspire",
-        "aspire"
-      ],
-      "parts": [
-        "aspire",
-        "aspire"
-      ],
-      "relation": "inside",
-      "shared": 4
     }
   ],
   "changesTogetherNote": [
@@ -115,9 +108,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "2ecbc1ac9e650dc653bd7fc5c8618c691858e328",
+  "commit": "9051d6d1c7d2421d99f72eb2abe3fd34212ab954",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly Python (185 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.",
+  "derived": "8 parts, mostly Python (187 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.",
   "doors": [
     {
       "checks": [
@@ -150,7 +143,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 83
+          "files": 85
         }
       ],
       "runs": [
@@ -274,7 +267,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-06T00:22:29.680Z",
+  "generatedAt": "2026-12-06T08:58:31.513Z",
   "limits": [
     "3 import sites name a declared dependency that shares its name with a local module (openai); they are read as the dependency, which is not in this repository.",
     "3 imports could not be resolved: `aspire/cli.py` imports a path built at run time; `examples/verifier-distill/s2_v11_config.py` imports a path built at run time; `tests/test_cli_errors.py` imports a path built at run time.",
@@ -330,10 +323,10 @@
   ],
   "summary": "ASPIRE training system (student, critic, teachers) with a training-dynamics export for ScalarScope",
   "summaryFrom": "person",
-  "testFiles": 85,
+  "testFiles": 87,
   "testedBy": {
-    "aspire": 49,
-    "examples": 15,
+    "aspire": 50,
+    "examples": 16,
     "integrations": 21
   },
   "testedCodeParts": 3,
