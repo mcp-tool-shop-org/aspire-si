@@ -903,17 +903,25 @@ class TestDialogueManager:
         assert not cache_path.exists()
 
     def test_manager_get_cache_key(self, mock_generator, tmp_path):
-        """_get_cache_key includes teacher name and returns md5 hash."""
+        """_get_cache_key folds the full generation signature into the md5 hash."""
         manager = DialogueManager(
             generator=mock_generator,
             cache_dir=tmp_path / "cache",
+            seed=42,
         )
 
         key = manager._get_cache_key("Test prompt")
 
-        # Should be md5 hash of "TeacherName:prompt"
-        expected = hashlib.md5(b"MockTeacher:Test prompt").hexdigest()
+        # The key is the md5 of "<canonical signature>:<prompt>", and the signature carries the
+        # teacher so different teachers still land on different keys.
+        from aspire.dialogue.manager import _canonical_signature
+
+        expected = hashlib.md5(
+            f"{_canonical_signature(manager.cache_signature)}:Test prompt".encode()
+        ).hexdigest()
         assert key == expected
+        assert manager.cache_signature["teacher"] == "MockTeacher"
+        assert manager.cache_signature["seed"] == 42
 
     def test_manager_get_cache_path(self, mock_generator, tmp_path):
         """_get_cache_path returns cache_dir/{hash}.json."""
@@ -1247,6 +1255,187 @@ class TestDialogueManager:
 
         assert stats["count"] == 0
         assert stats["size_bytes"] == 0
+
+
+# ============================================================================
+# Cache Signature Tests (issue #40)
+# ============================================================================
+
+
+class TestDialogueCacheSignature:
+    """The cache must cover seed and generation-relevant config, so runs that share an output_dir
+    never silently reuse dialogues produced under a mismatched config/seed (issue #40)."""
+
+    def _make_generator(
+        self,
+        teacher_name="MockTeacher",
+        student_model="student/base",
+        max_turns=3,
+        student_temperature=0.7,
+    ):
+        """A DialogueGenerator stub whose signature-relevant attributes are set explicitly."""
+        generator = MagicMock(spec=DialogueGenerator)
+        teacher = MagicMock(spec=BaseTeacher)
+        teacher.name = teacher_name
+        generator.teacher = teacher
+        student = MagicMock()
+        student.config = MagicMock()
+        student.config.name_or_path = student_model
+        generator.student_model = student
+        generator.max_turns = max_turns
+        generator.evaluate_each_turn = True
+        generator.student_max_length = 512
+        generator.student_temperature = student_temperature
+
+        async def mock_generate(prompt, **kwargs):
+            history = DialogueHistory(prompt=prompt, initial_response="Generated response")
+            final_eval = TeacherEvaluation(
+                overall_score=7.0,
+                dimension_scores=[],
+                reasoning="Good",
+                improved_response="Improved version",
+            )
+            history.final_evaluation = final_eval
+            return GeneratedDialogue(
+                prompt=prompt,
+                initial_response="Generated response",
+                history=history,
+                final_evaluation=final_eval,
+                turn_evaluations=[],
+                metadata={"num_turns": 0, "teacher": teacher_name},
+            )
+
+        generator.generate_dialogue = AsyncMock(side_effect=mock_generate)
+        return generator
+
+    def test_signature_covers_seed_and_config(self, tmp_path):
+        """The signature carries seed, student, teacher, turns, sampling, and aspire version."""
+        from aspire import __version__
+
+        manager = DialogueManager(
+            generator=self._make_generator(),
+            cache_dir=tmp_path / "cache",
+            seed=7,
+        )
+
+        sig = manager.cache_signature
+        assert sig["seed"] == 7
+        assert sig["teacher"] == "MockTeacher"
+        assert sig["student_model"] == "student/base"
+        assert sig["max_dialogue_turns"] == 3
+        assert sig["student_temperature"] == 0.7
+        assert sig["aspire_version"] == __version__
+
+    def test_seed_change_changes_cache_key(self, tmp_path):
+        """Two runs sharing an output_dir but differing only in seed get different cache keys."""
+        cache = tmp_path / "cache"
+        run_a = DialogueManager(generator=self._make_generator(), cache_dir=cache, seed=1)
+        run_b = DialogueManager(generator=self._make_generator(), cache_dir=cache, seed=2)
+
+        assert run_a._get_cache_key("Explain recursion") != run_b._get_cache_key("Explain recursion")
+
+    @pytest.mark.parametrize(
+        "field,value_a,value_b",
+        [
+            ("teacher_name", "TeacherA", "TeacherB"),
+            ("student_model", "model/a", "model/b"),
+            ("max_turns", 3, 5),
+            ("student_temperature", 0.7, 0.9),
+        ],
+    )
+    def test_config_change_changes_cache_key(self, tmp_path, field, value_a, value_b):
+        """Any generation-relevant config change yields a different cache key."""
+        cache = tmp_path / "cache"
+        gen_a = self._make_generator(**{field: value_a})
+        gen_b = self._make_generator(**{field: value_b})
+        key_a = DialogueManager(generator=gen_a, cache_dir=cache, seed=1)._get_cache_key("p")
+        key_b = DialogueManager(generator=gen_b, cache_dir=cache, seed=1)._get_cache_key("p")
+
+        assert key_a != key_b
+
+    def test_same_config_same_cache_key(self, tmp_path):
+        """Identical config/seed produces a stable, reusable cache key (no accidental misses)."""
+        cache = tmp_path / "cache"
+        key_a = DialogueManager(
+            generator=self._make_generator(), cache_dir=cache, seed=1
+        )._get_cache_key("p")
+        key_b = DialogueManager(
+            generator=self._make_generator(), cache_dir=cache, seed=1
+        )._get_cache_key("p")
+
+        assert key_a == key_b
+
+    @pytest.mark.asyncio
+    async def test_mismatched_signature_forces_regeneration(self, tmp_path):
+        """A cache file hand-shared across configs (same key, stale signature) is NOT reused.
+
+        This is the defense-in-depth half of #40: even if a file lands at a run's cache path, a
+        stored signature that disagrees forces regeneration instead of silent reuse.
+        """
+        cache = tmp_path / "cache"
+        manager = DialogueManager(generator=self._make_generator(), cache_dir=cache, seed=1)
+
+        # Write a cache file at this run's path but stamped with a different run's signature.
+        stale = dict(manager.cache_signature)
+        stale["seed"] = 999
+        cache_path = manager._get_cache_path("Explain recursion")
+        cache_path.write_text(
+            json.dumps(
+                {
+                    "prompt": "Explain recursion",
+                    "initial_response": "stale",
+                    "final_response": "stale",
+                    "final_evaluation": TeacherEvaluation(
+                        overall_score=1.0, dimension_scores=[], reasoning="stale"
+                    ).to_dict(),
+                    "metadata": {},
+                    "cache_signature": stale,
+                    "turns": [],
+                }
+            )
+        )
+
+        # Load rejects the stale hit ...
+        assert manager._load_from_cache("Explain recursion") is None
+        # ... and get_dialogue regenerates rather than returning the stale "initial_response".
+        dialogue = await manager.get_dialogue("Explain recursion")
+        assert dialogue.initial_response == "Generated response"
+        manager.generator.generate_dialogue.assert_awaited_once()
+
+    @pytest.mark.asyncio
+    async def test_legacy_cache_without_signature_is_accepted(self, tmp_path):
+        """Entries written before #40 (no signature) stay loadable for backward compatibility."""
+        cache = tmp_path / "cache"
+        manager = DialogueManager(generator=self._make_generator(), cache_dir=cache, seed=1)
+        cache_path = manager._get_cache_path("legacy prompt")
+        cache_path.write_text(
+            json.dumps(
+                {
+                    "prompt": "legacy prompt",
+                    "initial_response": "legacy response",
+                    "final_response": "legacy response",
+                    "final_evaluation": TeacherEvaluation(
+                        overall_score=5.0, dimension_scores=[], reasoning="ok"
+                    ).to_dict(),
+                    "metadata": {},
+                    "turns": [],
+                }
+            )
+        )
+
+        loaded = manager._load_from_cache("legacy prompt")
+        assert loaded is not None
+        assert loaded.initial_response == "legacy response"
+
+    def test_saved_cache_records_signature(self, tmp_path, sample_generated_dialogue):
+        """A saved dialogue stamps the run's signature into the cache file."""
+        cache = tmp_path / "cache"
+        manager = DialogueManager(generator=self._make_generator(), cache_dir=cache, seed=3)
+        manager._save_to_cache(sample_generated_dialogue)
+
+        data = json.loads(manager._get_cache_path(sample_generated_dialogue.prompt).read_text())
+        assert data["cache_signature"]["seed"] == 3
+        assert data["cache_signature"]["teacher"] == "MockTeacher"
 
 
 # ============================================================================
