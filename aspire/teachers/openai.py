@@ -5,7 +5,10 @@ OpenAI-based teacher implementation.
 import json
 import os
 
-from openai import AsyncOpenAI
+try:
+    from openai import AsyncOpenAI
+except ImportError:  # pragma: no cover - openai is an optional [cloud] extra
+    AsyncOpenAI = None
 
 from aspire.errors import AspireError, missing_api_key
 from aspire.teachers.base import (
@@ -43,6 +46,12 @@ class OpenAITeacher(BaseTeacher):
     ):
         super().__init__(name=name, description=description, **kwargs)
         self.model = model
+
+        if AsyncOpenAI is None:
+            raise OpenAITeacherError(
+                "The 'openai' SDK is required for OpenAITeacher but is not installed.",
+                hint='Install the cloud extra: pip install "aspire-si[cloud]"',
+            )
 
         # Check for API key with helpful error message
         resolved_key = api_key or os.environ.get("OPENAI_API_KEY")

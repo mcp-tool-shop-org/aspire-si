@@ -103,7 +103,7 @@ class CodeEncoder(nn.Module):
             try:
                 from transformers import AutoModel, AutoTokenizer
 
-                self.backbone = AutoModel.from_pretrained(pretrained_model)
+                self.backbone = AutoModel.from_pretrained(pretrained_model, use_safetensors=True)
                 self.tokenizer = AutoTokenizer.from_pretrained(pretrained_model)
 
                 # Project to our hidden dim if different

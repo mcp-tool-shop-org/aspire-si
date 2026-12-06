@@ -279,6 +279,10 @@ class AspireIsaacTrainer:
             except ImportError:
                 print("wandb not installed, disabling")
                 self.use_wandb = False
+        else:
+            # wandb off: never import or initialise it, and make sure a stray later
+            # import can't open a run or phone home.
+            os.environ.setdefault("WANDB_MODE", "disabled")
 
     def collect_trajectories(
         self,

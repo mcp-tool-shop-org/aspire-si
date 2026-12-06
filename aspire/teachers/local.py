@@ -216,6 +216,7 @@ class LocalTeacher(BaseTeacher):
             device_map="auto",
             torch_dtype=torch.bfloat16,
             trust_remote_code=True,
+            use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
         )
         self.model.eval()
 

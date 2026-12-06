@@ -34,6 +34,9 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Make torch.load refuse pickles process-wide, even where a call forgot weights_only.
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
     permissions:
       contents: read
       id-token: write  # Codecov upload over OIDC; no stored token
@@ -53,10 +56,11 @@ jobs:
 
       - name: Install dependencies
         # CPU torch: the tests mock the models, and the CUDA wheels are gigabytes.
+        # The cloud+wandb extras are installed so the optional-SDK tests run too.
         run: |
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e ".[dev]"
+          pip install -e ".[dev,cloud,wandb]"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: matrix.python-version == '3.12'
@@ -111,5 +115,15 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-      - run: pip install pip-audit
+      - name: Install the project with optional extras (CPU torch)
+        # Audit the resolved dependency tree the project actually pins, including the
+        # cloud SDKs and wandb. CPU torch keeps the install small; CUDA wheels are gigabytes.
+        # Install non-editably then uninstall aspire-si so pip-audit --strict audits the full
+        # dependency graph without tripping on an unpublished editable distribution.
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install ".[all]"
+          pip uninstall -y aspire-si
+          pip install pip-audit
       - run: pip-audit --strict --desc

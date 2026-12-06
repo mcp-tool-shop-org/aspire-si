@@ -40,7 +40,7 @@ class SeparateCritic(BaseCritic):
         device: str = "cuda",
     ):
         # Get encoder hidden size first
-        encoder_config = AutoModel.from_pretrained(model_name_or_path).config
+        encoder_config = AutoModel.from_pretrained(model_name_or_path, use_safetensors=True).config
         encoder_hidden_size = encoder_config.hidden_size
 
         super().__init__(
@@ -77,9 +77,10 @@ class SeparateCritic(BaseCritic):
                 quantization_config=quantization_config,
                 device_map="auto",
                 torch_dtype=torch.bfloat16,
+                use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
             )
         else:
-            self.encoder = AutoModel.from_pretrained(model_name_or_path)
+            self.encoder = AutoModel.from_pretrained(model_name_or_path, use_safetensors=True)
             self.encoder = self.encoder.to(device)
 
         if freeze_encoder:
