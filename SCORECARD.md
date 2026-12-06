@@ -3,8 +3,40 @@
 > Score a repo before remediation. Fill this out first, then use SHIP_GATE.md to fix.
 
 **Repo:** aspire-si
-**Date:** 2026-02-27
+**Date:** 2026-12-06 (v2.0.0 release assessment; original remediation 2026-02-27)
 **Type tags:** [pypi] [cli]
+
+## v2.0.0 Release Assessment (2026-12-06)
+
+The 1.0.0 remediation below still holds. For the v2.0.0 release, the audit
+focused on supply-chain hardening (Sessions 1–2) and type-checking status.
+
+| Category | Score | Notes |
+|----------|-------|-------|
+| A. Security | 10/10 | `weights_only=True` + `use_safetensors=True` enforced; `TORCH_FORCE_WEIGHTS_ONLY_LOAD=1` process-wide; `aspire-si-gates>=1.8.0` SHA-256 identity parity; hardened dependency floors; `pip-audit --strict` in CI |
+| B. Error Handling | 10/10 | Structured `AspireError`; `--allow-uncalibrated-device` fence; configurable `--max-truncation-rate` stop-line receipt |
+| C. Operator Docs | 10/10 | CHANGELOG `[2.0.0]` section, SECURITY.md `2.0.x`, handbook current |
+| D. Shipping Hygiene | 10/10 | Version matches tag enforcement; ruff clean; pytest coverage floor 90; Atlas check; clean wheel + sdist |
+| E. Identity (soft) | 10/10 | Logo, translations, landing page, metadata present |
+| **Overall** | **50/50** | |
+
+### Type-Checking (Pyright) Status — v2.0.0
+
+- **Measured:** `pyright aspire/` reports **41 errors, 0 warnings, 0 informations**
+  (standard mode, Python 3.10, measured 2026-12-06 on the CPU venv).
+- **Nature:** legacy type debt in the torch / transformers / peft / cloud-SDK
+  boundary (e.g. `reportArgumentType`, `reportCallIssue`, `reportAttributeAccessIssue`,
+  `reportPrivateImportUsage` against third-party stubs). These are not trivial
+  one-line fixes and clearing them cleanly would require broad `type: ignore`
+  bloat or re-typing third-party surfaces.
+- **Decision:** the Pyright CI step **keeps `continue-on-error: true`** so the
+  known debt does not block the release, but it is recorded here (41 errors) so no
+  silent debt remains. Typechecking is not yet enforced; enforcing it is deferred
+  to a dedicated typing pass.
+
+---
+
+## 1.0.0 Remediation (historical)
 
 ## Pre-Remediation Assessment
 

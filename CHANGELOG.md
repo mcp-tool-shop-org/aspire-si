@@ -7,8 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-06
+
+The first major release of **aspire-si**. It consolidates two sessions of
+supply-chain and runtime hardening behind a single version bump. The installed
+`aspire` import package keeps its public API; the major bump reflects the
+hardened dependency floors, the new `aspire-si-gates>=1.8.0` runtime dependency,
+and the stricter default safety posture.
+
 ### Added
 
+- **Hardened dependency floors** (Session 1): every base dependency floor is
+  raised against 2025–2026 advisories and resolves cleanly on CPU torch with
+  Python 3.11/3.12 (e.g. `accelerate>=1.16.0` for CVE-2026-69112, `torch>=2.10.0`,
+  `transformers>=5.3.0`, `protobuf>=6.33.5`).
+- **Isolated optional extras** (Session 1): cloud teacher SDKs (`anthropic`,
+  `openai`) and `wandb` moved out of the base runtime into opt-in extras —
+  `[cloud]` (with the backward-compatible `[teachers]` alias), `[wandb]`, and the
+  convenience `[all]` — so `import aspire` works with them absent and no
+  third-party SDK is pulled in unless requested.
+- **Strict dependency audit** (Session 1): the `dep-audit` CI job installs the
+  full tree with `[all]` and runs `pip-audit --strict --desc` against PyPI's
+  advisory database, so a vulnerable transitive pin fails CI.
+- **`aspire-si-gates>=1.8.0` runtime dependency** (Session 2): now a first-class
+  base dependency with a `gates_identity()` SHA-256 parity check
+  (`verify_gates_identity`), so a swapped or tampered gates module is detected at
+  runtime rather than silently trusted.
+- **Host page-cache memory-projection guard** (Session 2): projects host
+  page-cache memory before a run and halts rather than driving the host into
+  thrash.
+- **`--allow-uncalibrated-device` fence** (Session 2): NPU/iGPU runs on
+  uncalibrated devices are refused unless the operator explicitly opts in with the
+  flag, which is recorded in the receipt.
+- **Configurable `--max-truncation-rate` stop-line** (Session 2): the truncation
+  stop-line is operator-configurable and its value is written into the run
+  receipt.
+- **ScalarScope `1.1` export fields** (Session 2): `steps_are_time`,
+  `replayed_scores`, and evaluator metadata are recorded so ScalarScope reads a
+  run's step axis and score provenance correctly.
 - `examples/verifier-distill/s2_grpo_smoke.py`: `--t0-pass` runs the S2 v1.1 greedy T=0, n=1 pass over Set U union C
   (184 items, C inside U, batch 1) on the base model or a saved `--checkpoint` adapter, through the trainer's own
   `run_v11_t0_pass`, so its outputs compare with the step-0 pass. It needs `--s2-v11` and `--pass-id`, refuses every
@@ -17,12 +53,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   run resumes by item against a sha-checked header. `--venue colab` skips the 5090 preflight and records `nvidia-smi`
   instead. No trainer function changed. Coverage: 90.18% overall, floor 90 (CI enforces 90).
 
+### Changed
+
+- **Safe weight loading enforced by default** (Session 1): `torch.load(...,
+  weights_only=True)` on every checkpoint load plus `use_safetensors=True` on
+  Hugging Face model loads; CI and the package set
+  `TORCH_FORCE_WEIGHTS_ONLY_LOAD=1` process-wide so a forgotten call still refuses
+  pickles.
+- Version bumped `1.5.0 → 2.0.0`; the stale `aspire.__version__` drift is
+  corrected so `pyproject.toml` and the import package agree.
+
 ### Fixed
 
 - `examples/verifier-distill/quote_rule.py`: `classify_quote_rung` treats `[...]`, `[…]`, `. . .`, and `…` as
   ellipsis separators, and tries punctuation-stripped matching per segment when an ellipsis is present
   (diagnostic labels only; reward unchanged; waterfall counts reported before this change overstate
   fuzzy/unmatched slightly).
+
+### Security
+
+- Supported-versions table now covers `2.0.x`; SECURITY.md documents the
+  `weights_only=True` + `use_safetensors=True` enforcement, the gates identity
+  parity check, and the isolated `[cloud]` extras.
 
 ## [1.5.0] - 2026-11-07
 

@@ -7,6 +7,18 @@
 
 ---
 
+## v2.0.0 Release Gate (2026-12-06)
+
+- [x] `[all]` Version consistent across `pyproject.toml` and `aspire.__version__` = `2.0.0` (2026-12-06) — `__version__` drift from `1.5.0` corrected; CLI/doctor/diagnose read it dynamically, version tests pass
+- [x] `[all]` CHANGELOG `[2.0.0] - 2026-12-06` section covers Session 1 (hardened floors, isolated `[cloud]`/`[wandb]`/`[all]` extras, `weights_only=True` + `use_safetensors=True`, strict `dep-audit`) and Session 2 (`aspire-si-gates>=1.8.0` + `gates_identity()` parity, page-cache guard, `--allow-uncalibrated-device`, `--max-truncation-rate`, ScalarScope 1.1 fields) (2026-12-06)
+- [x] `[pypi]` SECURITY.md supported versions include `2.0.x`; safe-load + isolated cloud extras documented (2026-12-06)
+- [x] `[all]` `ruff check aspire/` clean (2026-12-06)
+- [x] `[all]` `pytest --cov=aspire --cov-fail-under=90` passes (2026-12-06)
+- [x] `[all]` `npx @dogfood-lab/atlas@1.28.0 check` passes (2026-12-06)
+- [⚠] `[all]` Pyright: **41 errors, 0 warnings** measured on `aspire/` (2026-12-06) — legacy torch/transformers/peft/cloud-SDK stub debt; CI step keeps `continue-on-error: true` (typechecking NOT enforced yet); count recorded in SCORECARD.md so no silent debt. Not a hard-gate blocker.
+
+---
+
 ## A. Security Baseline
 
 - [x] `[all]` SECURITY.md exists (report email, supported versions, response timeline) (2026-02-27)
