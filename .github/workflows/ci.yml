@@ -53,7 +53,7 @@ jobs:
           enable-cache: true
 
       - name: Install locked dependencies
-        run: uv sync --locked --extra dev --extra cloud --extra wandb --python "${{ matrix.python-version }}"
+        run: uv sync --locked --extra cpu --extra dev --extra cloud --extra wandb --python "${{ matrix.python-version }}"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: matrix.python-version == '3.12'
@@ -127,5 +127,5 @@ jobs:
 
       - name: Export locked closure and audit
         run: |
-          uv export --locked --all-extras --no-emit-project --format requirements-txt -o locked-requirements.txt
+          uv export --locked --extra gpu --extra cloud --extra wandb --extra dev --extra forge --extra teachers --all-groups --no-emit-project --format requirements-txt -o locked-requirements.txt
           uv run --no-sync pip-audit --no-deps -r locked-requirements.txt --strict --desc

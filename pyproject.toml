@@ -70,6 +70,12 @@ forge = [
     "Pillow>=10.0.0",
     "gradio>=4.0.0",
 ]
+cpu = [
+    "torch>=2.10.0",
+]
+gpu = [
+    "torch>=2.10.0",
+]
 
 [dependency-groups]
 audit = [
@@ -103,9 +109,30 @@ include = [
 
 [tool.uv]
 environments = [
-    "python_full_version >= '3.11' and sys_platform == 'linux'",
-    "python_full_version >= '3.11' and sys_platform == 'win32'",
-    "python_full_version >= '3.11' and sys_platform == 'darwin'",
+    "python_full_version >= '3.11' and python_full_version < '3.14' and platform_python_implementation == 'CPython' and sys_platform == 'linux'",
+    "python_full_version >= '3.11' and python_full_version < '3.14' and platform_python_implementation == 'CPython' and sys_platform == 'win32'",
+    "python_full_version >= '3.11' and python_full_version < '3.14' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'",
+]
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "gpu" },
+    ],
+]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform != 'darwin'" },
+    { index = "pypi", extra = "gpu" },
 ]
 
 [tool.ruff]
