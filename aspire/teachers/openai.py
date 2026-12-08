@@ -3,6 +3,7 @@ OpenAI-based teacher implementation.
 """
 
 import json
+import math
 import os
 
 try:
@@ -111,13 +112,18 @@ Respond with JSON only:
 
         try:
             data = json.loads(response.choices[0].message.content)
+            if not isinstance(data, dict):
+                raise ValueError("Expected JSON object")
+            difficulty = data.get("difficulty", 0.5)
+            if isinstance(difficulty, bool) or not math.isfinite(float(difficulty)):
+                difficulty = 0.5
             return TeacherChallenge(
                 challenge_type=challenge_type,
-                content=data["challenge"],
+                content=str(data["challenge"]),
                 context=data.get("context"),
-                difficulty=data.get("difficulty", 0.5),
+                difficulty=min(1.0, max(0.0, float(difficulty))),
             )
-        except (json.JSONDecodeError, KeyError):
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
             return TeacherChallenge(
                 challenge_type=challenge_type,
                 content=response.choices[0].message.content,
@@ -176,31 +182,55 @@ Respond with JSON:
 
         try:
             data = json.loads(response.choices[0].message.content)
+            if not isinstance(data, dict):
+                raise ValueError("Expected JSON object")
 
+            raw_overall = data["overall_score"]
+            if isinstance(raw_overall, bool):
+                raise ValueError("overall_score must be numeric")
+            overall_score = float(raw_overall)
+            if not math.isfinite(overall_score):
+                raise ValueError("overall_score must be finite")
+
+            raw_dims = data.get("dimension_scores")
             dimension_scores = []
-            for ds in data.get("dimension_scores", []):
+            for ds in raw_dims if isinstance(raw_dims, list) else []:
+                if not isinstance(ds, dict):
+                    continue
                 try:
                     dim = EvaluationDimension(ds["dimension"])
+                    raw_ds_score = ds["score"]
+                    if isinstance(raw_ds_score, bool):
+                        continue
+                    ds_score = float(raw_ds_score)
+                    if not math.isfinite(ds_score):
+                        continue
                     dimension_scores.append(
                         DimensionScore(
                             dimension=dim,
-                            score=ds["score"],
-                            explanation=ds.get("explanation", ""),
+                            score=min(10.0, max(0.0, ds_score)),
+                            explanation=str(ds.get("explanation", "")),
                         )
                     )
-                except (ValueError, KeyError):
+                except (ValueError, KeyError, TypeError):
                     continue
 
             return TeacherEvaluation(
-                overall_score=data["overall_score"],
+                overall_score=min(10.0, max(0.0, overall_score)),
                 dimension_scores=dimension_scores,
-                reasoning=data.get("reasoning", ""),
+                reasoning=str(data.get("reasoning", "")),
                 improved_response=data.get("improved_response"),
-                strengths=data.get("strengths", []),
-                weaknesses=data.get("weaknesses", []),
-                suggestions=data.get("suggestions", []),
+                strengths=[str(s) for s in data.get("strengths") or []]
+                if isinstance(data.get("strengths"), list)
+                else [],
+                weaknesses=[str(s) for s in data.get("weaknesses") or []]
+                if isinstance(data.get("weaknesses"), list)
+                else [],
+                suggestions=[str(s) for s in data.get("suggestions") or []]
+                if isinstance(data.get("suggestions"), list)
+                else [],
             )
-        except (json.JSONDecodeError, KeyError):
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
             return TeacherEvaluation(
                 overall_score=5.0,
                 dimension_scores=[],

@@ -174,7 +174,7 @@ def parse_code(code: str, language: Language) -> dict[str, Any]:
                     if node.module:
                         result["imports"].append(node.module)
 
-        except SyntaxError as e:
+        except (SyntaxError, ValueError, RecursionError) as e:
             result["error"] = str(e)
 
     # For other languages, we'd use tree-sitter or language-specific parsers
@@ -239,19 +239,24 @@ def extract_code_features(code: str, language: Language) -> CodeFeatures:
                     complexity += len(node.values) - 1
             features.cyclomatic_complexity = complexity
 
-            # Calculate nesting depth
-            def get_depth(node, current=0):
-                max_depth = current
+            # Calculate nesting depth iteratively to avoid RecursionError on deeply nested ASTs.
+            max_depth = 0
+            stack: list[tuple[ast.AST, int]] = [(tree, 0)]
+            while stack:
+                node, current = stack.pop()
+                if current > max_depth:
+                    max_depth = current
                 for child in ast.iter_child_nodes(node):
-                    if isinstance(child, (ast.If, ast.For, ast.While, ast.With, ast.Try)):
-                        max_depth = max(max_depth, get_depth(child, current + 1))
-                    else:
-                        max_depth = max(max_depth, get_depth(child, current))
-                return max_depth
+                    next_depth = (
+                        current + 1
+                        if isinstance(child, (ast.If, ast.For, ast.While, ast.With, ast.Try))
+                        else current
+                    )
+                    stack.append((child, next_depth))
 
-            features.max_nesting_depth = get_depth(tree)
+            features.max_nesting_depth = max_depth
 
-        except SyntaxError:
+        except (SyntaxError, ValueError, RecursionError):
             pass  # Return default features if parsing fails
 
     return features
@@ -323,6 +328,7 @@ class CodeAnalyzer:
         # Write code to temp file for tools that need it
         with tempfile.NamedTemporaryFile(
             mode="w",
+            encoding="utf-8",
             suffix=".py",
             delete=False,
         ) as f:

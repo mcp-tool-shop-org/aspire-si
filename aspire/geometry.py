@@ -103,6 +103,10 @@ class GeometryRecorder:
             raise ValueError("every must be 1 or more.")
         if self.window < 1:
             raise ValueError("window must be 1 or more.")
+        if self.dip_window < 1:
+            raise ValueError("dip_window must be 1 or more.")
+        if not math.isfinite(self.dip_threshold) or self.dip_threshold <= 0:
+            raise ValueError("dip_threshold must be a finite positive number.")
 
     def _axis_metadata(self) -> dict[str, Any]:
         """The 1.1 fields: what a step is, and where the scalars come from.
@@ -172,12 +176,18 @@ class GeometryRecorder:
     ) -> None:
         """Record one step directly: a state vector and 0-10 scores by dimension and teacher."""
         vector = np.asarray(state, dtype=np.float64).reshape(-1)
+        if vector.size == 0:
+            raise ValueError("State vector must not be empty.")
+        if not np.all(np.isfinite(vector)):
+            raise ValueError("State vector must contain only finite numbers.")
         if self._steps and vector.shape != self._steps[0].state.shape:
             raise ValueError(
                 f"Every state must have the same size; the first had {self._steps[0].state.size}, "
                 f"this one has {vector.size}."
             )
-        self._pending.append(_Step(vector, dict(scores), dict(teacher_scores or {})))
+        clean_scores = _finite_score_map(scores, "scores")
+        clean_teacher_scores = _finite_score_map(teacher_scores or {}, "teacher_scores")
+        self._pending.append(_Step(vector, clean_scores, clean_teacher_scores))
         if len(self._pending) >= self.every:
             self._flush()
 
@@ -288,6 +298,8 @@ class GeometryRecorder:
 def pool_hidden_states(hidden_states: Any, attention_mask: Any | None = None) -> np.ndarray:
     """Mean over the unmasked tokens of each sequence, then over the batch: one vector."""
     hidden = _to_numpy(hidden_states)
+    if hidden.ndim == 0 or hidden.size == 0:
+        raise ValueError(f"Hidden states must be non-empty; got shape {hidden.shape}.")
     if hidden.ndim == 1:
         return hidden
     if hidden.ndim == 2:
@@ -302,6 +314,18 @@ def pool_hidden_states(hidden_states: Any, attention_mask: Any | None = None) ->
     totals = weights.sum(axis=1)
     pooled = (hidden * weights).sum(axis=1) / np.maximum(totals, 1.0)
     return pooled.mean(axis=0)
+
+
+def _finite_score_map(mapping: Mapping[str, float], label: str) -> dict[str, float]:
+    cleaned: dict[str, float] = {}
+    for key, value in mapping.items():
+        if isinstance(value, bool):
+            raise ValueError(f"{label}[{key!r}] must be numeric, not bool.")
+        val = float(value)
+        if not math.isfinite(val):
+            raise ValueError(f"{label}[{key!r}] must be finite, got {val!r}.")
+        cleaned[str(key)] = val
+    return cleaned
 
 
 def _to_numpy(value: Any) -> np.ndarray:

@@ -1,30 +1,40 @@
 # aspire-si: how it works
 
-Mapped at 2026-12-06 from commit 9051d6d by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit b5c460f by Atlas 1.28.0.
 
 ## What this is
 
 ASPIRE training system (student, critic, teachers) with a training-dynamics export for ScalarScope (written by a person)
 
-8 parts, mostly Python (187 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 4 doors; the busiest is CI, which reaches 4 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
+9 parts, mostly Python (189 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2026-12-06 (2ecbc1a)
+## What changed since 2026-12-06 (9051d6d)
 
-- examples/verifier-distill/ is now also read by tests/test_verifier_s2_track_c3.py.
-- 2 files added and 22 changed content, across 6 parts.
+- fuzz now imports aspire.
+- fuzz now imports integrations.
+- tests now imports fuzz.
+- CI's pull request trigger no longer names `.github/workflows/**`, `aspire/**`, `atlas/**`, `examples/**`, `integrations/**`, `pyproject.toml` and `tests/**`.
+- CI's push trigger now also names `fuzz/**`, `site/package*.json` and `uv.lock`.
+- CI now also runs tests/test_fuzz_harnesses.py.
+- And 6 more changes to doors.
+- aspire/ is now also read by SHIP_GATE.md.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 4 files added, 1 removed and 31 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main touching 7 paths; on a push to main touching 7 paths; or by hand. Runs examples/geometry_demo.py and tests/; checks aspire/ and integrations/.
-2. **Release to PyPI.** When a release is published. Checks aspire/ and integrations/.
-3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **aspire** (a command people run). Runs aspire/cli.py.
+1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs examples/geometry_demo.py and tests/; checks aspire/ and fuzz/.
+2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 13 * * 5`), Friday at 13:13 UTC; or by hand. Runs no file this map can see.
+4. **Release to PyPI.** When a tag matching `v*` is pushed; or by hand. Runs no file this map can see.
+5. **aspire** (a command people run). Runs aspire/cli.py.
 
 ## What happens through CI
 
-1. The workflow runs examples/geometry_demo.py in examples and tests/ in tests; it checks aspire/ in aspire and integrations/ in integrations.
+1. The workflow runs examples/geometry_demo.py in examples and tests/ in tests; it checks aspire/ in aspire and fuzz/ in fuzz.
    1. Inside examples/geometry_demo.py, `main` does, in order: `GeometryRecorder` (aspire) and `record_step` (GeometryRecorder).
-2. It uploads coverage to Codecov.
+2. That reaches integrations (16 files).
+3. It uploads coverage to Codecov.
 
 ## Who reads the results
 
@@ -32,22 +42,25 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Release to PyPI** checks aspire/ and integrations/, and publishes to PyPI.
-
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**Release to PyPI** runs no file this map can see and publishes to PyPI, creates a GitHub release, and uploads dist/* to the release, on a tag push.
 
 **aspire** (a command people run) runs aspire/cli.py.
 
 ## What breaks what
 
-- **aspire** is imported by 1 part (examples), and by 1 more only from tests; it sits on the path of 3 doors.
-- **integrations** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
+- **aspire** is imported by 2 parts (examples, fuzz), and by 1 more only from tests; it sits on the path of 2 doors.
+- **integrations** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 1 door.
 - **examples** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 1 door.
 
 ## What tends to change together
 
 - **examples/sft-experiment/critic_heads.py** and **examples/sft-experiment/critic_heads_run.py** changed together in 8 of 10 commits, inside the examples part.
-- **examples/verifier-distill/s2_grpo_smoke.py** and **tests/test_verifier_s2.py** changed together in 15 of 20 commits, and the tests part imports the examples part.
+- **examples/verifier-distill/s2_grpo_smoke.py** and **tests/test_verifier_s2.py** changed together in 16 of 21 commits, and the tests part imports the examples part.
 
 1 file changed together with its own test, as expected.
 

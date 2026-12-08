@@ -53,9 +53,9 @@ setup() {
   rm -rf aspire-si && mkdir aspire-si && tar -xzf aspire-si.tar.gz -C aspire-si
   # Refuse a host whose driver or GPU cannot run this, before installing anything.
   python aspire-si/examples/sft-experiment/host_check.py --min-cuda 13.0 --min-memory-gb 90
-  python -m pip install -q --upgrade pip
-  python -m pip install -q vllm pytest
-  python -m pip install -q -e ./aspire-si
+  uv sync --project ./aspire-si --locked --extra dev
+  uv tool install --quiet vllm
+  export PATH="$J/aspire-si/.venv/bin:$HOME/.local/bin:$PATH"
   python -c "import torch, transformers, peft; print('torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
   # The seed split's tests, here with CUDA, so the GPU-stream test runs too.
   (cd aspire-si && python -m pytest tests/test_critic_init_seed.py -q -p no:cacheprovider)

@@ -4,6 +4,7 @@ Dialogue manager - orchestrates dialogue generation and caching.
 
 import hashlib
 import json
+import math
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -28,23 +29,40 @@ def _canonical_signature(signature: dict) -> str:
 
 def _evaluation_from_dict(data: dict) -> TeacherEvaluation:
     """A teacher evaluation back from ``TeacherEvaluation.to_dict()``."""
+    if not isinstance(data, dict):
+        raise TypeError("Evaluation data must be a dict")
+    raw_overall = data["overall_score"]
+    if isinstance(raw_overall, bool):
+        raise ValueError("overall_score must be numeric")
+    overall_score = float(raw_overall)
+    if not math.isfinite(overall_score):
+        raise ValueError("overall_score must be finite")
+
     dimension_scores = []
-    for item in data.get("dimension_scores") or []:
+    raw_dims = data.get("dimension_scores")
+    for item in raw_dims if isinstance(raw_dims, list) else []:
+        if not isinstance(item, dict):
+            continue
         try:
             dimension = EvaluationDimension(item["dimension"])
-            score = float(item["score"])
+            raw_score = item["score"]
+            if isinstance(raw_score, bool):
+                continue
+            score = float(raw_score)
+            if not math.isfinite(score):
+                continue
         except (KeyError, TypeError, ValueError):
             continue
-        dimension_scores.append(DimensionScore(dimension, score, item.get("explanation", "")))
+        dimension_scores.append(DimensionScore(dimension, score, str(item.get("explanation", ""))))
     return TeacherEvaluation(
-        overall_score=data["overall_score"],
+        overall_score=overall_score,
         dimension_scores=dimension_scores,
-        reasoning=data["reasoning"],
+        reasoning=str(data["reasoning"]),
         improved_response=data.get("improved_response"),
-        strengths=data.get("strengths", []),
-        weaknesses=data.get("weaknesses", []),
-        suggestions=data.get("suggestions", []),
-        metadata=data.get("metadata", {}),
+        strengths=data.get("strengths", []) if isinstance(data.get("strengths"), list) else [],
+        weaknesses=data.get("weaknesses", []) if isinstance(data.get("weaknesses"), list) else [],
+        suggestions=data.get("suggestions", []) if isinstance(data.get("suggestions"), list) else [],
+        metadata=data.get("metadata", {}) if isinstance(data.get("metadata"), dict) else {},
     )
 
 
@@ -54,17 +72,22 @@ def _dialogue_from_dict(data: dict) -> GeneratedDialogue:
     The turns are not rebuilt; the response the final evaluation scored is kept, falling back
     to the last cached turn's reply for caches written before it was stored.
     """
-    turns = data.get("turns") or []
+    if not isinstance(data, dict):
+        raise TypeError("Dialogue data must be a dict")
+    raw_turns = data.get("turns")
+    turns = raw_turns if isinstance(raw_turns, list) else []
     final_response = data.get("final_response")
     if final_response is None:
-        final_response = turns[-1]["response"] if turns else data["initial_response"]
+        final_response = (
+            turns[-1]["response"] if turns and isinstance(turns[-1], dict) else data["initial_response"]
+        )
     return GeneratedDialogue(
         prompt=data["prompt"],
         initial_response=data["initial_response"],
         history=DialogueHistory(prompt=data["prompt"], initial_response=data["initial_response"]),
         final_evaluation=_evaluation_from_dict(data["final_evaluation"]),
         turn_evaluations=[],
-        metadata=data.get("metadata", {}),
+        metadata=data.get("metadata", {}) if isinstance(data.get("metadata"), dict) else {},
         final_response=final_response,
     )
 
@@ -160,21 +183,24 @@ class DialogueManager:
             return None
 
         try:
-            with open(cache_path) as f:
+            with open(cache_path, encoding="utf-8") as f:
                 data = json.load(f)
+            if not isinstance(data, dict):
+                return None
 
             # A cached entry whose stored signature differs from this run's is a mismatched
             # dialogue (different config/seed): treat it as a miss so it regenerates rather than
             # being silently reused. Entries without a signature predate this field and are
             # accepted for backward compatibility.
             cached_signature = data.get(_SIGNATURE_KEY)
-            if cached_signature is not None and _canonical_signature(
-                cached_signature
-            ) != _canonical_signature(self.cache_signature):
-                return None
+            if cached_signature is not None:
+                if not isinstance(cached_signature, dict):
+                    return None
+                if _canonical_signature(cached_signature) != _canonical_signature(self.cache_signature):
+                    return None
 
             return _dialogue_from_dict(data)
-        except (json.JSONDecodeError, KeyError):
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError, UnicodeDecodeError, OSError):
             return None
 
     def _save_to_cache(self, dialogue: GeneratedDialogue) -> None:
@@ -202,7 +228,7 @@ class DialogueManager:
             ],
         }
 
-        with open(cache_path, "w") as f:
+        with open(cache_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
 
     async def get_dialogue(
@@ -281,11 +307,11 @@ class DialogueManager:
 
         for cache_file in self.cache_dir.glob("*.json"):
             try:
-                with open(cache_file) as f:
+                with open(cache_file, encoding="utf-8") as f:
                     data = json.load(f)
 
                 yield _dialogue_from_dict(data)
-            except (json.JSONDecodeError, KeyError):
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError, UnicodeDecodeError, OSError):
                 continue
 
     def clear_cache(self) -> int:

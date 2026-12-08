@@ -205,8 +205,24 @@ class AspireConfig(BaseSettings):
         """Load configuration from YAML file."""
         import yaml
 
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
+        from aspire.errors import ConfigError
+
+        try:
+            text = Path(path).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as error:
+            raise ConfigError(f"Could not read config file {path}.", cause=error) from error
+
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError as error:
+            raise ConfigError(f"Invalid YAML in config file {path}.", cause=error) from error
+
+        if data is None:
+            data = {}
+        if not isinstance(data, dict):
+            raise ConfigError(
+                f"Config file {path} must contain a YAML mapping, got {type(data).__name__}."
+            )
         return cls(**data)
 
     def to_yaml(self, path: Path) -> None:

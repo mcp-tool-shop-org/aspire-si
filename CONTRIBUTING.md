@@ -52,8 +52,8 @@ python -m venv .venv
 # Linux/Mac:
 source .venv/bin/activate
 
-# Install in editable mode with dev dependencies
-pip install -e ".[dev]"
+# Install locked dev dependencies with uv
+uv sync --locked --extra dev
 ```
 
 ### Verify Installation
@@ -178,12 +178,13 @@ Use markers for special test categories:
 1. **Update your branch** with the latest upstream changes:
    ```bash
    git fetch upstream
-   git rebase upstream/master
+   git rebase upstream/main
    ```
 
-2. **Run the full test suite**:
+2. **Run the test suite and fuzz/property tests**:
    ```bash
-   pytest tests/ -v
+   pytest tests/ -q --ignore=tests/integration
+   pytest -W error tests/test_fuzz_harnesses.py
    ```
 
 3. **Run linting and type checking**:
@@ -200,7 +201,7 @@ Use markers for special test categories:
 ### Submitting
 
 1. Push your branch to your fork
-2. Open a pull request against `master`
+2. Open a pull request against `main`
 3. Fill out the PR template with:
    - Description of changes
    - Related issues

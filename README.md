@@ -29,6 +29,7 @@
   <a href="https://pypi.org/project/aspire-si/"><img src="https://img.shields.io/pypi/v/aspire-si" alt="PyPI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
   <a href="https://mcp-tool-shop-org.github.io/aspire-si/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/aspire-si"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/aspire-si/badge" alt="OpenSSF Scorecard" /></a>
 </p>
 
 ---
