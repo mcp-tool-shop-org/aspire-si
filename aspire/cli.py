@@ -98,8 +98,15 @@ def run() -> None:
 def _read_prompts(path: Path) -> list[str]:
     if not path.exists():
         raise ConfigError(f"The prompts file {path} does not exist.", hint="Check the --prompts path.")
+    if path.is_dir():
+        raise ConfigError(
+            f"The prompts path {path} is a directory, not a file.",
+            hint="Check the --prompts path.",
+        )
     try:
         prompts = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as error:
+        raise ConfigError(f"Could not read prompts file {path}.", cause=error) from error
     except json.JSONDecodeError as error:
         raise ConfigError(
             f"The prompts file {path} is not valid JSON.",
@@ -270,8 +277,15 @@ def evaluate(
 def _read_pairs(path: Path) -> list[tuple[str, str]]:
     if not path.exists():
         raise ConfigError(f"The pairs file {path} does not exist.", hint="Check the --pairs path.")
+    if path.is_dir():
+        raise ConfigError(
+            f"The pairs path {path} is a directory, not a file.",
+            hint="Check the --pairs path.",
+        )
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as error:
+        raise ConfigError(f"Could not read pairs file {path}.", cause=error) from error
     except json.JSONDecodeError as error:
         raise ConfigError(
             f"The pairs file {path} is not valid JSON.",

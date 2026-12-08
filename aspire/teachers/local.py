@@ -9,6 +9,7 @@ Enables using local LLMs (via transformers) as teachers, useful for:
 """
 
 import json
+import math
 import re
 
 import torch
@@ -60,11 +61,13 @@ def _repair_escapes(text: str) -> str:
 
 
 def _clamp_score(value: object) -> float | None:
+    if isinstance(value, bool):
+        return None
     try:
         score = float(value)  # type: ignore[arg-type]
     except (TypeError, ValueError):
         return None
-    if score != score:  # NaN
+    if not math.isfinite(score):
         return None
     return min(10.0, max(0.0, score))
 
@@ -108,8 +111,9 @@ def parse_evaluation(response: str, generate_improved: bool, teacher_name: str) 
     data = extract_json_object(response)
     overall = _clamp_score(data.get("overall_score")) if data else None
     if data is not None and overall is not None:
+        raw_dims = data.get("dimension_scores")
         dimension_scores = []
-        for item in data.get("dimension_scores") or []:
+        for item in raw_dims if isinstance(raw_dims, list) else []:
             if not isinstance(item, dict):
                 continue
             try:
@@ -121,13 +125,25 @@ def parse_evaluation(response: str, generate_improved: bool, teacher_name: str) 
                 continue
             dimension_scores.append(DimensionScore(dimension, score, str(item.get("explanation", ""))))
         improved = data.get("improved_response") if generate_improved else None
+        raw_strengths = data.get("strengths")
+        raw_weaknesses = data.get("weaknesses")
+        strengths = (
+            [str(s) for s in raw_strengths if isinstance(s, str)]
+            if isinstance(raw_strengths, list)
+            else []
+        )
+        weaknesses = (
+            [str(s) for s in raw_weaknesses if isinstance(s, str)]
+            if isinstance(raw_weaknesses, list)
+            else []
+        )
         return TeacherEvaluation(
             overall_score=overall,
             dimension_scores=dimension_scores,
             reasoning=str(data.get("reasoning", "")) or response,
             improved_response=improved if isinstance(improved, str) and improved.strip() else None,
-            strengths=[str(s) for s in data.get("strengths") or [] if isinstance(s, str)],
-            weaknesses=[str(s) for s in data.get("weaknesses") or [] if isinstance(s, str)],
+            strengths=strengths,
+            weaknesses=weaknesses,
             metadata={"teacher": teacher_name, "parse": "json"},
         )
 
@@ -151,7 +167,10 @@ def extract_score(response: str) -> float | None:
     for pattern in patterns:
         match = re.search(pattern, response)
         if match:
-            return min(10.0, max(0.0, float(match.group(1))))
+            score = float(match.group(1))
+            if not math.isfinite(score):
+                return None
+            return min(10.0, max(0.0, score))
     return None
 
 

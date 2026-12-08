@@ -40,9 +40,9 @@ setup() {
   rm -rf aspire-si && mkdir aspire-si && tar -xzf aspire-si.tar.gz -C aspire-si
   # Refuse a host whose driver or GPU cannot run this, before installing anything.
   python aspire-si/examples/sft-experiment/host_check.py --min-cuda 13.0 --min-memory-gb 80
-  python -m pip install -q --upgrade pip
-  python -m pip install -q vllm
-  python -m pip install -q -e ./aspire-si
+  uv sync --project ./aspire-si --locked --no-dev
+  uv tool install --quiet vllm
+  export PATH="$J/aspire-si/.venv/bin:$HOME/.local/bin:$PATH"
   python -c "import torch, vllm, transformers, peft; print('torch', torch.__version__, 'vllm', vllm.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
   for m in $BASE $TEACHER; do
     hf download "$m" --quiet > /dev/null

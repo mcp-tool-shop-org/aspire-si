@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import random
+import re
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
@@ -135,6 +136,8 @@ class GitHubRepoCollector:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.github_token = github_token or os.environ.get("GITHUB_TOKEN")
 
+    _REPO_SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$")
+
     def clone_repo(self, repo: str, shallow: bool = True) -> Path:
         """
         Clone a GitHub repository.
@@ -146,7 +149,16 @@ class GitHubRepoCollector:
         Returns:
             Path to cloned repository
         """
-        repo_path = self.cache_dir / repo.replace("/", "_")
+        if not isinstance(repo, str) or not self._REPO_SLUG_RE.match(repo):
+            raise ValueError(f"Invalid GitHub repository slug: {repo!r}")
+        owner, name = repo.split("/", 1)
+        if owner in (".", "..") or name in (".", ".."):
+            raise ValueError(f"Invalid GitHub repository slug: {repo!r}")
+
+        cache_root = self.cache_dir.resolve()
+        repo_path = (cache_root / f"{owner}_{name}").resolve()
+        if not repo_path.is_relative_to(cache_root):
+            raise ValueError(f"Repository path escapes cache directory: {repo!r}")
 
         if repo_path.exists():
             return repo_path
