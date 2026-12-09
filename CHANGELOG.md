@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-08
+
+### Added
+
+- **OpenSSF Scorecard & Best Practices compliance**: added `.github/workflows/scorecard.yml` for weekly SARIF/OIDC Scorecard audits and the OpenSSF Best Practices passing badge in `README.md`.
+- **Fuzzing & property-test harnesses**: added `fuzz/fuzz_aspire.py` and deterministic fuzz/property tests (`tests/test_fuzz_harnesses.py`) executed with warnings-as-errors in CI.
+- **Reproducible `uv.lock` lockfile**: committed locked dependency graph including `cpu`/`gpu` PyTorch extras for deterministic CI and release builds.
+
+### Security
+
+- **Workflow & supply-chain hardening**: SHA-pinned all GitHub Actions across `ci.yml`, `pages.yml`, `release.yml`, and `scorecard.yml` with explicit least-privilege `permissions` blocks, SLSA build provenance attestation, and strict `pip-audit` checks on the exported lockfile closure.
+- **Runtime & script hardening**: tightened input validation, safe path/subprocess handling, and pinned setup steps across `aspire/` core modules, `integrations/code/`, `examples/`, `SECURITY.md`, and `CONTRIBUTING.md`.
+
 ## [2.0.0] - 2026-12-06
 
 The first major release of **aspire-si**. It consolidates two sessions of
