@@ -185,6 +185,8 @@ class GitHubRepoCollector:
         max_files: int = 100,
         min_lines: int = 10,
         max_lines: int = 500,
+        max_bytes: int = 200_000,
+        max_line_bytes: int = 4_096,
     ) -> Iterator[tuple[str, str]]:
         """
         Collect code files from a repository.
@@ -195,6 +197,8 @@ class GitHubRepoCollector:
             max_files: Maximum number of files
             min_lines: Minimum lines per file
             max_lines: Maximum lines per file
+            max_bytes: Maximum file size in bytes (skipped before reading)
+            max_line_bytes: Maximum UTF-8 byte length of any single line
 
         Yields:
             (filename, code) tuples
@@ -236,6 +240,9 @@ class GitHubRepoCollector:
                     resolved = path.resolve(strict=True)
                     if not resolved.is_relative_to(repo_path):
                         continue
+                    if resolved.stat().st_size > max_bytes:
+                        logger.debug(f"Skipping oversized file {path} (> {max_bytes} bytes)")
+                        continue
                     code = resolved.read_text(encoding="utf-8", errors="ignore")
                 except (OSError, UnicodeDecodeError) as e:
                     logger.debug(f"Skipping file {path}: {e}")
@@ -243,6 +250,9 @@ class GitHubRepoCollector:
 
                 lines = code.split("\n")
                 if not (min_lines <= len(lines) <= max_lines):
+                    continue
+                if any(len(line.encode("utf-8", errors="ignore")) > max_line_bytes for line in lines):
+                    logger.debug(f"Skipping file {path} (line exceeds {max_line_bytes} bytes)")
                     continue
 
                 yield str(path.relative_to(repo_path)), code
