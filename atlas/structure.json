@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "a434d9d6b9e03c7b95c9ab418b30f1b8e9738493fcb5cfb8f2cfed3c3efd48a2",
+          "hash": "54fceeca34ab3a36c327ef42735a24693176aaa8b051f10cf8e20a3d8cbed672",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "f63a9a8be98a100e597bd970fccb6532e7e23f20c614382f41b1ec66d2242927",
+          "hash": "73e15726eaba4b6b970fc26bbe4a365bafd729bb237f18b432b19687e3f97e49",
           "path": ".github/workflows/release.yml"
         },
         {
@@ -43,7 +43,7 @@
       "dynamicReads": 6,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 2,
+      "dynamicWrites": 1,
       "entryPoints": [
         "aspire/cli.py"
       ],
@@ -53,7 +53,7 @@
       "externals": 1,
       "files": [
         {
-          "hash": "3a8d2ddc7d8e6f3e620c5c2cd31f00a68411f421a1a18bb52fdd81a487a0bad3",
+          "hash": "39ca3234a652820b5536ac600e864c2973e62dce3befa1978f0979ee18dd42a0",
           "importsFiles": [
             "aspire/config.py",
             "aspire/trainer.py"
@@ -756,30 +756,30 @@
             {
               "in": "from_yaml",
               "kind": "except",
-              "line": 212
+              "line": 214
             },
             {
               "in": "from_yaml",
               "kind": "raise",
-              "line": 213
+              "line": 215
             },
             {
               "in": "from_yaml",
               "kind": "except",
-              "line": 217
+              "line": 219
             },
             {
               "in": "from_yaml",
               "kind": "raise",
-              "line": 218
+              "line": 220
             },
             {
               "in": "from_yaml",
               "kind": "raise",
-              "line": 223
+              "line": 225
             }
           ],
-          "hash": "886384c9856772c0b78058f2e7b8f0890d2f312883a63758c2801c892101fb97",
+          "hash": "916820f2b4ec7c2f5578b5e272003e3c2e388d00709749d37463a8fdfdae35ff",
           "importsFiles": [
             "aspire/errors.py"
           ],
@@ -823,10 +823,10 @@
             {
               "in": "forward",
               "kind": "raise",
-              "line": 159
+              "line": 156
             }
           ],
-          "hash": "edc5924aa0b91bc32877a3852b3faac1f2144529b325dd4a5c5b1ebc5d6d506c",
+          "hash": "c7a69b2d261a03527547cb6ee04bc2626df23cac47566342bbbbaa0aa6222d90",
           "importsFiles": [
             "aspire/critic/base.py"
           ],
@@ -873,7 +873,7 @@
           "exports": [
             "uses_chat_template"
           ],
-          "hash": "8fcfe4d0a03767c9f86e810fae72b3d1b6701b567a34856980677603b86e639a",
+          "hash": "4e4dd30dd484c2678ff7e4d3ccb6c6f96be4d532e658318d5111a2eb86925b18",
           "importsFiles": [
             "aspire/teachers/base.py"
           ],
@@ -884,40 +884,40 @@
             {
               "in": "_evaluation_from_dict",
               "kind": "raise",
-              "line": 33
+              "line": 35
             },
             {
               "in": "_evaluation_from_dict",
               "kind": "raise",
-              "line": 36
+              "line": 38
             },
             {
               "in": "_evaluation_from_dict",
               "kind": "raise",
-              "line": 39
+              "line": 41
             },
             {
               "in": "_evaluation_from_dict",
               "kind": "except",
-              "line": 54
+              "line": 56
             },
             {
               "in": "_dialogue_from_dict",
               "kind": "raise",
-              "line": 76
+              "line": 78
             },
             {
               "in": "_load_from_cache",
               "kind": "except",
-              "line": 203
+              "line": 205
             },
             {
               "in": "iterate_cached",
               "kind": "except",
-              "line": 314
+              "line": 323
             }
           ],
-          "hash": "66d80869b6018f8053fce3ce570becfd077dff0a232be5e805d8245b5fac6f39",
+          "hash": "57499942f286724f4d03b732939c5121361e89d2cfec57633f6d3c86ecd3152e",
           "importsFiles": [
             "aspire/__init__.py",
             "aspire/dialogue/generator.py",
@@ -1002,43 +1002,50 @@
             {
               "in": "pool_hidden_states",
               "kind": "raise",
-              "line": 302
+              "line": 313
             },
             {
               "in": "pool_hidden_states",
               "kind": "raise",
-              "line": 308
+              "line": 319
             },
             {
               "in": "_finite_score_map",
               "kind": "raise",
-              "line": 323
+              "line": 334
             },
             {
               "in": "_finite_score_map",
               "kind": "raise",
-              "line": 326
+              "line": 337
             }
           ],
-          "hash": "0e013a0887ddf25248db389aa3d62cc5acc6bc3ba6531a0db916b71fba3bf6c8",
+          "hash": "27f1d0f8de53aec4b2eb29336d5796539d2932e11eee456adbbd4a99bf2dc28d",
           "path": "aspire/geometry.py",
           "sequences": [
             {
               "calls": [
                 {
-                  "line": 333,
-                  "name": "detach",
-                  "target": null,
-                  "via": "_to_numpy"
+                  "line": 300,
+                  "name": "numel",
+                  "target": null
                 },
                 {
-                  "line": 335,
+                  "branch": "hasattr(hidden_states, \"detach\") and hidden_states.ndim == …",
+                  "line": 303,
+                  "name": "detach",
+                  "target": null
+                },
+                {
+                  "branch": "hasattr(hidden_states, \"detach\") and hidden_states.ndim == …",
+                  "line": 346,
                   "name": "float",
                   "target": null,
                   "via": "_to_numpy"
                 },
                 {
-                  "line": 336,
+                  "branch": "hasattr(hidden_states, \"detach\") and hidden_states.ndim == …",
+                  "line": 347,
                   "name": "cpu",
                   "target": null,
                   "via": "_to_numpy"
@@ -1052,17 +1059,17 @@
             {
               "calls": [
                 {
-                  "line": 333,
+                  "line": 344,
                   "name": "detach",
                   "target": null
                 },
                 {
-                  "line": 335,
+                  "line": 346,
                   "name": "float",
                   "target": null
                 },
                 {
-                  "line": 336,
+                  "line": 347,
                   "name": "cpu",
                   "target": null
                 }
@@ -1075,7 +1082,7 @@
             {
               "calls": [
                 {
-                  "line": 376,
+                  "line": 387,
                   "name": "mean",
                   "target": null
                 }
@@ -1088,7 +1095,7 @@
             {
               "calls": [
                 {
-                  "line": 436,
+                  "line": 447,
                   "name": "mean",
                   "target": null
                 }
@@ -1102,7 +1109,7 @@
               "calls": [
                 {
                   "branch": "scores.shape[1] == 1",
-                  "line": 446,
+                  "line": 457,
                   "name": "var",
                   "target": null
                 }
@@ -1115,7 +1122,7 @@
             {
               "calls": [
                 {
-                  "line": 466,
+                  "line": 477,
                   "name": "mean",
                   "target": null
                 }
@@ -1134,6 +1141,7 @@
             "critic_score",
             "critic_scores",
             "encode_exchanges",
+            "final_hidden",
             "format_exchange"
           ],
           "failurePaths": [
@@ -1148,17 +1156,22 @@
               "line": 61
             },
             {
-              "in": "from_checkpoint",
+              "in": "critic_scores",
               "kind": "raise",
-              "line": 130
+              "line": 91
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 137
+              "line": 157
+            },
+            {
+              "in": "from_checkpoint",
+              "kind": "raise",
+              "line": 164
             }
           ],
-          "hash": "2eef7a65cd2af5a8cb91b6fcd787829ec481bca0c5cac658bd144db44c4e4020",
+          "hash": "b2b50b5901dc65c65f3b91f813d2c1e5959a02862e31074169bc8c10435454fe",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1263,7 +1276,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 78,
+                  "line": 106,
                   "name": "eval",
                   "target": null
                 }
@@ -1305,7 +1318,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 78,
+                  "line": 106,
                   "name": "eval",
                   "target": null,
                   "via": "critic_scores"
@@ -1611,20 +1624,20 @@
             {
               "in": "extract_json_object",
               "kind": "except",
-              "line": 51
+              "line": 53
             },
             {
               "in": "_clamp_score",
               "kind": "except",
-              "line": 68
+              "line": 70
             },
             {
               "in": "parse_evaluation",
               "kind": "except",
-              "line": 121
+              "line": 123
             }
           ],
-          "hash": "6cd476577aae3212c5e9a12266dc599a1f09ae710f068866a18710ec55cf42b4",
+          "hash": "dbb13bbfefddaf6e38d7ff3a2ed37816428e085884769a537d7429a151794afe",
           "importsFiles": [
             "aspire/teachers/base.py"
           ],
@@ -1857,50 +1870,50 @@
           "failurePaths": [
             {
               "kind": "except",
-              "line": 29
+              "line": 30
             },
             {
               "in": "build_teacher",
               "kind": "raise",
-              "line": 66
+              "line": 67
             },
             {
               "in": "build_teacher",
               "kind": "raise",
-              "line": 74
+              "line": 75
             },
             {
               "in": "build_teacher",
               "kind": "raise",
-              "line": 83
+              "line": 84
             },
             {
               "in": "load_peft_weights_into",
               "kind": "raise",
-              "line": 107
+              "line": 109
             },
             {
               "in": "_build_critic",
               "kind": "raise",
-              "line": 315
+              "line": 324
             },
             {
               "in": "_init_optimizers",
               "kind": "raise",
-              "line": 355
+              "line": 364
             },
             {
               "in": "_init_optimizers",
               "kind": "raise",
-              "line": 363
+              "line": 372
             },
             {
               "in": "_write_geometry",
               "kind": "except",
-              "line": 480
+              "line": 490
             }
           ],
-          "hash": "244401425cfe0fbb227f0d9b17b0a57e5b375b7a7f96173c2c7065c68e8fda54",
+          "hash": "dec1b354736b9f44f74ca025c73ad0dabdcdef58d3152f295a0a6ca5d5f65ef3",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1917,7 +1930,7 @@
               "calls": [
                 {
                   "branch": "not cfg.composite_members",
-                  "line": 66,
+                  "line": 67,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -1925,7 +1938,7 @@
                 },
                 {
                   "branch": "len(set(names)) != len(names)",
-                  "line": 74,
+                  "line": 75,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -1933,7 +1946,7 @@
                 },
                 {
                   "branch": "spec == \"composite\"",
-                  "line": 78,
+                  "line": 79,
                   "name": "CompositeTeacher",
                   "target": {
                     "file": "aspire/teachers/composite.py"
@@ -1941,7 +1954,7 @@
                 },
                 {
                   "branch": "not model",
-                  "line": 83,
+                  "line": 84,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -1949,14 +1962,14 @@
                 },
                 {
                   "branch": "spec == \"local\" or spec.startswith(\"local:\")",
-                  "line": 87,
+                  "line": 88,
                   "name": "get_teacher",
                   "target": {
                     "file": "aspire/teachers/registry.py"
                   }
                 },
                 {
-                  "line": 97,
+                  "line": 99,
                   "name": "get_teacher",
                   "target": {
                     "file": "aspire/teachers/registry.py"
@@ -1972,7 +1985,7 @@
               "calls": [
                 {
                   "branch": "missing",
-                  "line": 107,
+                  "line": 109,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -1987,7 +2000,7 @@
             {
               "calls": [
                 {
-                  "line": 115,
+                  "line": 117,
                   "name": "CompositeTeacher",
                   "passed": true,
                   "target": {
@@ -2003,7 +2016,7 @@
             {
               "calls": [
                 {
-                  "line": 671,
+                  "line": 676,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
@@ -5931,35 +5944,35 @@
             {
               "in": "collect_files",
               "kind": "except",
-              "line": 235
+              "line": 240
             },
             {
               "in": "collect_from_quality_repos",
               "kind": "except",
-              "line": 265
+              "line": 270
             },
             {
               "in": "generate_training_pairs",
               "kind": "except",
-              "line": 299
+              "line": 304
             },
             {
               "in": "__getitem__",
               "kind": "raise",
-              "line": 410
+              "line": 415
             },
             {
               "in": "__iter__",
               "kind": "except",
-              "line": 451
+              "line": 456
             },
             {
               "in": "__iter__",
               "kind": "except",
-              "line": 472
+              "line": 477
             }
           ],
-          "hash": "63f555e4895894b58534d52c0ce79d82a2c02c750b15328a01c02f86383364a4",
+          "hash": "5375cf0416a7d7cdee21c8683d0d5db98da0945118150b48d142a37c9afc3cc9",
           "importOrder": [
             "integrations/code/config.py",
             "integrations/code/code_teacher.py",
@@ -6322,7 +6335,7 @@
           "path": "ASPIRE-SPEC.md"
         },
         {
-          "hash": "6c6da7023fc64a3c993d40a15c76d590e021f0459959a25a8c452e89545c97db",
+          "hash": "2d7d72107829c8b20fe8ef7819ae3bd410a7300e765dfd7e966325fe84fef207",
           "path": "CHANGELOG.md"
         },
         {
@@ -6370,7 +6383,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "4285c0451b0f83aaabb2ce4407c2176bd299c2f7049d31488298da28d189251a",
+          "hash": "8376409f1d79a252f85cd6f24481fb1e449e985d5d77a15a42b33cea0bc1bb84",
           "path": "README.md"
         },
         {
@@ -6386,7 +6399,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "e1267d0320691095301ca1033626672fabbdec0f13d425e635a3e6d0b4a1b0cb",
+          "hash": "4a53f4c023622820f6c5b3b999e2761971d6cf995223e5f47d062ee26efad8fa",
           "path": "SECURITY.md"
         },
         {
@@ -6410,7 +6423,7 @@
           "path": "passport.json"
         },
         {
-          "hash": "1e1d08e15a0d832d1a9140b76b861a9c7dc13506aac4503593f3089b983b1002",
+          "hash": "e407b1c580d46f7a7e96c015594edfb58db345750ddcbb8d98782335e79151d7",
           "path": "pyproject.toml"
         },
         {
@@ -6418,7 +6431,7 @@
           "path": "requirements-dev.txt"
         },
         {
-          "hash": "2b8ad6f228100b40cf4de5872713aa4819cf93c67f282316ed4314eaa5715e73",
+          "hash": "6d6c6fffd7b855cabd1bdddd61b6409c4c1ed3b987a19593aa40007bd7faeba8",
           "path": "uv.lock"
         }
       ],
@@ -6441,7 +6454,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4d1af33a2e3c480ef5d642447c3293255bd4f240fcb9367cefae0ccc6fb5394a",
+          "hash": "fab214ad3044eb0ae5dbd9d5d0442ad31c47f8b0e73239c97e7903680b3b44fa",
           "importNames": [
             {
               "form": "import",
@@ -6497,11 +6510,54 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "567953e4a486782523d749e3236a571c1cafe4fa22edda135b05c42f36125264",
+          "hash": "f1df2c12746b9dd3f2bed35c4ec2c1a038ae3d34bf7e99bae4b64abead716e8f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "preview"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "chromium"
+                }
+              ],
+              "purl": "pkg:npm/playwright",
+              "specifier": "playwright",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "site/astro.config.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/playwright"
+            }
+          ],
+          "path": "site/check-a11y.mjs"
+        },
+        {
+          "hash": "0c98c28d188508f599d7c7aa1bb17a4af55197f9a988e7f9c43398e9466e4ec0",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "6522714195b2642711fb540d4f07f11fcff877c137a6f579590859313acf9073",
+          "hash": "cc350da0b32ae134b8ebb4aa6e636b3287fade96221e0dca6f6bd0e6a969ff61",
           "path": "site/package.json"
         },
         {
@@ -6582,7 +6638,7 @@
           "path": "site/src/content/docs/handbook/teachers.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "86518a1ef798bb702b730ea6174d3c97c5c3e9e7eb7872ca7170c1f7e276f97d",
           "importNames": [
             {
               "form": "import",
@@ -6712,11 +6768,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "a262a869e750d8574e59cf38a86372704d25562366b43b60a6633495516b6bef",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "51d012e49bcba75b105bdc8aa7a6d1a6733a00ace857b24423c75215ebcff631",
+          "hash": "e8cbac5e6ae21a94dafe73b051aae07d060c9f3bd6f6251947282fca4f6e1baf",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -6874,7 +6930,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "2923c814b97f34c9e384050f31330ba3ac15db451add834e5616d248aced6b68",
+          "hash": "2535f58cbd4dfdc332a2de1a6eed02dd4f7a02c8e76f19c27b29ef5a062cf6fb",
           "importsFiles": [
             "integrations/code/code_teacher.py",
             "integrations/code/config.py",
@@ -7338,7 +7394,7 @@
           "exports": [
             "patched_hf"
           ],
-          "hash": "2d33e3234cb4e9c4583ca106df3ebdf870f37580c92eac3d9689e81f0d06ac34",
+          "hash": "5f41d4a82813bbb2272a40b816266913633307156053d9c74187cf828602fe2e",
           "importsFiles": [
             "aspire/critic/base.py",
             "aspire/critic/separate.py",
@@ -7577,7 +7633,7 @@
           "exports": [
             "fake_judge"
           ],
-          "hash": "01d23f658e22bcce9da6e1d24977e8d77d0c912013f72bd5e0ff39213bcb52f3",
+          "hash": "e1457c44bfcc92f655fa2dcf77f3a54dfb167c78c9d5fd2414a28363c7f3fa73",
           "importOrder": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -7646,7 +7702,7 @@
             "make_local",
             "manager"
           ],
-          "hash": "cf8b9a75191d8d6f59edcd54141ea9158f7201e7fff4f9edec9c62d52504b8c6",
+          "hash": "2de17f1e95cf0511048bce8aa3bfad6dd76df5f82fc093a16ee5108fa5866e06",
           "importOrder": [
             "aspire/cli.py",
             "aspire/config.py",
@@ -7846,7 +7902,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "64043351077d06728b25d35be6a4bb8ebc7a02987c83e67235025460d6ed18b6",
+          "hash": "7a622eaf7448cc30af0780caa530e4acd6b256a8f24e7c5d2105d4e2d08c856b",
           "importOrder": [
             "aspire/trainer.py",
             "aspire/config.py",
@@ -8564,6 +8620,14 @@
         },
         {
           "dir": "",
+          "job": "publish",
+          "programs": [
+            "rm"
+          ],
+          "step": "Exclude checksum manifest from PyPI upload"
+        },
+        {
+          "dir": "",
           "job": "release",
           "programs": [
             "gh"
@@ -8592,6 +8656,7 @@
           "sends": [
             "publishesTo:pypi",
             "assets:file:dist/*",
+            "assets:files",
             "releases"
           ],
           "stages": [],
@@ -8877,8 +8942,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "b5c460ff097c3338cb8bda2bafff592a6bec830f",
-    "tracked": 297
+    "commit": "cec0f994a19ad0c1f5deffefd8d7c81172eb8b47",
+    "tracked": 298
   },
   "landings": [
     {
@@ -9447,8 +9512,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.1",
+      "version": "2.4.1",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9479,6 +9544,16 @@
       "purl": "pkg:npm/tailwindcss",
       "range": "^4.2.0",
       "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "playwright",
+      "purl": "pkg:npm/playwright",
+      "range": "^1.66.1",
+      "version": "1.66.1",
       "versionFrom": "site/package-lock.json"
     }
   ],

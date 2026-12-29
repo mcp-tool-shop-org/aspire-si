@@ -2,11 +2,13 @@
 Dialogue manager - orchestrates dialogue generation and caching.
 """
 
+import asyncio
 import hashlib
 import json
 import math
 from collections.abc import Iterator
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from aspire import __version__ as _aspire_version
 from aspire.dialogue.generator import DialogueGenerator, GeneratedDialogue
@@ -228,8 +230,15 @@ class DialogueManager:
             ],
         }
 
-        with open(cache_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2)
+        # Concurrent readers must see either the previous snapshot or the complete new one.
+        f = NamedTemporaryFile(dir=cache_path.parent, mode="w", encoding="utf-8", delete=False)
+        temp = Path(f.name)
+        try:
+            with f:
+                json.dump(data, f, indent=2)
+            temp.replace(cache_path)
+        finally:
+            temp.unlink(missing_ok=True)
 
     async def get_dialogue(
         self,
@@ -248,7 +257,7 @@ class DialogueManager:
         """
         # Check cache first
         if not force_regenerate:
-            cached = self._load_from_cache(prompt)
+            cached = await asyncio.to_thread(self._load_from_cache, prompt)
             if cached is not None:
                 return cached
 
@@ -256,7 +265,7 @@ class DialogueManager:
         dialogue = await self.generator.generate_dialogue(prompt)
 
         # Cache it
-        self._save_to_cache(dialogue)
+        await asyncio.to_thread(self._save_to_cache, dialogue)
 
         return dialogue
 
@@ -278,7 +287,7 @@ class DialogueManager:
         # Check cache for each prompt
         for i, prompt in enumerate(prompts):
             if not force_regenerate:
-                cached = self._load_from_cache(prompt)
+                cached = await asyncio.to_thread(self._load_from_cache, prompt)
                 if cached is not None:
                     results[i] = cached
                     continue
@@ -296,7 +305,7 @@ class DialogueManager:
             # Fill in results and cache
             for idx, dialogue in zip(generate_indices, generated):
                 results[idx] = dialogue
-                self._save_to_cache(dialogue)
+                await asyncio.to_thread(self._save_to_cache, dialogue)
 
         return results
 

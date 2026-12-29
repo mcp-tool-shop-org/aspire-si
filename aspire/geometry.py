@@ -297,6 +297,17 @@ class GeometryRecorder:
 
 def pool_hidden_states(hidden_states: Any, attention_mask: Any | None = None) -> np.ndarray:
     """Mean over the unmasked tokens of each sequence, then over the batch: one vector."""
+    if hasattr(hidden_states, "detach") and hidden_states.ndim == 3 and hidden_states.numel():
+        import torch
+
+        states = hidden_states.detach().float()
+        if attention_mask is None:
+            pooled = states.mean(dim=1)
+        else:
+            weights = torch.as_tensor(attention_mask, device=states.device, dtype=states.dtype)
+            weights = weights.reshape(states.shape[:2]).unsqueeze(-1)
+            pooled = (states * weights).sum(dim=1) / weights.sum(dim=1).clamp_min(1)
+        return _to_numpy(pooled.mean(dim=0))
     hidden = _to_numpy(hidden_states)
     if hidden.ndim == 0 or hidden.size == 0:
         raise ValueError(f"Hidden states must be non-empty; got shape {hidden.shape}.")

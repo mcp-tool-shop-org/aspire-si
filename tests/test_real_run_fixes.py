@@ -173,6 +173,8 @@ def make_local():
             model.config = SimpleNamespace(**({} if context is None else {"max_position_embeddings": context}))
             model_cls.from_pretrained.return_value = model
             teacher = LocalTeacher("some/model", device="cpu", name="the-local")
+            assert model_cls.from_pretrained.call_args.kwargs["trust_remote_code"] is False
+            assert tok_cls.from_pretrained.call_args.kwargs["trust_remote_code"] is False
         return teacher, tok
 
     return make

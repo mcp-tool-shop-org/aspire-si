@@ -8,9 +8,11 @@ Enables using local LLMs (via transformers) as teachers, useful for:
 - Specialized domain teachers from fine-tuned models
 """
 
+import asyncio
 import json
 import math
 import re
+from threading import Lock
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
@@ -205,14 +207,18 @@ class LocalTeacher(BaseTeacher):
         device: str | None = None,
         name: str = "Local Teacher",
         description: str = "A teacher powered by a local language model",
+        trust_remote_code: bool = False,
         **kwargs,
     ):
+        self._inference_lock = Lock()
         super().__init__(name=name, description=description, **kwargs)
         self.model_name_or_path = model_name_or_path
         self.device = device or default_device()
 
         # Load tokenizer
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            model_name_or_path, trust_remote_code=trust_remote_code
+        )
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
@@ -234,7 +240,7 @@ class LocalTeacher(BaseTeacher):
             quantization_config=quantization_config,
             device_map="auto",
             torch_dtype=torch.bfloat16,
-            trust_remote_code=True,
+            trust_remote_code=trust_remote_code,
             use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
         )
         self.model.eval()
@@ -285,6 +291,10 @@ class LocalTeacher(BaseTeacher):
             outputs[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True
         )
 
+    def _infer(self, request: str, tokens: int, temperature: float) -> str:
+        with self._inference_lock:
+            return self._generate(self._format(request), tokens, temperature)
+
     async def challenge(
         self,
         prompt: str,
@@ -315,7 +325,7 @@ Student's response: {student_response}
 
 Generate a single challenging question or statement. Reply with the challenge only."""
 
-        response = self._generate(self._format(request), 256, self.temperature)
+        response = await asyncio.to_thread(self._infer, request, 256, self.temperature)
 
         return TeacherChallenge(
             challenge_type=challenge_type,
@@ -351,7 +361,7 @@ Generate a single challenging question or statement. Reply with the challenge on
 
         # A score and an explanation per dimension plus an improved response run long;
         # 768 tokens cut verbose teachers off mid-JSON.
-        response = self._generate(self._format(request), EVALUATION_TOKENS, 0.3)
+        response = await asyncio.to_thread(self._infer, request, EVALUATION_TOKENS, 0.3)
         return self._parse_evaluation(response, generate_improved)
 
     def _parse_evaluation(self, response: str, generate_improved: bool) -> TeacherEvaluation:

@@ -12,7 +12,7 @@ export default defineConfig({
       description: 'aspire-si handbook',
       logo: {
         src: './src/assets/logo.png',
-        alt: 'aspire-si',
+        alt: '',
         href: '/aspire-si/',
         replacesTitle: false,
       },
@@ -24,7 +24,27 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/starlight-custom.css'],
       disable404Route: true,
+      head: [{
+        tag: 'script',
+        content: `document.addEventListener('DOMContentLoaded', () => {
+          const observer = new ResizeObserver(entries => {
+            for (const { target } of entries) {
+              if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+              else target.removeAttribute('tabindex');
+            }
+          });
+          for (const el of document.querySelectorAll('main pre, main table')) observer.observe(el);
+        });`,
+      }],
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [{
+      name: 'starlight-search-shortcut',
+      enforce: 'pre',
+      transform(source, id) {
+        if (!id.replaceAll('\\', '/').endsWith('/components/Search.astro')) return;
+        // The button already advertises the shortcut via aria-keyshortcuts.
+        return source.replace(/<kbd(?![^>]*aria-hidden)/, '<kbd aria-hidden="true"');
+      },
+    }, tailwindcss()] },
 });

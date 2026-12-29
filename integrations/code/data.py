@@ -199,7 +199,7 @@ class GitHubRepoCollector:
         Yields:
             (filename, code) tuples
         """
-        repo_path = self.clone_repo(repo)
+        repo_path = self.clone_repo(repo).resolve()
 
         # Map language to extensions
         ext_map = {
@@ -231,7 +231,12 @@ class GitHubRepoCollector:
                     continue
 
                 try:
-                    code = path.read_text(encoding="utf-8", errors="ignore")
+                    if path.is_symlink() or not path.is_file():
+                        continue
+                    resolved = path.resolve(strict=True)
+                    if not resolved.is_relative_to(repo_path):
+                        continue
+                    code = resolved.read_text(encoding="utf-8", errors="ignore")
                 except (OSError, UnicodeDecodeError) as e:
                     logger.debug(f"Skipping file {path}: {e}")
                     continue

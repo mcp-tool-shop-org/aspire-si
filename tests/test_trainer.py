@@ -253,6 +253,8 @@ class TestAspireTrainerInit:
 
         # Verify model was loaded
         mocks["model_class"].from_pretrained.assert_called()
+        assert mocks["model_class"].from_pretrained.call_args.kwargs["trust_remote_code"] is False
+        assert mocks["tokenizer_class"].from_pretrained.call_args.kwargs["trust_remote_code"] is False
 
         # Verify tokenizer pad_token is set when None
         assert mocks["tokenizer"].pad_token == mocks["tokenizer"].eos_token
@@ -742,13 +744,23 @@ class TestAspireTrainerTraining:
         from aspire.trainer import AspireDataset
 
         with patch.object(mock_trainer, "_compute_batch_loss") as mock_loss, \
-             patch("aspire.trainer.asyncio.run") as mock_asyncio:
+             patch.object(mock_trainer.dialogue_manager, "get_dialogues", new_callable=AsyncMock) as mock_asyncio:
 
             # Create mock dialogues
             mock_dialogue = MagicMock()
             mock_dialogue.final_evaluation = MagicMock()
             mock_dialogue.final_evaluation.overall_score = 7.5
-            mock_asyncio.return_value = [mock_dialogue, mock_dialogue]
+            import asyncio
+            loops = []
+
+            async def generate(prompts, max_concurrent):
+                loops.append(asyncio.get_running_loop())
+                return [mock_dialogue for _ in prompts]
+
+            mock_asyncio.side_effect = generate
+            # train() creates these before entering the epoch.
+            mock_trainer.student_scheduler = MagicMock()
+            mock_trainer.critic_scheduler = MagicMock()
 
             # Create mock loss return
             mock_loss.return_value = {
@@ -760,13 +772,14 @@ class TestAspireTrainerTraining:
             # Create a simple dataloader
             prompts = ["prompt 1", "prompt 2"]
             dataset = AspireDataset(prompts, mock_trainer.tokenizer, max_length=64)
-            dataloader = DataLoader(dataset, batch_size=2, num_workers=0)
+            dataloader = DataLoader(dataset, batch_size=1, num_workers=0)
 
             # Run epoch
             with patch("aspire.trainer.Progress"):
                 metrics = mock_trainer._train_epoch(dataloader)
 
             # Verify models were set to train mode
+            assert len(loops) == 2 and loops[0] is loops[1] and loops[0].is_closed()
             mock_trainer.student_model.train.assert_called()
             mock_trainer.critic.train.assert_called()
 
@@ -782,7 +795,7 @@ class TestAspireTrainerTraining:
         mock_trainer.critic_scheduler = MagicMock()
 
         with patch.object(mock_trainer, "_compute_batch_loss") as mock_loss, \
-             patch("aspire.trainer.asyncio.run") as mock_asyncio, \
+             patch.object(mock_trainer.dialogue_manager, "get_dialogues", new_callable=AsyncMock) as mock_asyncio, \
              patch.object(mock_trainer.student_optimizer, "step") as mock_opt_step, \
              patch.object(mock_trainer.student_optimizer, "zero_grad") as mock_zero_grad:
 
@@ -819,7 +832,7 @@ class TestAspireTrainerTraining:
         mock_trainer.student_scheduler = MagicMock()
         mock_trainer.critic_scheduler = MagicMock()
         with patch.object(mock_trainer, "_compute_batch_loss") as mock_loss, \
-             patch("aspire.trainer.asyncio.run") as mock_asyncio, \
+             patch.object(mock_trainer.dialogue_manager, "get_dialogues", new_callable=AsyncMock) as mock_asyncio, \
              patch("torch.nn.utils.clip_grad_norm_") as mock_clip:
 
             mock_dialogue = MagicMock()
@@ -995,7 +1008,18 @@ class TestAspireTrainerEvaluation:
             mock_dialogue = MagicMock()
             mock_dialogue.final_evaluation = MagicMock()
             mock_dialogue.final_evaluation.overall_score = 8.0
-            mock_dialogue_mgr.get_dialogue = AsyncMock(return_value=mock_dialogue)
+            import asyncio
+            active = peak = 0
+
+            async def fetch(prompt):
+                nonlocal active, peak
+                active += 1
+                peak = max(peak, active)
+                await asyncio.sleep(0)
+                active -= 1
+                return mock_dialogue
+
+            mock_dialogue_mgr.get_dialogue = AsyncMock(side_effect=fetch)
             mock_dialogue_mgr_class.return_value = mock_dialogue_mgr
 
             config = AspireConfig(device="cpu")
@@ -1005,6 +1029,7 @@ class TestAspireTrainerEvaluation:
 
             prompts = ["eval prompt 1", "eval prompt 2", "eval prompt 3"]
             metrics = await trainer._evaluate(prompts)
+            assert peak == 3
 
             # Verify models set to eval mode
             mock_model.eval.assert_called()

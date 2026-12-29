@@ -8,6 +8,7 @@ thoroughly tested.
 
 import asyncio
 from dataclasses import dataclass
+from threading import Lock
 from typing import Any
 
 import torch
@@ -68,6 +69,7 @@ class DialogueGenerator:
         student_temperature: float = 0.7,
         device: str = "cuda",
     ):
+        self._student_lock = Lock()
         self.student_model = student_model
         self.student_tokenizer = student_tokenizer
         self.teacher = teacher
@@ -98,7 +100,7 @@ class DialogueGenerator:
         """
         # Generate initial response if not provided
         if initial_response is None:
-            initial_response = self._generate_student_response(prompt)
+            initial_response = await asyncio.to_thread(self._infer, prompt)
 
         # Initialize history
         history = DialogueHistory(prompt=prompt, initial_response=initial_response)
@@ -116,7 +118,8 @@ class DialogueGenerator:
             )
 
             # Student responds to challenge
-            student_reply = self._generate_student_response(
+            student_reply = await asyncio.to_thread(
+                self._infer,
                 prompt=prompt,
                 challenge=challenge.content,
                 history=history,
@@ -165,6 +168,12 @@ class DialogueGenerator:
             },
             final_response=current_response,
         )
+
+    def _infer(
+        self, prompt: str, challenge: str | None = None, history: DialogueHistory | None = None
+    ) -> str:
+        with self._student_lock:
+            return self._generate_student_response(prompt, challenge, history)
 
     def _generate_student_response(
         self,

@@ -158,6 +158,7 @@ class TestSeparateCriticConstruction:
     def test_existing_pad_token_is_preserved(self, patched_hf):
         patched_hf.tok_cls.from_pretrained.return_value = _FakeTokenizer(pad_token="<pad>")
         assert _make().tokenizer.pad_token == "<pad>"
+        assert patched_hf.model_cls.from_pretrained.call_count == 1
 
     def test_missing_pad_token_falls_back_to_eos(self, patched_hf):
         assert _make().tokenizer.pad_token == "<eos>"
