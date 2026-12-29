@@ -19,6 +19,7 @@ class StudentConfig(BaseModel):
     """Configuration for the student model being fine-tuned."""
 
     model_name_or_path: str = "microsoft/Phi-3-mini-4k-instruct"
+    trust_remote_code: bool = False
     load_in_8bit: bool = False
     load_in_4bit: bool = True
     use_gradient_checkpointing: bool = True
@@ -72,6 +73,7 @@ class TeacherConfig(BaseModel):
     openai_model: str = "gpt-4o"
     local_model_path: str | None = None
     local_load_in_4bit: bool = False
+    local_trust_remote_code: bool = False
 
     # Composite teacher: each member is a registered name or "local:<model name or path>".
     composite_members: list[str] = Field(default_factory=list)

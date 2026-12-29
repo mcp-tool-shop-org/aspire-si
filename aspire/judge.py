@@ -62,6 +62,21 @@ def _device_of(model: Any) -> torch.device:
         return torch.device("cpu")
 
 
+def final_hidden(student: Any, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
+    """Skip vocabulary logits on standard causal language models."""
+    backbone = getattr(student, "base_model", None)
+    if (
+        isinstance(backbone, torch.nn.Module) and backbone is not student
+        and hasattr(student, "lm_head") and not hasattr(backbone, "lm_head")
+    ):
+        output = backbone(input_ids=input_ids, attention_mask=attention_mask, use_cache=False,
+                          output_hidden_states=False, return_dict=True)
+        if hasattr(output, "last_hidden_state"):
+            return output.last_hidden_state
+    output = student(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True)
+    return output.hidden_states[-1]
+
+
 @torch.no_grad()
 def critic_scores(
     student: Any,
@@ -72,13 +87,25 @@ def critic_scores(
     max_length: int = 2048,
 ) -> list[float]:
     """The critic's 0-10 score for each prompt and response."""
+    if len(prompts) != len(responses):
+        raise ValueError(f"{len(prompts)} prompts but {len(responses)} responses.")
+    chunk_size = 8
+    if len(prompts) > chunk_size:
+        scores = []
+        for start in range(0, len(prompts), chunk_size):
+            chunk = slice(start, start + chunk_size)
+            scores.extend(
+                critic_scores(student, tokenizer, critic, prompts[chunk], responses[chunk], max_length)
+            )
+        return scores
+    if not prompts:
+        return []
     input_ids, attention_mask = encode_exchanges(tokenizer, prompts, responses, max_length)
     device = _device_of(student)
     input_ids, attention_mask = input_ids.to(device), attention_mask.to(device)
     student.eval()
     critic.eval()
-    outputs = student(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True)
-    hidden = outputs.hidden_states[-1]
+    hidden = final_hidden(student, input_ids, attention_mask)
     critic_device = _device_of(critic)
     output = critic(
         hidden_states=hidden.to(critic_device, torch.float32),

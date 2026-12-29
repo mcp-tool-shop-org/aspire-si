@@ -347,6 +347,20 @@ class TestGitHubRepoCollector:
         with pytest.raises(RuntimeError, match="Failed to clone"):
             collector.clone_repo("private/repo")
 
+    def test_cached_checkout_ignores_links(self, collector, tmp_path):
+        repo = collector.cache_dir / "sample_source"
+        repo.mkdir()
+        (repo / "main.py").write_text("x = 1\n" * 20)
+        outside = tmp_path / "other.py"
+        outside.write_text("x = 2\n" * 20)
+        try:
+            (repo / "alias.py").symlink_to(outside)
+        except OSError:
+            pytest.skip("symlink creation unavailable")
+        results = list(collector.collect_files("sample/source", Language.PYTHON))
+        assert len(results) == 1
+        assert results[0][1].strip().startswith("x = 1")
+
     def test_collect_files_generator(self, collector, tmp_path):
         """Test collect_files is a generator."""
         # Create a mock repo structure

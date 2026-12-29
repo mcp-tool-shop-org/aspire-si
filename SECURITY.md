@@ -40,6 +40,7 @@ ASPIRE never unpickles untrusted objects when loading model state:
 
 - **`torch.load(..., weights_only=True)`** is enforced on every checkpoint load (`critic`, `code` trainer, `isaac` trainer), and CI runs with `TORCH_FORCE_WEIGHTS_ONLY_LOAD=1` process-wide.
 - **`use_safetensors=True`** is requested on Hugging Face model loads so weights load from safetensors rather than pickle archives.
+- Student and local teacher model and tokenizer loads default to `trust_remote_code=False`. Only enable `student.trust_remote_code` or `teacher.local_trust_remote_code` for reviewed model code and trusted configuration files. These options allow Python execution even when weights use safetensors.
 - **Gates identity parity:** `aspire-si-gates>=1.8.0` is a runtime dependency whose SHA-256 identity is verified at runtime (`gates_identity()`).
 
 ## Optional Cloud Dependencies

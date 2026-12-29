@@ -1,25 +1,16 @@
 # aspire-si: how it works
 
-Mapped at 2026-12-08 from commit b5c460f by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit cec0f99 by Atlas 1.28.0.
 
 ## What this is
 
 ASPIRE training system (student, critic, teachers) with a training-dynamics export for ScalarScope (written by a person)
 
-9 parts, mostly Python (189 files), shell (11), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
+9 parts, mostly Python (189 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2026-12-06 (9051d6d)
+## What changed since 2026-12-08 (b5c460f)
 
-- fuzz now imports aspire.
-- fuzz now imports integrations.
-- tests now imports fuzz.
-- CI's pull request trigger no longer names `.github/workflows/**`, `aspire/**`, `atlas/**`, `examples/**`, `integrations/**`, `pyproject.toml` and `tests/**`.
-- CI's push trigger now also names `fuzz/**`, `site/package*.json` and `uv.lock`.
-- CI now also runs tests/test_fuzz_harnesses.py.
-- And 6 more changes to doors.
-- aspire/ is now also read by SHIP_GATE.md.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 4 files added, 1 removed and 31 changed content, across 7 parts.
+Nothing structural changed since 2026-12-08; 1 file added and 28 changed content.
 
 ## What comes in
 
@@ -46,7 +37,7 @@ CI writes nothing this map can see.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
-**Release to PyPI** runs no file this map can see and publishes to PyPI, creates a GitHub release, and uploads dist/* to the release, on a tag push.
+**Release to PyPI** runs no file this map can see and publishes to PyPI, creates a GitHub release, and uploads dist/* and files named at run time to the release, on a tag push.
 
 **aspire** (a command people run) runs aspire/cli.py.
 
@@ -86,7 +77,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root and site/; 13 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root and site/; 12 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -98,7 +89,7 @@ Read those in order to follow one pull request end to end.
 
 - 3 import sites name a declared dependency that shares its name with a local module (openai); they are read as the dependency, which is not in this repository.
 - 3 imports could not be resolved: `aspire/cli.py` imports a path built at run time; `examples/verifier-distill/s2_v11_config.py` imports a path built at run time; `tests/test_cli_errors.py` imports a path built at run time.
-- 13 writes and 33 reads use paths built at run time and are not named here.
+- 12 writes and 33 reads use paths built at run time and are not named here.
 - 65 writes and 105 reads go to a path their caller passes, not to this repository.
 - 1 read goes to the home directory (.cache/), not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.

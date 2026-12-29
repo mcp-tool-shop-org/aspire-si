@@ -39,10 +39,6 @@ class SeparateCritic(BaseCritic):
         freeze_encoder: bool = False,
         device: str = "cuda",
     ):
-        # Get encoder hidden size first
-        encoder_config = AutoModel.from_pretrained(model_name_or_path, use_safetensors=True).config
-        encoder_hidden_size = encoder_config.hidden_size
-
         super().__init__(
             hidden_dim=hidden_dim,
             score_dim=1,
@@ -87,6 +83,7 @@ class SeparateCritic(BaseCritic):
             for param in self.encoder.parameters():
                 param.requires_grad = False
 
+        encoder_hidden_size = self.encoder.config.hidden_size
         # Projection from encoder to hidden dim
         self.projection = nn.Sequential(
             nn.Linear(encoder_hidden_size, hidden_dim),

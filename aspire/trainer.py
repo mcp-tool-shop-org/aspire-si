@@ -7,6 +7,7 @@ adversarial dialogue with teacher models.
 
 import asyncio
 import os
+from contextlib import closing
 from multiprocessing import freeze_support
 from pathlib import Path
 from typing import Any
@@ -34,7 +35,7 @@ from aspire.critic import CriticHead, SeparateCritic, SharedEncoderCritic
 from aspire.dialogue import DialogueFormatter, DialogueGenerator, DialogueManager
 from aspire.errors import ConfigError
 from aspire.geometry import GeometryRecorder
-from aspire.judge import encode_exchanges
+from aspire.judge import encode_exchanges, final_hidden
 from aspire.losses import AspireLoss
 from aspire.teachers import BaseTeacher, CompositeTeacher, get_teacher
 
@@ -88,6 +89,7 @@ def build_teacher(cfg: TeacherConfig, spec: str | None = None, device: str | Non
             "local",
             model_name_or_path=model,
             load_in_4bit=cfg.local_load_in_4bit,
+            trust_remote_code=cfg.local_trust_remote_code,
             device=device,
             name=_local_name(model),
             **common,
@@ -126,8 +128,11 @@ class AspireDataset(Dataset):
         prompts: list[str],
         tokenizer: AutoTokenizer,
         max_length: int = 512,
+        *,
+        prompts_only: bool = False,
     ):
         self.prompts = prompts
+        self.prompts_only = prompts_only
         self.tokenizer = tokenizer
         self.max_length = max_length
 
@@ -136,6 +141,8 @@ class AspireDataset(Dataset):
 
     def __getitem__(self, idx: int) -> dict[str, Any]:
         prompt = self.prompts[idx]
+        if self.prompts_only:
+            return {"prompt": prompt}
 
         # Tokenize
         encoded = self.tokenizer(
@@ -240,12 +247,14 @@ class AspireTrainer:
             quantization_config=quantization_config,
             device_map="auto",
             torch_dtype=torch.bfloat16,
-            trust_remote_code=True,
+            trust_remote_code=cfg.trust_remote_code,
             use_safetensors=True,  # refuse pickle .bin weights; load only safetensors
         )
 
         # Load tokenizer
-        self.tokenizer = AutoTokenizer.from_pretrained(cfg.model_name_or_path)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            cfg.model_name_or_path, trust_remote_code=cfg.trust_remote_code
+        )
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
@@ -390,6 +399,7 @@ class AspireTrainer:
         # Create dataset and dataloader
         train_dataset = AspireDataset(
             prompts=train_prompts,
+            prompts_only=True,
             tokenizer=self.tokenizer,
             max_length=self.config.student.max_length,
         )
@@ -495,7 +505,7 @@ class AspireTrainer:
         total_student_loss = 0.0
         num_batches = 0
 
-        with Progress(
+        with closing(asyncio.new_event_loop()) as loop, Progress(
             SpinnerColumn(),
             TextColumn("[progress.description]{task.description}"),
             BarColumn(),
@@ -506,7 +516,7 @@ class AspireTrainer:
             for batch_idx, batch in enumerate(dataloader):
                 # Generate dialogue for batch (async)
                 prompts = batch["prompt"]
-                dialogues = asyncio.run(
+                dialogues = loop.run_until_complete(
                     self.dialogue_manager.get_dialogues(prompts, max_concurrent=3)
                 )
 
@@ -574,14 +584,7 @@ class AspireTrainer:
         input_ids = input_ids.to(self.device)
         attention_mask = attention_mask.to(self.device)
 
-        # Get student outputs
-        student_outputs = self.student_model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            output_hidden_states=True,
-        )
-        # The critic is float32; a bf16 or quantized student hands it bf16 states.
-        student_hidden = student_outputs.hidden_states[-1].float()
+        student_hidden = final_hidden(self.student_model, input_ids, attention_mask).float()
 
         if self.geometry is not None:
             self.geometry.record(
@@ -617,9 +620,11 @@ class AspireTrainer:
 
         scores = []
 
-        for prompt in prompts:
-            dialogue = await self.dialogue_manager.get_dialogue(prompt)
-            scores.append(dialogue.final_evaluation.overall_score)
+        for start in range(0, len(prompts), 3):
+            dialogues = await asyncio.gather(*(
+                self.dialogue_manager.get_dialogue(prompt) for prompt in prompts[start:start + 3]
+            ))
+            scores.extend(d.final_evaluation.overall_score for d in dialogues)
 
         return {
             "avg_score": sum(scores) / len(scores),

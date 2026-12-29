@@ -96,6 +96,24 @@ class TestEncodeExchanges:
 
 
 class TestCriticScores:
+    def test_bounded_batches_and_backbone_path(self):
+        tok = _Tok()
+
+        class Backbone(nn.Module):
+            def forward(self, input_ids, **kwargs):
+                assert kwargs["use_cache"] is False
+                assert kwargs["output_hidden_states"] is False
+                return SimpleNamespace(last_hidden_state=torch.ones(*input_ids.shape, 8))
+
+        model = _Student()
+        model.base_model = Backbone()
+        model.lm_head = nn.Identity()
+        scores = critic_scores(model, tok, _critic(), ["prompt"] * 17, ["reply"] * 17)
+        assert [len(texts) for texts, _ in tok.calls] == [8, 8, 1]
+        assert len(scores) == 17
+        assert not model.seen
+        assert critic_scores(model, tok, _critic(), [], []) == []
+
     def test_one_float_in_range_per_pair(self):
         scores = critic_scores(_Student(), _Tok(), _critic(), ["a", "b", "c"], ["x", "y", "z"])
         assert len(scores) == 3
