@@ -394,6 +394,18 @@ class SecurityAuditor(BaseCodeTeacher):
     # Extra deduction when eval/exec is handed raw input() on the same line
     USER_INPUT_PENALTY = 4.0
 
+    @staticmethod
+    def _matches_ordered_substrings(text: str, parts: tuple[str, ...]) -> bool:
+        """Linear-time case-insensitive ordered substring match (no regex backtracking)."""
+        low = text.lower()
+        pos = 0
+        for part in parts:
+            idx = low.find(part, pos)
+            if idx == -1:
+                return False
+            pos = idx + len(part)
+        return True
+
     def critique(self, sample: CodeSample) -> CodeCritique:
         """Evaluate code security."""
         strengths = []
@@ -425,11 +437,21 @@ class SecurityAuditor(BaseCodeTeacher):
         lines = sample.code.split('\n')
 
         for pattern, (risk, suggestion, severity) in self.DANGEROUS_PATTERNS.items():
-            regex = pattern if pattern in self.REGEX_PATTERNS else re.escape(pattern)
-            compiled = re.compile(regex, re.IGNORECASE)
+            compiled = (
+                re.compile(pattern, re.IGNORECASE)
+                if pattern in self.REGEX_PATTERNS and pattern != "SELECT.*%s"
+                else None
+            )
+            needle = pattern.lower()
             # Find the line number
             for i, line in enumerate(lines, 1):
-                if compiled.search(line):
+                if pattern == "SELECT.*%s":
+                    matched = self._matches_ordered_substrings(line, ("select", "%s"))
+                elif compiled is not None:
+                    matched = bool(compiled.search(line))
+                else:
+                    matched = needle in line.lower()
+                if matched:
                     score -= self.SEVERITY_PENALTY[severity]
                     if pattern in ("eval(", "exec(") and re.search(
                         re.escape(pattern) + r"\s*input\(", line
@@ -644,28 +666,56 @@ class PerformanceAnalyst(BaseCodeTeacher):
         r"import.*\*": ("Wildcard import", "Import only what's needed"),
     }
 
+    @staticmethod
+    def _matches_ordered_substrings(text: str, parts: tuple[str, ...]) -> bool:
+        """Linear-time case-insensitive ordered substring match (no regex backtracking)."""
+        low = text.lower()
+        pos = 0
+        for part in parts:
+            idx = low.find(part, pos)
+            if idx == -1:
+                return False
+            pos = idx + len(part)
+        return True
+
+    _PLUS_EQ_RE = re.compile(r"\+\s*=")
+    _EMPTY_LIST_LINE_RE = re.compile(r"\[\s*\]\s*\n")
+    _FOR_HEADER_RE = re.compile(r"\bfor\s+\w+\s+in\b")
+    _IND_FOR_HEADER_RE = re.compile(r"^\s*for\s+\w+\s+in\b")
+
+    def _matches_anti_pattern(self, pattern: str, lines: list[str]) -> bool:
+        if pattern == r"for.*in.*for.*in":
+            return any(self._matches_ordered_substrings(ln, ("for", "in", "for", "in")) for ln in lines)
+        if pattern == r"\+\s*=.*str":
+            for ln in lines:
+                m = self._PLUS_EQ_RE.search(ln)
+                if m and "str" in ln[m.end():].lower():
+                    return True
+            return False
+        if pattern == r"append.*for":
+            return any(self._matches_ordered_substrings(ln, ("append", "for")) for ln in lines)
+        if pattern == r"import.*\*":
+            return any(self._matches_ordered_substrings(ln, ("import", "*")) for ln in lines)
+        return any(re.search(pattern, ln, re.IGNORECASE) for ln in lines)
+
     def critique(self, sample: CodeSample) -> CodeCritique:
         """Evaluate code performance."""
-        import re
-
         strengths = []
         weaknesses = []
         suggestions = []
 
         score = 10.0
 
-        # Check for anti-patterns
+        lines = sample.code.split('\n')
+
+        # Check for anti-patterns in linear time (no greedy .* backtracking).
         for pattern, (issue, suggestion) in self.ANTI_PATTERNS.items():
-            if re.search(pattern, sample.code, re.IGNORECASE):
+            if self._matches_anti_pattern(pattern, lines):
                 score -= 0.5
                 weaknesses.append(issue)
                 suggestions.append(suggestion)
 
-        # Check for common inefficiencies
-        lines = sample.code.split('\n')
-
         # Repeated function calls that could be cached
-        import re
         func_calls = re.findall(r'\b(\w+)\([^)]*\)', sample.code)
         call_counts = {}
         for call in func_calls:
@@ -679,12 +729,15 @@ class PerformanceAnalyst(BaseCodeTeacher):
         if '.append(' in sample.code and ' in ' in sample.code:
             suggestions.append("If checking membership, consider using a set instead of list")
 
-        # Check for comprehension opportunities
+        # Check for comprehension opportunities in linear time (no DOTALL .* backtracking).
         if 'for ' in sample.code and '.append(' in sample.code:
-            # Simple pattern: result = []; for x in y: result.append(...)
-            if re.search(r'\[\s*\]\s*\n.*for.*\.append', sample.code, re.DOTALL):
-                score -= 0.3
-                suggestions.append("Consider using list comprehension instead of loop + append")
+            m_empty = self._EMPTY_LIST_LINE_RE.search(sample.code)
+            if m_empty:
+                tail = sample.code[m_empty.end():]
+                for_idx = tail.find("for")
+                if for_idx != -1 and ".append" in tail[for_idx + 3:]:
+                    score -= 0.3
+                    suggestions.append("Consider using list comprehension instead of loop + append")
 
         # Positive patterns
         if 'yield ' in sample.code:
@@ -696,8 +749,14 @@ class PerformanceAnalyst(BaseCodeTeacher):
         if ' set(' in sample.code or '= set()' in sample.code:
             strengths.append("Uses sets for efficient membership testing")
 
-        # Check for obvious O(n^2) patterns
-        nested_loops = len(re.findall(r'for\s+\w+\s+in.*:\s*\n\s*for\s+\w+\s+in', sample.code))
+        # Check for obvious O(n^2) patterns line-by-line (linear time).
+        nested_loops = sum(
+            1
+            for i in range(len(lines) - 1)
+            if self._FOR_HEADER_RE.search(lines[i])
+            and lines[i].rstrip().endswith(":")
+            and self._IND_FOR_HEADER_RE.match(lines[i + 1])
+        )
         if nested_loops > 1:
             score -= 1.0
             weaknesses.append(f"Multiple nested loops detected ({nested_loops})")
