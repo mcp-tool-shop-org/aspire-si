@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-29
+
+### Security & Hardening
+- **Code teacher ReDoS hardening & dependency audit hygiene (`#218`, `#219`):** Eliminated cubic backtracking regex patterns in code teacher evaluation (`557/557` tests passing) and aligned locked dependency audit configuration with documented time-boxed exceptions for upstream optional `[forge]` (`gradio`) advisories (`orjson 3.13.0`, `pillow 13.0.0`).
+
 ## [2.0.1] - 2026-12-08
 
 ### Added
