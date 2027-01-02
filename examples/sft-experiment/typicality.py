@@ -174,7 +174,11 @@ def score(sets: dict[str, list[dict]]) -> dict[str, dict[str, dict]]:  # pragma:
 
     tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL, revision=REVISION, torch_dtype=torch.bfloat16, device_map="cuda"
+        MODEL,
+        revision=REVISION,
+        torch_dtype=torch.bfloat16,
+        device_map="cuda",
+        use_safetensors=True,
     )
     model.eval()
     special = not uses_chat_template(tok)

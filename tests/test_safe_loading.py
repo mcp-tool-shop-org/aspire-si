@@ -25,10 +25,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# torch.load / load_dataset are audited across the library and the distill example.
-LOADER_SOURCES = [ROOT / "aspire", ROOT / "integrations", ROOT / "examples" / "verifier-distill"]
-# use_safetensors is enforced on the maintained library code (examples pin revisions by hand).
-SAFETENSORS_SOURCES = [ROOT / "aspire", ROOT / "integrations"]
+# torch.load / load_dataset / use_safetensors are audited across the library AND all example scripts.
+LOADER_SOURCES = [ROOT / "aspire", ROOT / "integrations", ROOT / "examples"]
+SAFETENSORS_SOURCES = [ROOT / "aspire", ROOT / "integrations", ROOT / "examples"]
 
 MODEL_LOADER_NAMES = {"AutoModel", "AutoModelForCausalLM"}
 

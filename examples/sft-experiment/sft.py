@@ -259,6 +259,7 @@ def train(args: argparse.Namespace) -> dict:
         else None,
         device_map={"": args.device},
         dtype=torch.bfloat16 if args.device == "cuda" else torch.float32,
+        use_safetensors=True,
     )
     if quantized:
         model = prepare_model_for_kbit_training(model)
@@ -370,6 +371,7 @@ def merge(student: str, adapter: Path, merged: Path, device: str, revision: str 
         revision=revision,
         dtype=torch.bfloat16 if device == "cuda" else torch.float32,
         device_map={"": device},
+        use_safetensors=True,
     )
     model = PeftModel.from_pretrained(base, adapter).merge_and_unload()
     model.save_pretrained(merged)

@@ -223,11 +223,53 @@ def train(
     console.print("[bold green]Training complete![/bold green]")
 
 
+def _sanitize_checkpoint_eval_config(
+    cfg, checkpoint: Path, *, trust_remote_code: bool = False
+):
+    """Refuse unapproved remote-code execution and host path escapes from checkpoint config.yaml."""
+    student_trust = getattr(getattr(cfg, "student", None), "trust_remote_code", False) is True
+    teacher_trust = (
+        getattr(getattr(cfg, "teacher", None), "local_trust_remote_code", False) is True
+    )
+    if not trust_remote_code and (student_trust or teacher_trust):
+        raise ConfigError(
+            f"Checkpoint {checkpoint / 'config.yaml'} requests trust_remote_code=True, "
+            "which executes custom Python code from model repositories.",
+            hint=(
+                "Pass --trust-remote-code only if you explicitly trust this checkpoint "
+                "and its model sources."
+            ),
+        )
+
+    checkpoint_root = checkpoint.resolve()
+    raw_out = getattr(getattr(cfg, "training", None), "output_dir", None)
+    if isinstance(raw_out, (str, Path)):
+        configured_out = Path(raw_out)
+        resolved_out = (
+            configured_out.resolve()
+            if configured_out.is_absolute()
+            else (checkpoint_root / configured_out).resolve()
+        )
+        try:
+            resolved_out.relative_to(checkpoint_root)
+            cfg.training.output_dir = resolved_out
+        except ValueError:
+            cfg.training.output_dir = checkpoint_root / "eval-output"
+    else:
+        cfg.training.output_dir = checkpoint_root / "eval-output"
+    return cfg
+
+
 @app.command()
 def evaluate(
     checkpoint: Path = typer.Argument(..., help="Path to checkpoint directory"),
     prompts_file: Path = typer.Option(..., "--prompts", "-p", help="Path to prompts JSON"),
     output: Path = typer.Option(None, "--output", "-o", help="Output results file"),
+    trust_remote_code: bool = typer.Option(
+        False,
+        "--trust-remote-code",
+        help="Allow executing custom model code if requested by checkpoint config.yaml.",
+    ),
 ):
     """Evaluate a trained model."""
     freeze_support()
@@ -244,7 +286,11 @@ def evaluate(
             f"{checkpoint} has no config.yaml.",
             hint="Pass a checkpoint directory written by `aspire train` (for example outputs/checkpoint-1).",
         )
-    cfg = AspireConfig.from_yaml(config_path)
+    cfg = _sanitize_checkpoint_eval_config(
+        AspireConfig.from_yaml(config_path),
+        checkpoint,
+        trust_remote_code=trust_remote_code,
+    )
 
     # Load prompts
     prompts = _read_prompts(prompts_file)

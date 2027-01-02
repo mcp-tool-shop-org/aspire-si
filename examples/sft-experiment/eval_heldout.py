@@ -96,6 +96,7 @@ def answer(
             quantization_config=quant if device == "cuda" else None,
             device_map={"": device},
             dtype=torch.bfloat16 if device == "cuda" else torch.float32,
+            use_safetensors=True,
         )
         if adapter:
             from peft import PeftModel

@@ -27,6 +27,7 @@ async def main():
         model_name,
         device_map="auto",
         torch_dtype="auto",
+        use_safetensors=True,
     )
 
     # Create a committee of teachers

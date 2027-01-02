@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "1e9184bf772846a4560b87375b657d1e43dbacdf10036655b211957c727f81dd",
+          "hash": "79c1979b250385bdb5f989f3446a98e0308a7b5bbc0aff044b9cc2179cb3ed7b",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -147,92 +147,102 @@
               "line": 183
             },
             {
+              "in": "_sanitize_checkpoint_eval_config",
+              "kind": "raise",
+              "line": 235
+            },
+            {
+              "in": "_sanitize_checkpoint_eval_config",
+              "kind": "except",
+              "line": 256
+            },
+            {
               "in": "evaluate",
               "kind": "raise",
-              "line": 243
+              "line": 285
             },
             {
               "in": "_read_pairs",
-              "kind": "raise",
-              "line": 279
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "raise",
-              "line": 281
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "except",
-              "line": 287
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "raise",
-              "line": 288
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "except",
-              "line": 289
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "raise",
-              "line": 290
-            },
-            {
-              "in": "_read_pairs",
-              "kind": "raise",
-              "line": 302
-            },
-            {
-              "in": "judge",
               "kind": "raise",
               "line": 325
             },
             {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 327
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "except",
+              "line": 333
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 334
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "except",
+              "line": 335
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 336
+            },
+            {
+              "in": "_read_pairs",
+              "kind": "raise",
+              "line": 348
+            },
+            {
               "in": "judge",
               "kind": "raise",
-              "line": 330
+              "line": 371
+            },
+            {
+              "in": "judge",
+              "kind": "raise",
+              "line": 376
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 489
+              "line": 535
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 498
+              "line": 544
             },
             {
               "in": "doctor",
               "kind": "except",
-              "line": 545
+              "line": 591
             },
             {
               "in": "doctor",
               "kind": "raise",
-              "line": 565
+              "line": 611
             },
             {
               "in": "diagnose",
               "kind": "except",
-              "line": 608
+              "line": 654
             },
             {
               "in": "diagnose",
               "kind": "except",
-              "line": 643
+              "line": 689
             },
             {
               "in": "diagnose",
               "kind": "raise",
-              "line": 678
+              "line": 724
             }
           ],
-          "hash": "8e55c1a762c3b6e2840082de73934cc0930f49cf4e9a35fc43e3fb0281660819",
+          "hash": "514d5556f30975795b554a1b494d0b25611641cffb14eb0259c3d61f22233e9e",
           "importOrder": [
             "aspire/__init__.py",
             "aspire/errors.py",
@@ -448,19 +458,55 @@
             {
               "calls": [
                 {
-                  "branch": "not config_path.exists()",
-                  "line": 243,
+                  "branch": "not trust_remote_code and (student_trust or teacher_trust)",
+                  "line": 235,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 247,
+                  "line": 244,
+                  "name": "resolve",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_sanitize_checkpoint_eval_config"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "not config_path.exists()",
+                  "line": 285,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  }
+                },
+                {
+                  "line": 290,
                   "name": "from_yaml",
                   "target": {
                     "file": "aspire/config.py"
                   }
+                },
+                {
+                  "branch": "not trust_remote_code and (student_trust or teacher_trust)",
+                  "line": 235,
+                  "name": "ConfigError",
+                  "target": {
+                    "file": "aspire/errors.py"
+                  },
+                  "via": "_sanitize_checkpoint_eval_config"
+                },
+                {
+                  "line": 244,
+                  "name": "resolve",
+                  "target": null,
+                  "via": "_sanitize_checkpoint_eval_config"
                 },
                 {
                   "line": 99,
@@ -516,14 +562,14 @@
                   "via": "_read_prompts"
                 },
                 {
-                  "line": 254,
+                  "line": 300,
                   "name": "AspireTrainer",
                   "target": {
                     "file": "aspire/trainer.py"
                   }
                 },
                 {
-                  "line": 256,
+                  "line": 302,
                   "name": "load_checkpoint",
                   "receiver": "AspireTrainer",
                   "target": {
@@ -531,7 +577,7 @@
                   }
                 },
                 {
-                  "line": 259,
+                  "line": 305,
                   "name": "_evaluate",
                   "receiver": "AspireTrainer",
                   "target": {
@@ -547,38 +593,38 @@
             {
               "calls": [
                 {
-                  "line": 278,
+                  "line": 324,
                   "name": "exists",
                   "target": null
                 },
                 {
                   "branch": "not path.exists()",
-                  "line": 279,
+                  "line": 325,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 280,
+                  "line": 326,
                   "name": "is_dir",
                   "target": null
                 },
                 {
                   "branch": "path.is_dir()",
-                  "line": 281,
+                  "line": 327,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 286,
+                  "line": 332,
                   "name": "read_text",
                   "target": null
                 },
                 {
-                  "line": 288,
+                  "line": 334,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -586,7 +632,7 @@
                 },
                 {
                   "branch": "not ok or not data",
-                  "line": 302,
+                  "line": 348,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -602,21 +648,21 @@
               "calls": [
                 {
                   "branch": "prompt is not None or response is not None",
-                  "line": 325,
+                  "line": 371,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 278,
+                  "line": 324,
                   "name": "exists",
                   "target": null,
                   "via": "_read_pairs"
                 },
                 {
                   "branch": "not path.exists()",
-                  "line": 279,
+                  "line": 325,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -624,14 +670,14 @@
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 280,
+                  "line": 326,
                   "name": "is_dir",
                   "target": null,
                   "via": "_read_pairs"
                 },
                 {
                   "branch": "path.is_dir()",
-                  "line": 281,
+                  "line": 327,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -639,13 +685,13 @@
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 286,
+                  "line": 332,
                   "name": "read_text",
                   "target": null,
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 288,
+                  "line": 334,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -654,7 +700,7 @@
                 },
                 {
                   "branch": "not ok or not data",
-                  "line": 302,
+                  "line": 348,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
@@ -662,14 +708,14 @@
                   "via": "_read_pairs"
                 },
                 {
-                  "line": 330,
+                  "line": 376,
                   "name": "ConfigError",
                   "target": {
                     "file": "aspire/errors.py"
                   }
                 },
                 {
-                  "line": 337,
+                  "line": 383,
                   "name": "from_checkpoint",
                   "target": {
                     "file": "aspire/judge.py"
@@ -684,21 +730,21 @@
             {
               "calls": [
                 {
-                  "line": 387,
+                  "line": 433,
                   "name": "get_teacher",
                   "target": {
                     "file": "aspire/teachers/registry.py"
                   }
                 },
                 {
-                  "line": 390,
+                  "line": 436,
                   "name": "DialogueGenerator",
                   "target": {
                     "file": "aspire/dialogue/generator.py"
                   }
                 },
                 {
-                  "line": 397,
+                  "line": 443,
                   "name": "generate_dialogue",
                   "receiver": "DialogueGenerator",
                   "target": {
@@ -714,7 +760,7 @@
             {
               "calls": [
                 {
-                  "line": 437,
+                  "line": 483,
                   "name": "list",
                   "target": {
                     "file": "aspire/teachers/registry.py"
@@ -729,14 +775,14 @@
             {
               "calls": [
                 {
-                  "line": 451,
+                  "line": 497,
                   "name": "AspireConfig",
                   "target": {
                     "file": "aspire/config.py"
                   }
                 },
                 {
-                  "line": 452,
+                  "line": 498,
                   "name": "to_yaml",
                   "receiver": "AspireConfig",
                   "target": {
@@ -873,7 +919,7 @@
           "exports": [
             "uses_chat_template"
           ],
-          "hash": "4e4dd30dd484c2678ff7e4d3ccb6c6f96be4d532e658318d5111a2eb86925b18",
+          "hash": "8e716e290447ea308b75a511a596fe4aefc057550a058dd9b6098af7ab68d8cf",
           "importsFiles": [
             "aspire/teachers/base.py"
           ],
@@ -1158,20 +1204,20 @@
             {
               "in": "critic_scores",
               "kind": "raise",
-              "line": 132
+              "line": 130
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 198
+              "line": 196
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 205
+              "line": 203
             }
           ],
-          "hash": "cfc153f3d1b059018cbf65783a2f3ba73405a5989a18cef46d97bf26d88324b0",
+          "hash": "bcd7961a690ea97d6d5259b80d0b8b60a20d742c60ded7c553b5fe381d8cf6ff",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1276,7 +1322,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 147,
+                  "line": 145,
                   "name": "eval",
                   "target": null
                 }
@@ -1318,7 +1364,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 147,
+                  "line": 145,
                   "name": "eval",
                   "target": null,
                   "via": "critic_scores"
@@ -2059,7 +2105,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 52,
+      "testedBy": 53,
       "unresolvedNamed": [
         {
           "path": "aspire/cli.py",
@@ -2224,7 +2270,7 @@
           "exports": [
             "main"
           ],
-          "hash": "5a9e659a23f59a64e38730cf45782f4e91b8ff8782a8667c9f7ae57b5bd785d8",
+          "hash": "be9f2fb5bc0ac716e0a36eb9095c33105235f3cb02df0d03081effc78ff25318",
           "importOrder": [
             "aspire/teachers/__init__.py",
             "aspire/dialogue/__init__.py"
@@ -2239,7 +2285,7 @@
           "exports": [
             "main"
           ],
-          "hash": "60715dd0dab65d960da7066316d52647f4a110723167879000ccf3d117bb7e4b",
+          "hash": "4053ac39df6e545b5ee9bc235019922be6d1b02d97b0edb19580e4783f692d72",
           "importOrder": [
             "aspire/teachers/__init__.py",
             "aspire/dialogue/__init__.py"
@@ -2251,7 +2297,7 @@
           "path": "examples/composite_teacher.py"
         },
         {
-          "hash": "1b34a34bf90d3ad5a96fa2efa6414dd57cbb69df01d255c78ee08553d66f86c1",
+          "hash": "13bfecd9e5af27f222d1e62567eb4a0c3f0dff496eef4f0a3bf0fb2d780ffaa8",
           "importOrder": [
             "aspire/teachers/claude.py",
             "aspire/teachers/base.py",
@@ -2354,7 +2400,7 @@
             "cos_dist",
             "states_for"
           ],
-          "hash": "168d1760cf59e77f1e9ba1419651811794ff6374554edfb922bcfa0144417564",
+          "hash": "f51d92addc5de0eb86c5ddfa0e34c4dafef46ffed4cb1333866f45ac422f95fd",
           "importsFiles": [
             "aspire/config.py",
             "aspire/geometry.py",
@@ -2528,10 +2574,10 @@
             {
               "in": "cache_sets",
               "kind": "raise",
-              "line": 114
+              "line": 115
             }
           ],
-          "hash": "84fda58e9189658a48be8c7c3ee8c0681a114871212a70bd5d21bdbe6f482321",
+          "hash": "3a81271cd6b1391205e707ccc9627493d206ecbeef33efe725bbdee88588aa83",
           "importOrder": [
             "examples/sft-experiment/critic_heads.py",
             "aspire/judge.py",
@@ -2551,7 +2597,7 @@
             "main",
             "score_answers"
           ],
-          "hash": "510bebf704db8f2eacbc258a4ff345fd46dac317b6624b376436fbf83cd73ead",
+          "hash": "1a1eb6ce32cf9b8feb8e49b052fe669199db8f1572246f97085e59dea8dccef0",
           "importsFiles": [
             "examples/sft-experiment/lib.py",
             "examples/sft-experiment/probe_models.py"
@@ -2718,7 +2764,7 @@
               "line": 471
             }
           ],
-          "hash": "9b51522c672faa68050b22b50fd7d549e2cac3e669472f4ef39351ddbb09e4da",
+          "hash": "83b81cd215276d8179041943fb4eb71a78e72bba05171398f93cd4fe0816cfd1",
           "importsFiles": [
             "aspire/teachers/base.py",
             "aspire/teachers/local.py"
@@ -2844,7 +2890,7 @@
               "line": 52
             }
           ],
-          "hash": "a1edee1eb19fc09fb0083ea67884b44308db77117f080b4ff81ac32660e3b21b",
+          "hash": "2ad2705e05c515d7fd04bbb806ac807f5af536c6a7365403432bfe7ffee7b82f",
           "importsFiles": [
             "aspire/geometry.py",
             "aspire/judge.py"
@@ -2957,7 +3003,7 @@
               "line": 144
             }
           ],
-          "hash": "611138c18dba220eee610bc0c31c79a258c79ab0932eb8aea546745c9ef73e35",
+          "hash": "30d14599e81b1c7170114bebed031e9e99f5bd8976c556a66327215ede3672dd",
           "importsFiles": [
             "examples/sft-experiment/lib.py"
           ],
@@ -3048,10 +3094,10 @@
             {
               "in": "logprobs",
               "kind": "raise",
-              "line": 186
+              "line": 190
             }
           ],
-          "hash": "f14589271a5ac90d88abdb85da427c9dcd647a3354f3f57862b5956b993eee92",
+          "hash": "7e06903bd2508dddb9d6662b8126d3c026cf52e286a96d7699ed642eb54c1b17",
           "importOrder": [
             "examples/sft-experiment/critic_heads.py",
             "aspire/judge.py"
@@ -3871,1100 +3917,1100 @@
             {
               "in": "real_bundle",
               "kind": "raise",
-              "line": 4682
+              "line": 4683
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "raise",
-              "line": 4737
+              "line": 4738
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "raise",
-              "line": 4740
+              "line": 4741
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "raise",
-              "line": 4756
+              "line": 4757
             },
             {
               "in": "read_gpu_adapter_memory",
               "kind": "except",
-              "line": 4762
+              "line": 4763
             },
             {
               "in": "parse_probe_lengths",
               "kind": "raise",
-              "line": 4804
+              "line": 4805
             },
             {
               "in": "checkpoint_file_shas",
               "kind": "raise",
-              "line": 5030
+              "line": 5031
             },
             {
               "in": "checkpoint_file_shas",
               "kind": "raise",
-              "line": 5035
+              "line": 5036
             },
             {
               "in": "attach_or_load_adapter",
               "kind": "except",
-              "line": 5093
-            },
-            {
-              "in": "attach_or_load_adapter",
-              "kind": "raise",
               "line": 5094
             },
             {
-              "in": "validate_s2_v11_args",
+              "in": "attach_or_load_adapter",
               "kind": "raise",
-              "line": 5157
+              "line": 5095
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5164
+              "line": 5158
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5169
+              "line": 5165
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5174
+              "line": 5170
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5183
+              "line": 5175
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5184
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "except",
-              "line": 5191
-            },
-            {
-              "in": "validate_s2_v11_args",
-              "kind": "raise",
               "line": 5192
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5195
+              "line": 5193
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5200
+              "line": 5196
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5209
+              "line": 5201
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5215
+              "line": 5210
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5220
+              "line": 5216
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5226
+              "line": 5221
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5231
+              "line": 5227
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5236
+              "line": 5232
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5241
+              "line": 5237
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5246
+              "line": 5242
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5251
+              "line": 5247
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5256
+              "line": 5252
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5269
+              "line": 5257
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5275
+              "line": 5270
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5280
+              "line": 5276
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5288
+              "line": 5281
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5293
+              "line": 5289
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5298
+              "line": 5294
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5303
+              "line": 5299
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5311
+              "line": 5304
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5315
+              "line": 5312
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5322
+              "line": 5316
             },
             {
               "in": "validate_s2_v11_args",
               "kind": "raise",
-              "line": 5326
+              "line": 5323
+            },
+            {
+              "in": "validate_s2_v11_args",
+              "kind": "raise",
+              "line": 5327
             },
             {
               "in": "run_v11_t0_pass",
               "kind": "except",
-              "line": 5397
+              "line": 5398
             },
             {
               "in": "run_v11_t0_pass",
               "kind": "except",
-              "line": 5523
+              "line": 5524
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5573
+              "line": 5574
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5578
+              "line": 5579
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5581
+              "line": 5582
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5586
+              "line": 5587
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5591
+              "line": 5592
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5596
+              "line": 5597
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5602
+              "line": 5603
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5608
+              "line": 5609
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5614
+              "line": 5615
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5620
+              "line": 5621
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5627
+              "line": 5628
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5632
+              "line": 5633
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5639
+              "line": 5640
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5644
+              "line": 5645
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5649
+              "line": 5650
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5654
+              "line": 5655
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5659
+              "line": 5660
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5666
+              "line": 5667
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5671
+              "line": 5672
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5675
+              "line": 5676
             },
             {
               "in": "validate_training_args",
               "kind": "raise",
-              "line": 5680
+              "line": 5681
             },
             {
               "in": "aspire_commit",
               "kind": "except",
-              "line": 5698
+              "line": 5699
             },
             {
               "in": "save_train_state",
               "kind": "except",
-              "line": 5977
+              "line": 5978
             },
             {
               "in": "write_consumed_marker",
               "kind": "except",
-              "line": 6069
+              "line": 6070
             },
             {
               "in": "write_consumed_marker",
               "kind": "except",
-              "line": 6072
+              "line": 6073
             },
             {
               "in": "write_consumed_marker",
               "kind": "raise",
-              "line": 6077
+              "line": 6078
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6127
+              "line": 6128
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6133
+              "line": 6134
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6138
+              "line": 6139
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6144
+              "line": 6145
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6152
+              "line": 6153
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6157
+              "line": 6158
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6163
+              "line": 6164
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6169
+              "line": 6170
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6174
+              "line": 6175
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6179
+              "line": 6180
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6182
+              "line": 6183
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6190
+              "line": 6191
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6199
+              "line": 6200
             },
             {
               "in": "precheck_resume",
               "kind": "raise",
-              "line": 6205
+              "line": 6206
             },
             {
               "in": "finish_resume",
               "kind": "raise",
-              "line": 6238
+              "line": 6239
             },
             {
               "in": "finish_resume",
               "kind": "raise",
-              "line": 6244
+              "line": 6245
             },
             {
               "in": "finish_resume",
               "kind": "raise",
-              "line": 6255
+              "line": 6256
             },
             {
               "in": "finish_resume",
               "kind": "raise",
-              "line": 6268
+              "line": 6269
             },
             {
               "in": "apply_train_state",
               "kind": "raise",
-              "line": 6304
+              "line": 6305
             },
             {
               "in": "apply_train_state",
               "kind": "raise",
-              "line": 6311
+              "line": 6312
             },
             {
               "in": "validate_replay_check_args",
               "kind": "raise",
-              "line": 6365
+              "line": 6366
             },
             {
               "in": "validate_replay_check_args",
               "kind": "raise",
-              "line": 6370
+              "line": 6371
             },
             {
               "in": "validate_replay_check_args",
               "kind": "raise",
-              "line": 6375
+              "line": 6376
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6394
+              "line": 6395
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6398
+              "line": 6399
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6408
+              "line": 6409
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6413
+              "line": 6414
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6420
+              "line": 6421
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6432
+              "line": 6433
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6438
+              "line": 6439
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6455
+              "line": 6456
             },
             {
               "in": "validate_pass_mode_args",
               "kind": "raise",
-              "line": 6460
+              "line": 6461
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6733
+              "line": 6734
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6741
+              "line": 6742
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6751
+              "line": 6752
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6756
+              "line": 6757
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6761
+              "line": 6762
             },
             {
               "in": "_verify_pass_provenance",
               "kind": "raise",
-              "line": 6766
+              "line": 6767
             },
             {
               "in": "compute_paired_arm_estimators",
               "kind": "raise",
-              "line": 6795
+              "line": 6796
             },
             {
               "in": "compute_paired_arm_estimators",
               "kind": "raise",
-              "line": 6831
+              "line": 6832
             },
             {
               "in": "compute_paired_arm_estimators",
               "kind": "raise",
-              "line": 6839
+              "line": 6840
             },
             {
               "in": "_load_verified_pass_entry",
               "kind": "raise",
-              "line": 6970
+              "line": 6971
             },
             {
               "in": "_load_verified_pass_entry",
               "kind": "raise",
-              "line": 6976
+              "line": 6977
             },
             {
               "in": "_load_verified_pass_entry",
               "kind": "raise",
-              "line": 6984
+              "line": 6985
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 7013
+              "line": 7014
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 7019
+              "line": 7020
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 7023
+              "line": 7024
             },
             {
               "in": "run_paired_estimators_from_spec",
               "kind": "raise",
-              "line": 7033
+              "line": 7034
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7152
+              "line": 7153
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "except",
-              "line": 7158
-            },
-            {
-              "in": "_prepare_prepass_resume",
-              "kind": "raise",
               "line": 7159
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7163
-            },
-            {
-              "in": "_prepare_prepass_resume",
-              "kind": "except",
-              "line": 7172
+              "line": 7160
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
+              "line": 7164
+            },
+            {
+              "in": "_prepare_prepass_resume",
+              "kind": "except",
               "line": 7173
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7178
+              "line": 7174
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7197
+              "line": 7179
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7209
+              "line": 7198
+            },
+            {
+              "in": "_prepare_prepass_resume",
+              "kind": "raise",
+              "line": 7210
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "except",
-              "line": 7231
+              "line": 7232
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7234
+              "line": 7235
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7238
+              "line": 7239
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7264
+              "line": 7265
             },
             {
               "in": "_prepare_prepass_resume",
               "kind": "raise",
-              "line": 7271
+              "line": 7272
             },
             {
               "in": "run_prepass",
               "kind": "raise",
-              "line": 7349
+              "line": 7350
             },
             {
               "in": "run_prepass",
               "kind": "except",
-              "line": 7537
+              "line": 7538
             },
             {
               "in": "run_prepass",
               "kind": "except",
-              "line": 7539
+              "line": 7540
             },
             {
               "in": "_check_header_not_descriptive",
               "kind": "except",
-              "line": 7592
+              "line": 7593
             },
             {
               "in": "_check_header_not_descriptive",
               "kind": "raise",
-              "line": 7599
+              "line": 7600
             },
             {
               "in": "_check_header_not_descriptive",
               "kind": "raise",
-              "line": 7609
+              "line": 7610
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7632
+              "line": 7633
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7638
+              "line": 7639
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7649
+              "line": 7650
             },
             {
               "in": "load_prepass_baseline",
               "kind": "except",
-              "line": 7661
-            },
-            {
-              "in": "load_prepass_baseline",
-              "kind": "raise",
               "line": 7662
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7668
+              "line": 7663
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7679
+              "line": 7669
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7685
+              "line": 7680
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7691
+              "line": 7686
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7697
+              "line": 7692
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7704
+              "line": 7698
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7710
+              "line": 7705
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7715
+              "line": 7711
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7720
+              "line": 7716
             },
             {
               "in": "load_prepass_baseline",
               "kind": "raise",
-              "line": 7727
+              "line": 7721
+            },
+            {
+              "in": "load_prepass_baseline",
+              "kind": "raise",
+              "line": 7728
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7745
+              "line": 7746
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7751
+              "line": 7752
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7759
+              "line": 7760
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "except",
-              "line": 7770
-            },
-            {
-              "in": "load_replay_check_jsonl",
-              "kind": "raise",
               "line": 7771
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7775
+              "line": 7772
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7782
+              "line": 7776
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7789
+              "line": 7783
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7795
+              "line": 7790
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7800
+              "line": 7796
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7805
+              "line": 7801
             },
             {
               "in": "load_replay_check_jsonl",
               "kind": "raise",
-              "line": 7812
+              "line": 7806
+            },
+            {
+              "in": "load_replay_check_jsonl",
+              "kind": "raise",
+              "line": 7813
             },
             {
               "in": "active_flags",
               "kind": "raise",
-              "line": 7918
+              "line": 7919
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8020
+              "line": 8021
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8022
+              "line": 8023
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8024
+              "line": 8025
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8027
+              "line": 8028
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8044
+              "line": 8045
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8080
+              "line": 8081
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8092
+              "line": 8093
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8158
+              "line": 8159
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8161
+              "line": 8162
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 8209
-            },
-            {
-              "in": "execute",
-              "kind": "raise",
               "line": 8210
             },
             {
               "in": "execute",
-              "kind": "except",
-              "line": 8238
+              "kind": "raise",
+              "line": 8211
             },
             {
               "in": "execute",
-              "kind": "raise",
+              "kind": "except",
               "line": 8239
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 8271
+              "line": 8240
+            },
+            {
+              "in": "execute",
+              "kind": "raise",
+              "line": 8272
             },
             {
               "in": "mark_consumed",
               "kind": "except",
-              "line": 8514
+              "line": 8515
             },
             {
               "in": "run_guarded",
               "kind": "except",
-              "line": 8751
+              "line": 8752
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 8780
+              "line": 8781
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 8941
+              "line": 8942
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 9082
+              "line": 9083
             },
             {
               "in": "t0_pass_requested",
               "kind": "raise",
-              "line": 9112
+              "line": 9113
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9119
+              "line": 9120
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9140
+              "line": 9141
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9145
+              "line": 9146
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9162
+              "line": 9163
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9167
+              "line": 9168
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9172
+              "line": 9173
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9177
+              "line": 9178
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9183
+              "line": 9184
             },
             {
               "in": "validate_t0_pass_args",
               "kind": "raise",
-              "line": 9188
+              "line": 9189
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "except",
-              "line": 9227
+              "line": 9228
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "raise",
-              "line": 9229
+              "line": 9230
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "raise",
-              "line": 9234
+              "line": 9235
             },
             {
               "in": "t0_pass_item_sets",
               "kind": "raise",
-              "line": 9239
+              "line": 9240
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "raise",
-              "line": 9264
+              "line": 9265
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "except",
-              "line": 9266
-            },
-            {
-              "in": "t0_pass_colab_gpu",
-              "kind": "raise",
               "line": 9267
             },
             {
               "in": "t0_pass_colab_gpu",
               "kind": "raise",
-              "line": 9270
+              "line": 9268
+            },
+            {
+              "in": "t0_pass_colab_gpu",
+              "kind": "raise",
+              "line": 9271
             },
             {
               "in": "t0_pass_code_commit",
               "kind": "raise",
-              "line": 9278
+              "line": 9279
             },
             {
               "in": "t0_pass_code_commit",
               "kind": "raise",
-              "line": 9281
+              "line": 9282
             },
             {
               "in": "t0_pass_code_commit",
               "kind": "raise",
-              "line": 9286
+              "line": 9287
             },
             {
               "in": "_t0_read_rows",
               "kind": "except",
-              "line": 9313
-            },
-            {
-              "in": "_t0_read_rows",
-              "kind": "raise",
               "line": 9314
             },
             {
               "in": "_t0_read_rows",
+              "kind": "raise",
+              "line": 9315
+            },
+            {
+              "in": "_t0_read_rows",
               "kind": "except",
-              "line": 9321
+              "line": 9322
             },
             {
               "in": "_t0_read_rows",
               "kind": "raise",
-              "line": 9322
+              "line": 9323
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9480
+              "line": 9481
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9543
+              "line": 9544
             },
             {
               "in": "execute_t0_pass",
               "kind": "except",
-              "line": 9548
-            },
-            {
-              "in": "execute_t0_pass",
-              "kind": "raise",
               "line": 9549
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9553
+              "line": 9550
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9558
+              "line": 9554
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9571
+              "line": 9559
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9579
+              "line": 9572
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9588
+              "line": 9580
             },
             {
               "in": "execute_t0_pass",
               "kind": "raise",
-              "line": 9604
+              "line": 9589
+            },
+            {
+              "in": "execute_t0_pass",
+              "kind": "raise",
+              "line": 9605
             },
             {
               "in": "apply_dry_defaults",
               "kind": "raise",
-              "line": 10149
+              "line": 10150
             }
           ],
-          "hash": "d43a39518f71938499864a8923633cb4d53128bfd7f3445257c06326662385ee",
+          "hash": "54f24186c8321aecc9eefa0ddb29edea7d58e9714672f95390354161b22b18fa",
           "importsFiles": [
             "examples/verifier-distill/quote_rule.py",
             "examples/verifier-distill/s2_draw.py",
@@ -6553,7 +6599,7 @@
           "path": "site/check-a11y.mjs"
         },
         {
-          "hash": "0c98c28d188508f599d7c7aa1bb17a4af55197f9a988e7f9c43398e9466e4ec0",
+          "hash": "22b7d98dcd049e619d45c67b7cdb1bf5320c9b3943acbd652e7d19a68007a417",
           "path": "site/package-lock.json"
         },
         {
@@ -7547,7 +7593,7 @@
             "sample_dialogue_history",
             "sample_generated_dialogue"
           ],
-          "hash": "e0512246f85882cbd944d898b7ecf3853edc3f567334a8fb7506c8974aebcf2d",
+          "hash": "d373deede154e64732fdd9aa54ee0d23239ed4403b9576b28bca1ad416b73a67",
           "importOrder": [
             "aspire/dialogue/formatter.py",
             "aspire/dialogue/generator.py",
@@ -7647,10 +7693,13 @@
         },
         {
           "exports": [
+            "test_final_hidden_falls_back_when_no_backbone_or_no_last_hidden_state",
             "test_final_hidden_preserves_outer_forward_for_prompt_learning_peft",
-            "test_final_hidden_unwraps_peft_lora_without_computing_logits"
+            "test_final_hidden_unwraps_peft_lora_without_computing_logits",
+            "test_unwrap_backbone_handles_dead_lm_head_depth_cap_and_cycles",
+            "test_uses_prompt_learning_detects_prompt_encoder_and_plain_models"
           ],
-          "hash": "7ec0198048e8cc3b3134a6d8ff3f4c5e90c0114b0bb22f1ee5f589e7cc44391c",
+          "hash": "6eea51606c083c046db98446441f668b1d5bfba6d8599682134c0e3bf292e229",
           "importsFiles": [
             "aspire/judge.py"
           ],
@@ -7785,7 +7834,7 @@
             "test_openai_teacher_without_sdk_raises",
             "test_package_imports_with_cloud_sdks_blocked"
           ],
-          "hash": "01ca0949d51a4f41ae65c3964d43f294e2a481290baaecfe43f6b22d0204ac4a",
+          "hash": "a9ad6c684f616aa6aa2c56a0d23c8c51bc5904c9ecb002a48511eb57625e6351",
           "importsFiles": [
             "aspire/teachers/claude.py",
             "aspire/teachers/openai.py"
@@ -8123,6 +8172,23 @@
           "testFramework": "pytest"
         },
         {
+          "exports": [
+            "test_dialogue_generator_avoids_duplicate_final_turn_evaluation",
+            "test_sanitize_checkpoint_eval_config_blocks_unapproved_remote_code_and_host_escape"
+          ],
+          "hash": "9263d0502bfbe5a0490d29df58054b8487fb8eb3b4668656131ef4dbaaa3cab2",
+          "importsFiles": [
+            "aspire/cli.py",
+            "aspire/config.py",
+            "aspire/dialogue/generator.py",
+            "aspire/errors.py",
+            "aspire/teachers/base.py"
+          ],
+          "path": "tests/test_wave_g15_security_and_dialogue.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "36758350f1be5ce63e1116535f2047f53138bf1dd05df8db5324d90ba0b4467a",
           "path": "tests/test_windows_compatibility.py",
           "pytestStyle": true,
@@ -8355,7 +8421,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 88
+          "files": 89
         },
         {
           "boundary": "integrations",
@@ -8422,7 +8488,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 88,
+          "files": 89,
           "job": "ci",
           "runner": "pytest",
           "step": "Run tests with coverage"
@@ -8970,8 +9036,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "31968defe5cd600446f5e01f9f23f82f9a132654",
-    "tracked": 300
+    "commit": "f8f865f7d83ddb287024e208f1af97112a4f6a80",
+    "tracked": 301
   },
   "landings": [
     {
@@ -9589,6 +9655,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 90,
+  "testFiles": 91,
   "unassigned": []
 }

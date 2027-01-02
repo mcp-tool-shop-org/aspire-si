@@ -142,7 +142,7 @@ class Embedder:  # pragma: no cover - downloads a model
 
         self.torch = torch
         self.tokenizer = AutoTokenizer.from_pretrained(model)
-        self.model = AutoModel.from_pretrained(model).to(device).eval()
+        self.model = AutoModel.from_pretrained(model, use_safetensors=True).to(device).eval()
         self.device = device
 
     def __call__(self, texts: Sequence[str]):

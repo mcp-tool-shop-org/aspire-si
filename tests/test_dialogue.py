@@ -421,9 +421,10 @@ class TestDialogueGenerator:
             initial_response="Initial response",
         )
 
-        # 2 per-turn evals + 1 final eval = 3 calls
-        assert mock_teacher.evaluate.call_count == 3
+        # 1 intermediate per-turn eval + 1 final eval (reused for final turn) = 2 calls
+        assert mock_teacher.evaluate.call_count == 2
         assert len(dialogue.turn_evaluations) == 2
+        assert dialogue.turn_evaluations[-1] is dialogue.final_evaluation
 
     @pytest.mark.asyncio
     async def test_generator_generate_dialogue_skip_per_turn_eval(

@@ -4609,6 +4609,7 @@ def real_bundle(a: argparse.Namespace) -> dict:  # pragma: no cover - needs the 
         quantization_config=quant,
         device_map={"": 0},
         torch_dtype=torch.bfloat16,
+        use_safetensors=True,
     )
     revision = getattr(base.config, "_commit_hash", None)
     base = prepare_model_for_kbit_training(base, use_gradient_checkpointing=True)
