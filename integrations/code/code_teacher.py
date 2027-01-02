@@ -682,6 +682,28 @@ class PerformanceAnalyst(BaseCodeTeacher):
     _EMPTY_LIST_LINE_RE = re.compile(r"\[\s*\]\s*\n")
     _FOR_HEADER_RE = re.compile(r"\bfor\s+\w+\s+in\b")
     _IND_FOR_HEADER_RE = re.compile(r"^\s*for\s+\w+\s+in\b")
+    _FUNC_CALL_OPEN_RE = re.compile(r"\b(\w+)\(")
+
+    @staticmethod
+    def _extract_simple_func_calls(text: str) -> list[str]:
+        """Linear-time equivalent of ``re.findall(r'\\b(\\w+)\\([^)]*\\)', text)``.
+
+        Avoids quadratic backtracking when input contains many unclosed ``(``
+        tokens with no matching ``)`` ahead.
+        """
+        calls: list[str] = []
+        pos = 0
+        search = PerformanceAnalyst._FUNC_CALL_OPEN_RE.search
+        while True:
+            match = search(text, pos)
+            if match is None:
+                break
+            close_idx = text.find(")", match.end())
+            if close_idx == -1:
+                break
+            calls.append(match.group(1))
+            pos = close_idx + 1
+        return calls
 
     def _matches_anti_pattern(self, pattern: str, lines: list[str]) -> bool:
         if pattern == r"for.*in.*for.*in":
@@ -715,8 +737,8 @@ class PerformanceAnalyst(BaseCodeTeacher):
                 weaknesses.append(issue)
                 suggestions.append(suggestion)
 
-        # Repeated function calls that could be cached
-        func_calls = re.findall(r'\b(\w+)\([^)]*\)', sample.code)
+        # Repeated function calls that could be cached (linear-time scan; no ReDoS)
+        func_calls = self._extract_simple_func_calls(sample.code)
         call_counts = {}
         for call in func_calls:
             call_counts[call] = call_counts.get(call, 0) + 1

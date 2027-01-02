@@ -37,7 +37,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "aspire",
-      "qualifyingSourceCommits": 22,
+      "qualifyingSourceCommits": 23,
       "rebaseline": null
     },
     {
@@ -66,12 +66,12 @@
         ],
         "importsOnly": []
       },
-      "cohesion": 0.387991,
+      "cohesion": 0.372093,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "examples",
-      "qualifyingSourceCommits": 63,
+      "qualifyingSourceCommits": 64,
       "rebaseline": null
     },
     {
@@ -158,7 +158,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 75,
+      "qualifyingSourceCommits": 76,
       "rebaseline": null
     }
   ],
@@ -181,8 +181,8 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 16,
-        "lines": 317,
+        "commits": 17,
+        "lines": 323,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -316,8 +316,8 @@
         "path": "aspire/__init__.py"
       },
       {
-        "commits": 9,
-        "lines": 952,
+        "commits": 10,
+        "lines": 1000,
         "path": "aspire/cli.py"
       },
       {
@@ -361,8 +361,8 @@
         "path": "aspire/dialogue/formatter.py"
       },
       {
-        "commits": 6,
-        "lines": 391,
+        "commits": 7,
+        "lines": 401,
         "path": "aspire/dialogue/generator.py"
       },
       {
@@ -491,8 +491,8 @@
         "path": "aspire/trainer.py"
       },
       {
-        "commits": 28,
-        "lines": 609,
+        "commits": 29,
+        "lines": 617,
         "path": "atlas/README.md"
       },
       {
@@ -501,18 +501,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 28,
-        "lines": 2141,
+        "commits": 29,
+        "lines": 2163,
         "path": "atlas/page.json"
       },
       {
-        "commits": 28,
-        "lines": 9075,
+        "commits": 29,
+        "lines": 9144,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 28,
-        "lines": 18939,
+        "commits": 29,
+        "lines": 19599,
         "path": "atlas/structure.json"
       },
       {
@@ -676,18 +676,18 @@
         "path": "docs/spec-feature-enhancements.md"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 79,
         "path": "examples/basic_dialogue.py"
       },
       {
-        "commits": 1,
-        "lines": 81,
+        "commits": 2,
+        "lines": 82,
         "path": "examples/composite_teacher.py"
       },
       {
-        "commits": 1,
-        "lines": 119,
+        "commits": 2,
+        "lines": 120,
         "path": "examples/custom_teacher.py"
       },
       {
@@ -716,8 +716,8 @@
         "path": "examples/pod-run/drift.py"
       },
       {
-        "commits": 4,
-        "lines": 246,
+        "commits": 5,
+        "lines": 252,
         "path": "examples/pod-run/probe.py"
       },
       {
@@ -776,13 +776,13 @@
         "path": "examples/sft-experiment/critic_heads.py"
       },
       {
-        "commits": 8,
-        "lines": 929,
+        "commits": 9,
+        "lines": 932,
         "path": "examples/sft-experiment/critic_heads_run.py"
       },
       {
-        "commits": 3,
-        "lines": 374,
+        "commits": 4,
+        "lines": 375,
         "path": "examples/sft-experiment/eval_heldout.py"
       },
       {
@@ -816,8 +816,8 @@
         "path": "examples/sft-experiment/judge_logprob.py"
       },
       {
-        "commits": 10,
-        "lines": 1038,
+        "commits": 11,
+        "lines": 1040,
         "path": "examples/sft-experiment/lib.py"
       },
       {
@@ -881,8 +881,8 @@
         "path": "examples/sft-experiment/pod/plan_g.sh"
       },
       {
-        "commits": 3,
-        "lines": 487,
+        "commits": 4,
+        "lines": 488,
         "path": "examples/sft-experiment/probe_models.py"
       },
       {
@@ -906,8 +906,8 @@
         "path": "examples/sft-experiment/seed_configs.py"
       },
       {
-        "commits": 5,
-        "lines": 743,
+        "commits": 6,
+        "lines": 745,
         "path": "examples/sft-experiment/sft.py"
       },
       {
@@ -921,8 +921,8 @@
         "path": "examples/sft-experiment/surprisal_baseline.py"
       },
       {
-        "commits": 2,
-        "lines": 236,
+        "commits": 3,
+        "lines": 242,
         "path": "examples/sft-experiment/typicality.py"
       },
       {
@@ -956,8 +956,8 @@
         "path": "examples/verifier-distill/s2_draw.py"
       },
       {
-        "commits": 20,
-        "lines": 11604,
+        "commits": 21,
+        "lines": 11605,
         "path": "examples/verifier-distill/s2_grpo_smoke.py"
       },
       {
@@ -1541,8 +1541,8 @@
         "path": "tests/test_critics.py"
       },
       {
-        "commits": 2,
-        "lines": 1546,
+        "commits": 3,
+        "lines": 1551,
         "path": "tests/test_dialogue.py"
       },
       {
@@ -1601,8 +1601,8 @@
         "path": "tests/test_recheck.py"
       },
       {
-        "commits": 1,
-        "lines": 195,
+        "commits": 2,
+        "lines": 202,
         "path": "tests/test_safe_loading.py"
       },
       {
@@ -1696,6 +1696,11 @@
         "path": "tests/test_verifier_s2_train.py"
       },
       {
+        "commits": 1,
+        "lines": 107,
+        "path": "tests/test_wave_g15_security_and_dialogue.py"
+      },
+      {
         "commits": 3,
         "lines": 487,
         "path": "tests/test_windows_compatibility.py"
@@ -1711,9 +1716,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T09:37:50.262Z",
+  "generatedAt": "2027-01-02T12:52:19.012Z",
   "generatedFrom": {
-    "commit": "f8f865f7d83ddb287024e208f1af97112a4f6a80"
+    "commit": "4652b6084e24fa1fe696d967fd79375ca30f3c17"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1881,43 +1886,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 21,
-      "shared": 21,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 21,
-      "shared": 21,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 21,
-      "shared": 21,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 21,
-      "shared": 21,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 21,
-      "shared": 21,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 21,
-      "shared": 21,
+      "either": 22,
+      "shared": 22,
       "strength": 1
     },
     {
@@ -1930,9 +1935,9 @@
     {
       "a": "examples/sft-experiment/critic_heads.py",
       "b": "examples/sft-experiment/critic_heads_run.py",
-      "either": 10,
+      "either": 11,
       "shared": 8,
-      "strength": 0.8
+      "strength": 0.727273
     },
     {
       "a": "examples/sft-experiment/critic_heads.py",
@@ -1944,9 +1949,9 @@
     {
       "a": "examples/verifier-distill/s2_grpo_smoke.py",
       "b": "tests/test_verifier_s2.py",
-      "either": 21,
+      "either": 22,
       "shared": 16,
-      "strength": 0.761905
+      "strength": 0.727273
     }
   ],
   "parameters": {
@@ -1959,16 +1964,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T03:06:37-05:00",
+    "headDate": "2027-01-02T04:43:50-05:00",
     "inScopeFiles": 306,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 131,
+    "qualifyingCommits": 132,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T08:06:37.000Z",
+    "since": "2026-07-06T09:43:50.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -1984,7 +1989,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 4,
+    "sourceFilesReachingStrongFloor": 5,
     "strength": 0.5,
     "windowDays": 180
   },
