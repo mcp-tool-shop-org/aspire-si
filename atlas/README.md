@@ -1,6 +1,6 @@
 # aspire-si: how it works
 
-Mapped at 2027-01-02 from commit 0cde90a by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit a022608 by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,10 +8,9 @@ ASPIRE training system (student, critic, teachers) with a training-dynamics expo
 
 9 parts, mostly Python (193 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2027-01-02 (d4fec06)
+## What changed since 2027-01-02 (0cde90a)
 
-- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
-- 4 files changed content, across 3 parts.
+Nothing structural changed since 2027-01-02; 4 files changed content.
 
 ## What comes in
 
