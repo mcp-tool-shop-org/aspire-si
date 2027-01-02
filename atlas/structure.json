@@ -872,7 +872,7 @@
               "line": 156
             }
           ],
-          "hash": "c7a69b2d261a03527547cb6ee04bc2626df23cac47566342bbbbaa0aa6222d90",
+          "hash": "4b1fcdfc1ac2cd40172477043a7c7e7cf0a73f44f5d04e61d676a5871d96629d",
           "importsFiles": [
             "aspire/critic/base.py"
           ],
@@ -883,12 +883,13 @@
             {
               "in": "forward",
               "kind": "raise",
-              "line": 131
+              "line": 132
             }
           ],
-          "hash": "4bfdfb79e4a677b9fe385cee3d903271e557d9703c591c08d73117b5efa883dd",
+          "hash": "2854cfd65ce74478c610b22f2bf393df028e70f770a84f00ae577273d0692450",
           "importsFiles": [
-            "aspire/critic/base.py"
+            "aspire/critic/base.py",
+            "aspire/judge.py"
           ],
           "path": "aspire/critic/shared.py"
         },
@@ -919,8 +920,13 @@
           "exports": [
             "uses_chat_template"
           ],
-          "hash": "8e716e290447ea308b75a511a596fe4aefc057550a058dd9b6098af7ab68d8cf",
+          "hash": "9730c2d1821a34b91a25b5ca48c2146a882f4c818e73a1ee35c1db581431b8ae",
+          "importOrder": [
+            "aspire/teachers/base.py",
+            "aspire/judge.py"
+          ],
           "importsFiles": [
+            "aspire/judge.py",
             "aspire/teachers/base.py"
           ],
           "path": "aspire/dialogue/generator.py"
@@ -1204,20 +1210,20 @@
             {
               "in": "critic_scores",
               "kind": "raise",
-              "line": 130
+              "line": 141
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 196
+              "line": 207
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 203
+              "line": 214
             }
           ],
-          "hash": "bcd7961a690ea97d6d5259b80d0b8b60a20d742c60ded7c553b5fe381d8cf6ff",
+          "hash": "daeb52101ab87502a4fe88c2918a4572bd8d2581cf55053dd23fa9085403defd",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1322,7 +1328,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 145,
+                  "line": 156,
                   "name": "eval",
                   "target": null
                 }
@@ -1364,7 +1370,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 145,
+                  "line": 156,
                   "name": "eval",
                   "target": null,
                   "via": "critic_scores"
@@ -2105,7 +2111,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 53,
+      "testedBy": 54,
       "unresolvedNamed": [
         {
           "path": "aspire/cli.py",
@@ -8190,6 +8196,24 @@
           "testFramework": "pytest"
         },
         {
+          "exports": [
+            "test_dialogue_generator_get_student_hidden_states_uses_final_hidden",
+            "test_final_hidden_supports_optional_attention_mask",
+            "test_separate_critic_disables_intermediate_hidden_states",
+            "test_shared_encoder_critic_uses_final_hidden_without_lm_head"
+          ],
+          "hash": "ed7a6df3ec4fa6c5fdf77201d48273c4645901cfa69d4f79bdc2d0777c1d21d5",
+          "importsFiles": [
+            "aspire/critic/separate.py",
+            "aspire/critic/shared.py",
+            "aspire/dialogue/generator.py",
+            "aspire/judge.py"
+          ],
+          "path": "tests/test_wave_g26_final_hidden_callsites.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "36758350f1be5ce63e1116535f2047f53138bf1dd05df8db5324d90ba0b4467a",
           "path": "tests/test_windows_compatibility.py",
           "pytestStyle": true,
@@ -8422,7 +8446,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 89
+          "files": 90
         },
         {
           "boundary": "integrations",
@@ -8489,7 +8513,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 89,
+          "files": 90,
           "job": "ci",
           "runner": "pytest",
           "step": "Run tests with coverage"
@@ -9037,8 +9061,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "4652b6084e24fa1fe696d967fd79375ca30f3c17",
-    "tracked": 301
+    "commit": "d4fec065e0d52c443b672e9c142d38266af6793d",
+    "tracked": 302
   },
   "landings": [
     {
@@ -9656,6 +9680,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 91,
+  "testFiles": 92,
   "unassigned": []
 }

@@ -155,11 +155,12 @@ class SeparateCritic(BaseCritic):
         if input_ids is None:
             raise ValueError("SeparateCritic requires input_ids or text")
 
-        # Encode
+        # Encode — only pooler_output / last_hidden_state are read, so avoid
+        # retaining every intermediate transformer layer in VRAM.
         outputs = self.encoder(
             input_ids=input_ids,
             attention_mask=attention_mask,
-            output_hidden_states=True,
+            output_hidden_states=False,
         )
 
         # Use CLS token or mean pooling

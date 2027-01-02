@@ -11,6 +11,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from aspire.critic.base import BaseCritic, CriticOutput
+from aspire.judge import final_hidden
 
 
 class SharedEncoderCritic(BaseCritic):
@@ -131,12 +132,11 @@ class SharedEncoderCritic(BaseCritic):
                 raise ValueError("Need either input_ids or hidden_states")
 
             with torch.no_grad():  # Don't backprop through student during critic forward
-                outputs = self.student_model(
-                    input_ids=input_ids,
-                    attention_mask=attention_mask,
-                    output_hidden_states=True,
+                hidden_states = final_hidden(
+                    self.student_model,
+                    input_ids,
+                    attention_mask,
                 )
-                hidden_states = outputs.hidden_states[-1]  # Last layer
 
         # Apply adapter if enabled
         if self.use_adapters:
