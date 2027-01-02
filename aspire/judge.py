@@ -104,15 +104,26 @@ def _unwrap_backbone(student: Any) -> torch.nn.Module | None:
     return None
 
 
-def final_hidden(student: Any, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
+def final_hidden(
+    student: Any,
+    input_ids: torch.Tensor,
+    attention_mask: torch.Tensor | None = None,
+) -> torch.Tensor:
     """Skip vocabulary logits and intermediate hidden states on standard and PEFT/LoRA causal LMs."""
+    call_kwargs: dict[str, Any] = {"input_ids": input_ids}
+    if attention_mask is not None:
+        call_kwargs["attention_mask"] = attention_mask
     backbone = _unwrap_backbone(student)
     if backbone is not None:
-        output = backbone(input_ids=input_ids, attention_mask=attention_mask, use_cache=False,
-                          output_hidden_states=False, return_dict=True)
+        output = backbone(
+            **call_kwargs,
+            use_cache=False,
+            output_hidden_states=False,
+            return_dict=True,
+        )
         if hasattr(output, "last_hidden_state"):
             return output.last_hidden_state
-    output = student(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True)
+    output = student(**call_kwargs, output_hidden_states=True)
     return output.hidden_states[-1]
 
 

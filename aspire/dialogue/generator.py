@@ -325,11 +325,12 @@ class DialogueGenerator:
             max_length=self.student_max_length,
         ).to(self.device)
 
+        from aspire.judge import final_hidden
+
         self.student_model.eval()
         with torch.no_grad():
-            outputs = self.student_model(
-                **inputs,
-                output_hidden_states=True,
+            return final_hidden(
+                self.student_model,
+                inputs["input_ids"],
+                inputs.get("attention_mask"),
             )
-
-        return outputs.hidden_states[-1]  # Last layer
