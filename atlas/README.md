@@ -1,6 +1,6 @@
 # aspire-si: how it works
 
-Mapped at 2027-01-02 from commit f8f865f by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 4652b60 by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,9 +8,9 @@ ASPIRE training system (student, critic, teachers) with a training-dynamics expo
 
 9 parts, mostly Python (192 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2027-01-02 (31968de)
+## What changed since 2027-01-02 (f8f865f)
 
-Nothing structural changed since 2027-01-02; 1 file added and 19 changed content.
+Nothing structural changed since 2027-01-02; 2 files changed content.
 
 ## What comes in
 
@@ -50,14 +50,14 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-- **examples/sft-experiment/critic_heads.py** and **examples/sft-experiment/critic_heads_run.py** changed together in 8 of 10 commits, inside the examples part.
-- **examples/verifier-distill/s2_grpo_smoke.py** and **tests/test_verifier_s2.py** changed together in 16 of 21 commits, and the tests part imports the examples part.
+- **examples/verifier-distill/s2_grpo_smoke.py** and **tests/test_verifier_s2.py** changed together in 16 of 22 commits, and the tests part imports the examples part.
+- **examples/sft-experiment/critic_heads.py** and **examples/sft-experiment/critic_heads_run.py** changed together in 8 of 11 commits, inside the examples part.
 
 1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

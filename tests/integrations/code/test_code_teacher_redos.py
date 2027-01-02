@@ -19,6 +19,8 @@ def test_performance_analyst_handles_50kb_pathological_inputs_linearly():
         "# " + "import " * 7_200,
         "[]\n" + "for " * 12_500,
         "\n".join(["for x in " + "a " * 25_000, "    for y in z: pass"]),
+        "# " + "a(" * 98_000,
+        "# " + "foo(" * 25_000 + "\n# " + "bar(" * 25_000,
     ]
     for payload in payloads:
         assert len(payload.encode("utf-8")) >= 45_000
@@ -64,6 +66,24 @@ def test_performance_analyst_and_security_auditor_preserve_detection():
         CodeSample(code='q = "SELECT * FROM users WHERE id = %s" % uid\n', language=Language.PYTHON)
     )
     assert any("SQL injection" in w for w in sec.weaknesses)
+
+
+def test_performance_analyst_repeated_func_call_parity():
+    import re
+
+    analyst = PerformanceAnalyst()
+    samples = [
+        "foo(1)\nfoo(2)\nfoo(3)\nfoo(4)\nbar(x)\nprint(1)\nprint(2)\nprint(3)\nprint(4)\n",
+        "alpha(beta(1)) gamma( unclosed( only",
+        "no_calls_at_all = 42",
+        "unclosed(a(b(c",
+    ]
+    for code in samples:
+        expected = re.findall(r"\b(\w+)\([^)]*\)", code)
+        assert PerformanceAnalyst._extract_simple_func_calls(code) == expected
+
+    critique = analyst.critique(CodeSample(code=samples[0], language=Language.PYTHON))
+    assert any("Consider caching repeated calls: foo" in s for s in critique.suggestions)
 
 
 def test_collect_files_enforces_file_and_line_byte_caps(tmp_path):

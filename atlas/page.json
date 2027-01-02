@@ -54,47 +54,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 19,
+      "changed": 2,
       "moved": 0,
-      "parts": 5,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 1 file added and 19 changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "31968defe5cd600446f5e01f9f23f82f9a132654",
-      "generatedAt": "2027-01-02T07:22:12.975Z"
+      "commit": "f8f865f7d83ddb287024e208f1af97112a4f6a80",
+      "generatedAt": "2027-01-02T09:37:50.262Z"
     },
     "unchanged": true
   },
   "changesTogether": [
     {
-      "a": "examples/sft-experiment/critic_heads.py",
-      "b": "examples/sft-experiment/critic_heads_run.py",
-      "either": 10,
-      "partLabels": [
-        "examples",
-        "examples"
-      ],
-      "parts": [
-        "examples",
-        "examples"
-      ],
-      "relation": "inside",
-      "shared": 8
-    },
-    {
       "a": "examples/verifier-distill/s2_grpo_smoke.py",
       "b": "tests/test_verifier_s2.py",
-      "either": 21,
+      "either": 22,
       "partLabels": [
         "examples",
         "tests"
@@ -105,15 +90,30 @@
       ],
       "relation": "b-imports-a",
       "shared": 16
+    },
+    {
+      "a": "examples/sft-experiment/critic_heads.py",
+      "b": "examples/sft-experiment/critic_heads_run.py",
+      "either": 11,
+      "partLabels": [
+        "examples",
+        "examples"
+      ],
+      "parts": [
+        "examples",
+        "examples"
+      ],
+      "relation": "inside",
+      "shared": 8
     }
   ],
   "changesTogetherNote": [
     "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 4 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 5 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "f8f865f7d83ddb287024e208f1af97112a4f6a80",
+  "commit": "4652b6084e24fa1fe696d967fd79375ca30f3c17",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (192 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.",
   "doors": [
@@ -297,7 +297,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T09:37:50.262Z",
+  "generatedAt": "2027-01-02T12:52:19.012Z",
   "limits": [
     "3 import sites name a declared dependency that shares its name with a local module (openai); they are read as the dependency, which is not in this repository.",
     "3 imports could not be resolved: `aspire/cli.py` imports a path built at run time; `examples/verifier-distill/s2_v11_config.py` imports a path built at run time; `tests/test_cli_errors.py` imports a path built at run time.",

@@ -5894,40 +5894,40 @@
             {
               "in": "_get_client",
               "kind": "except",
-              "line": 929
+              "line": 951
             },
             {
               "in": "_get_client",
               "kind": "raise",
-              "line": 930
+              "line": 952
             },
             {
               "in": "_get_client",
               "kind": "except",
-              "line": 935
+              "line": 957
             },
             {
               "in": "_get_client",
               "kind": "raise",
-              "line": 936
+              "line": 958
             },
             {
               "in": "critique",
               "kind": "except",
-              "line": 997
+              "line": 1019
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 1039
+              "line": 1061
             },
             {
               "in": "critique",
               "kind": "raise",
-              "line": 1135
+              "line": 1157
             }
           ],
-          "hash": "ce61894570cd43391ec68afc052a641cf858aa565cc8dbd848d90cfc0e78d874",
+          "hash": "3068e65622a55674d50798c346d977ad26467a5ba4dabb82b68cb97c30597107",
           "importOrder": [
             "integrations/code/config.py",
             "integrations/code/analysis.py"
@@ -7012,9 +7012,10 @@
             "test_collect_files_enforces_file_and_line_byte_caps",
             "test_performance_analyst_and_security_auditor_preserve_detection",
             "test_performance_analyst_handles_50kb_pathological_inputs_linearly",
+            "test_performance_analyst_repeated_func_call_parity",
             "test_security_auditor_handles_50kb_pathological_select_linearly"
           ],
-          "hash": "f4799f461fbbe657227bb39be141703a9e0a3c36d104aff0f2ba6c7edac2848c",
+          "hash": "4429070cc9f55242667a6223cc085152e712227fae621eb5726ef87c3653a55c",
           "importsFiles": [
             "integrations/code/code_teacher.py",
             "integrations/code/config.py",
@@ -9036,7 +9037,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "f8f865f7d83ddb287024e208f1af97112a4f6a80",
+    "commit": "4652b6084e24fa1fe696d967fd79375ca30f3c17",
     "tracked": 301
   },
   "landings": [
