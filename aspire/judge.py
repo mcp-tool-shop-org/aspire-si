@@ -81,8 +81,6 @@ def _unwrap_backbone(student: Any) -> torch.nn.Module | None:
     cur: Any = student
     seen: set[int] = set()
     for _ in range(6):
-        if id(cur) in seen:
-            break
         seen.add(id(cur))
         if hasattr(cur, "lm_head"):
             for attr in ("base_model", "model", "transformer"):

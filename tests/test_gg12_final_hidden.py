@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import torch
 
-from aspire.judge import final_hidden
+from aspire.judge import _unwrap_backbone, _uses_prompt_learning, final_hidden
 
 
 class _Backbone(torch.nn.Module):
@@ -82,3 +82,62 @@ def test_final_hidden_preserves_outer_forward_for_prompt_learning_peft() -> None
     assert torch.all(hidden == 3.0)
     assert peft_prompt.outer_called
     assert len(backbone.calls) == 0
+
+
+def test_uses_prompt_learning_detects_prompt_encoder_and_plain_models() -> None:
+    plain = _Backbone()
+    assert _uses_prompt_learning(plain) is False
+
+    with_encoder = SimpleNamespace(prompt_encoder=torch.nn.Linear(4, 4))
+    assert _uses_prompt_learning(with_encoder) is True
+    assert _unwrap_backbone(with_encoder) is None
+
+
+def test_unwrap_backbone_handles_dead_lm_head_depth_cap_and_cycles() -> None:
+    # Wrapper with lm_head whose base_model/model/transformer are absent or also have lm_head
+    inner_with_head = torch.nn.Module()
+    inner_with_head.lm_head = torch.nn.Linear(4, 4)
+    outer_with_head = torch.nn.Module()
+    outer_with_head.lm_head = torch.nn.Linear(4, 4)
+    outer_with_head.base_model = inner_with_head
+    outer_with_head.model = None
+    outer_with_head.transformer = None
+    assert _unwrap_backbone(outer_with_head) is None
+
+    # 7-layer chain with no lm_head exhausts the 6-step unwrap cap cleanly
+    node = torch.nn.Module()
+    for _ in range(7):
+        parent = torch.nn.Module()
+        parent.base_model = node
+        node = parent
+    assert _unwrap_backbone(node) is None
+
+    # Cyclic base_model references terminate cleanly via the seen guard
+    a = torch.nn.Module()
+    b = torch.nn.Module()
+    a._modules["base_model"] = b
+    object.__setattr__(b, "base_model", a)
+    assert _unwrap_backbone(a) is None
+
+
+def test_final_hidden_falls_back_when_no_backbone_or_no_last_hidden_state() -> None:
+    class _PlainLM(torch.nn.Module):
+        def forward(self, input_ids, attention_mask=None, **kwargs):
+            b, s = input_ids.shape
+            return SimpleNamespace(hidden_states=(torch.full((b, s, 8), 4.0),))
+
+    ids = torch.zeros((1, 2), dtype=torch.long)
+    mask = torch.ones((1, 2), dtype=torch.long)
+    out = final_hidden(_PlainLM(), ids, mask)
+    assert torch.all(out == 4.0)
+
+    class _NoLastHiddenBackbone(torch.nn.Module):
+        hidden_size = 8
+
+        def forward(self, input_ids, attention_mask=None, **kwargs):
+            return SimpleNamespace()
+
+    causal = _CausalLM(_NoLastHiddenBackbone())
+    out2 = final_hidden(causal, ids, mask)
+    assert torch.all(out2 == 2.0)
+    assert causal.outer_called
