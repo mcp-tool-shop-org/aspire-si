@@ -328,9 +328,10 @@ class DialogueGenerator:
         from aspire.judge import final_hidden
 
         self.student_model.eval()
+        inputs_map = dict(inputs)
         with torch.no_grad():
             return final_hidden(
                 self.student_model,
-                inputs["input_ids"],
-                inputs.get("attention_mask"),
+                inputs_map["input_ids"],
+                inputs_map.get("attention_mask"),
             )
