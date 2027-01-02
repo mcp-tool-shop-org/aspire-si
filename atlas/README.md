@@ -1,16 +1,16 @@
 # aspire-si: how it works
 
-Mapped at 2026-12-29 from commit cec0f99 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 31968de by Atlas 1.28.0.
 
 ## What this is
 
 ASPIRE training system (student, critic, teachers) with a training-dynamics export for ScalarScope (written by a person)
 
-9 parts, mostly Python (189 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
+9 parts, mostly Python (191 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2026-12-08 (b5c460f)
+## What changed since 2026-12-29 (cec0f99)
 
-Nothing structural changed since 2026-12-08; 1 file added and 28 changed content.
+Nothing structural changed since 2026-12-29; 2 files added and 9 changed content.
 
 ## What comes in
 

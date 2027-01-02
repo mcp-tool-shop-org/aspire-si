@@ -62,13 +62,52 @@ def _device_of(model: Any) -> torch.device:
         return torch.device("cpu")
 
 
+def _uses_prompt_learning(model: Any) -> bool:
+    """Return True if a PEFT wrapper relies on virtual prompt/prefix tokens in its outer forward."""
+    if getattr(model, "prompt_encoder", None) is not None:
+        return True
+    peft_cfg = getattr(model, "peft_config", None)
+    if isinstance(peft_cfg, dict):
+        for cfg in peft_cfg.values():
+            if getattr(cfg, "is_prompt_learning", False):
+                return True
+    return False
+
+
+def _unwrap_backbone(student: Any) -> torch.nn.Module | None:
+    """Unwrap causal-LM and in-place PEFT/LoRA wrappers to find the transformer backbone without lm_head."""
+    if _uses_prompt_learning(student):
+        return None
+    cur: Any = student
+    seen: set[int] = set()
+    for _ in range(6):
+        seen.add(id(cur))
+        if hasattr(cur, "lm_head"):
+            for attr in ("base_model", "model", "transformer"):
+                cand = getattr(cur, attr, None)
+                if (
+                    isinstance(cand, torch.nn.Module)
+                    and cand is not cur
+                    and not hasattr(cand, "lm_head")
+                ):
+                    return cand
+        # Step through PEFT wrappers (PeftModelForCausalLM -> LoraModel -> CausalLM)
+        nxt = None
+        for attr in ("base_model", "model"):
+            cand = getattr(cur, attr, None)
+            if isinstance(cand, torch.nn.Module) and cand is not cur and id(cand) not in seen:
+                nxt = cand
+                break
+        if nxt is None:
+            break
+        cur = nxt
+    return None
+
+
 def final_hidden(student: Any, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
-    """Skip vocabulary logits on standard causal language models."""
-    backbone = getattr(student, "base_model", None)
-    if (
-        isinstance(backbone, torch.nn.Module) and backbone is not student
-        and hasattr(student, "lm_head") and not hasattr(backbone, "lm_head")
-    ):
+    """Skip vocabulary logits and intermediate hidden states on standard and PEFT/LoRA causal LMs."""
+    backbone = _unwrap_backbone(student)
+    if backbone is not None:
         output = backbone(input_ids=input_ids, attention_mask=attention_mask, use_cache=False,
                           output_hidden_states=False, return_dict=True)
         if hasattr(output, "last_hidden_state"):
