@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.3] - 2027-01-02
+
+### Security & Hardening
+- **Checkpoint evaluation sanitization, `safetensors` enforcement & Pages CI hardening (`#222`, `#223`, `#225`):** Sanitized checkpoint evaluation configs, enforced `safetensors` / `weights_only=True` across example workflows, replaced the quadratic function-call regex in `PerformanceAnalyst` with a linear-time scan, and hardened GitHub Pages checkout credentials, PR site builds, npm caching, and PR-only workflow cancellation.
+
+### Performance
+- **PEFT/LoRA `final_hidden` unwrapping & shared-encoder hidden-state routing (`#221`, `#222`, `#224`):** Unwrapped multi-layer PEFT/LoRA wrappers in `final_hidden` to skip vocabulary logit projection, routed shared-encoder critic and dialogue hidden-state extraction through `final_hidden`, and eliminated duplicate final-turn dialogue evaluation.
+
 ## [2.0.2] - 2026-12-29
 
 ### Security & Hardening

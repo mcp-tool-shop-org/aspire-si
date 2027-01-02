@@ -53,7 +53,7 @@
       "externals": 1,
       "files": [
         {
-          "hash": "33ce6f3993f32e16b953697c53f8f7cdc9e5e8c044beb9de1f4e30d08d6d5bfb",
+          "hash": "f022e3a2ab83b853aeb6297caaab4cd6574923503ecf81edd23de2caf92287e5",
           "importsFiles": [
             "aspire/config.py",
             "aspire/trainer.py"
@@ -6387,7 +6387,7 @@
           "path": "ASPIRE-SPEC.md"
         },
         {
-          "hash": "ea500e7481479d93831d5c3e4bfb930950dc4926b0895080708ff4535d90630d",
+          "hash": "937843da2d6eec324f40281f0a651e1ed0167063754cfd6dc29bcafc76792002",
           "path": "CHANGELOG.md"
         },
         {
@@ -6475,7 +6475,7 @@
           "path": "passport.json"
         },
         {
-          "hash": "bebb603f46a24fa39aa66e357c034e164f04b9d57f2db7555aa276ec8dde1c3a",
+          "hash": "bef906fb019553b7a06332ff33e1510e4aca717389a4843244413a84ad92666c",
           "path": "pyproject.toml"
         },
         {
@@ -6483,7 +6483,7 @@
           "path": "requirements-dev.txt"
         },
         {
-          "hash": "39e91a58a7f698057abe253b44c1b25c8242f44c16a7699ef424242a48acf7c5",
+          "hash": "a2d4f9e5d2b1c2b6f018a530c5c2a951171396d281fd74a340b89b0af033be98",
           "path": "uv.lock"
         }
       ],
@@ -9090,7 +9090,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0cde90a225d94f20cecaa31a628bc2cfddc070ff",
+    "commit": "a02260816046b7ee78c38228f1f77d6ce1b5c8e1",
     "tracked": 302
   },
   "landings": [

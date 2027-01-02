@@ -35,7 +35,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "safetensors" },
     { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/62/dd/14c28a3918ae4d3e40d87e2edcb8737731e52c57f28f0980bb780f50dad6/accelerate-1.16.0.tar.gz", hash = "sha256:43c446b9affb145220946a63fe32e14e968fcfca645d25b5f1f3fdbc375657ae", size = 424969, upload-time = "2026-11-16T21:00:38.494Z" }
 wheels = [
@@ -94,7 +94,7 @@ wheels = [
 
 [[package]]
 name = "aspire-si"
-version = "2.0.2"
+version = "2.0.3"
 source = { editable = "." }
 dependencies = [
     { name = "accelerate" },
@@ -113,7 +113,7 @@ dependencies = [
     { name = "safetensors" },
     { name = "sentencepiece" },
     { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
     { name = "transformers" },
     { name = "typer" },
 ]
@@ -135,7 +135,7 @@ code = [
 ]
 cpu = [
     { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 dev = [
     { name = "hypothesis" },
@@ -380,7 +380,7 @@ dependencies = [
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and python_full_version < '3.14'" },
     { name = "packaging" },
     { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/55/bf/5290208ce1ecf0f2e6a916fc72a75f6e68021ecfd69e7014fc95998532eb/bitsandbytes-0.50.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:4311f52a880b341bada639e4edd1a3c8d786830c9c93cdde29eaa1f062c8f8e5", size = 123541, upload-time = "2026-08-27T00:10:48.726Z" },
@@ -981,40 +981,40 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 
 [[package]]
@@ -1340,7 +1340,7 @@ dependencies = [
     { name = "click" },
     { name = "filelock" },
     { name = "fsspec" },
-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64' or platform_machine == 'aarch64' and (sys_platform == 'linux' or sys_platform == 'win32')" },
     { name = "httpx2" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -2958,7 +2958,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "safetensors" },
     { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
     { name = "tqdm" },
     { name = "transformers" },
 ]
@@ -4211,8 +4211,8 @@ dependencies = [
     { name = "filelock", marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
     { name = "fsspec", marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
     { name = "jinja2", marker = "(sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-gpu'" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.14' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version < '3.12' and extra != 'extra-9-aspire-si-cpu') or (python_full_version >= '3.14' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'linux' and sys_platform != 'win32') or (python_full_version >= '3.12' and python_full_version < '3.14' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' or python_full_version >= '3.14') and ((sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu') or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and python_full_version < '3.14' and ((sys_platform != 'linux' and sys_platform != 'win32') or extra != 'extra-9-aspire-si-cpu') or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
@@ -4266,14 +4266,14 @@ resolution-markers = [
     "python_full_version == '3.11.*' and platform_python_implementation == 'CPython' and sys_platform == 'win32'",
 ]
 dependencies = [
-    { name = "filelock", marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "fsspec", marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "jinja2", marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (python_full_version >= '3.14' and sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (python_full_version < '3.12' and sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (python_full_version >= '3.14' and sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "setuptools", marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "sympy", marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
-    { name = "typing-extensions", marker = "(sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu') or (extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu')" },
+    { name = "filelock", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "fsspec", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "jinja2", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' or python_full_version >= '3.14') and ((sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu')) or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and python_full_version < '3.14' and ((sys_platform == 'linux' and extra == 'extra-9-aspire-si-cpu') or (sys_platform == 'win32' and extra == 'extra-9-aspire-si-cpu')) or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "setuptools", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "sympy", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
+    { name = "typing-extensions", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-9-aspire-si-cpu' or extra == 'extra-9-aspire-si-cpu' and extra == 'extra-9-aspire-si-gpu'" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp311-cp311-linux_s390x.whl", hash = "sha256:ef0bd617c9439a54d698d95fb7c3f63efcc48c29efdd42b177e87d862cb574fa", upload-time = "2026-10-28T13:17:54Z" },
