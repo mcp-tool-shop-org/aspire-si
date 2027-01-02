@@ -13,11 +13,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "79c1979b250385bdb5f989f3446a98e0308a7b5bbc0aff044b9cc2179cb3ed7b",
+          "hash": "300cd50f367b5be68f467bd06b0be88626b82d74f86d305037e101ee2c49511c",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "a98c81d4bf4dc7f311bfbaaf8a5c43cb5422567f91f8584fcceb0fd1af377a86",
+          "hash": "8f0a08e2aa343c1293688e44dcaa0c024f9538b02f046b610ea75dc8df766fab",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -920,7 +920,7 @@
           "exports": [
             "uses_chat_template"
           ],
-          "hash": "9730c2d1821a34b91a25b5ca48c2146a882f4c818e73a1ee35c1db581431b8ae",
+          "hash": "84f5a4dea6667f2682d1199f58cce8632167972d2a33569f8c95e104e954f055",
           "importOrder": [
             "aspire/teachers/base.py",
             "aspire/judge.py"
@@ -8202,7 +8202,7 @@
             "test_separate_critic_disables_intermediate_hidden_states",
             "test_shared_encoder_critic_uses_final_hidden_without_lm_head"
           ],
-          "hash": "ed7a6df3ec4fa6c5fdf77201d48273c4645901cfa69d4f79bdc2d0777c1d21d5",
+          "hash": "3405a450f9cc4103581d9a20164b33060a0e7261962d85e640172ad23944b635",
           "importsFiles": [
             "aspire/critic/separate.py",
             "aspire/critic/shared.py",
@@ -8210,8 +8210,7 @@
             "aspire/judge.py"
           ],
           "path": "tests/test_wave_g26_final_hidden_callsites.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
           "hash": "36758350f1be5ce63e1116535f2047f53138bf1dd05df8db5324d90ba0b4467a",
@@ -8579,6 +8578,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -8666,7 +8685,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -8677,6 +8696,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -9061,7 +9090,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d4fec065e0d52c443b672e9c142d38266af6793d",
+    "commit": "0cde90a225d94f20cecaa31a628bc2cfddc070ff",
     "tracked": 302
   },
   "landings": [

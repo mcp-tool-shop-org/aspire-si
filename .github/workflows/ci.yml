@@ -20,7 +20,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
 
@@ -61,6 +61,8 @@ jobs:
         if: matrix.python-version == '3.12'
         with:
           node-version: 22
+          cache: 'npm'
+          cache-dependency-path: site/package-lock.json
 
       - name: Atlas check
         if: matrix.python-version == '3.12'
