@@ -1,6 +1,6 @@
 # aspire-si: how it works
 
-Mapped at 2027-01-02 from commit d4fec06 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 0cde90a by Atlas 1.28.0.
 
 ## What this is
 
@@ -8,14 +8,15 @@ ASPIRE training system (student, critic, teachers) with a training-dynamics expo
 
 9 parts, mostly Python (193 files), shell (11), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is CI, which reaches 5 parts. It publishes to PyPI. It deploys a site to GitHub Pages. People run aspire.
 
-## What changed since 2027-01-02 (4652b60)
+## What changed since 2027-01-02 (d4fec06)
 
-Nothing structural changed since 2027-01-02; 1 file added and 4 changed content.
+- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
+- 4 files changed content, across 3 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs examples/geometry_demo.py and tests/; checks aspire/ and fuzz/.
-2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+2. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`13 13 * * 5`), Friday at 13:13 UTC; or by hand. Runs no file this map can see.
 4. **Release to PyPI.** When a tag matching `v*` is pushed; or by hand. Runs no file this map can see.
 5. **aspire** (a command people run). Runs aspire/cli.py.
@@ -33,7 +34,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
