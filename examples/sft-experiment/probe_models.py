@@ -187,6 +187,7 @@ def main(argv: list[str] | None = None) -> None:  # pragma: no cover - needs mod
                 quantization_config=quant,
                 device_map={"": args.device},
                 dtype=torch.bfloat16 if args.device == "cuda" else torch.float32,
+                use_safetensors=True,
             )
             loaded[model_path] = base
         model = base

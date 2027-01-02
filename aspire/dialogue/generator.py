@@ -125,9 +125,12 @@ class DialogueGenerator:
                 history=history,
             )
 
-            # Optional per-turn evaluation
+            # Optional per-turn evaluation; skip the final turn here because the final
+            # evaluation immediately below scores the exact same response with
+            # generate_improved=True and is reused for that turn.
             turn_eval = None
-            if self.evaluate_each_turn:
+            is_last_turn = turn_num == self.max_turns - 1
+            if self.evaluate_each_turn and not is_last_turn:
                 turn_eval = await self.teacher.evaluate(
                     prompt=prompt,
                     student_response=student_reply,
@@ -155,6 +158,9 @@ class DialogueGenerator:
             generate_improved=True,
         )
         history.final_evaluation = final_evaluation
+        if self.evaluate_each_turn and history.turns:
+            history.turns[-1].evaluation = final_evaluation
+            turn_evaluations[-1] = final_evaluation
 
         return GeneratedDialogue(
             prompt=prompt,

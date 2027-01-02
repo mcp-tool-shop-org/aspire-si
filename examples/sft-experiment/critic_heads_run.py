@@ -76,6 +76,7 @@ def cache_sets(sets: dict[str, str], out: Path, source: str = "qwen") -> None:  
         revision=revision,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16),
         device_map="cuda",
+        use_safetensors=True,
     )
     model.eval()
     special = not uses_chat_template(tok)
@@ -148,7 +149,7 @@ def cache_sets(sets: dict[str, str], out: Path, source: str = "qwen") -> None:  
 def _load(cache: Path, name: str, variant: str, device: str):  # pragma: no cover - needs torch data
     import torch
 
-    d = torch.load(cache / f"{name}.{variant}.pt")
+    d = torch.load(cache / f"{name}.{variant}.pt", weights_only=True)
     mids = [m.to(device) for m in d.get("mid", [])]
     return d["pairs"], [s.to(device) for s in d["states"]], d["spans"], mids
 

@@ -68,7 +68,11 @@ tokenizer = AutoTokenizer.from_pretrained(checkpoints[-1] / "student")
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
 base = AutoModelForCausalLM.from_pretrained(
-    cfg.student.model_name_or_path, quantization_config=quant, device_map={"": "cuda"}, dtype=torch.bfloat16
+    cfg.student.model_name_or_path,
+    quantization_config=quant,
+    device_map={"": "cuda"},
+    dtype=torch.bfloat16,
+    use_safetensors=True,
 )
 names, all_states = ["base"], [states_for(base, tokenizer)]
 

@@ -22,6 +22,7 @@ async def main():
         model_name,
         device_map="auto",
         torch_dtype="auto",
+        use_safetensors=True,
     )
 
     # 2. Create a teacher with a specific persona

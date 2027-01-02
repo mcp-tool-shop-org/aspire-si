@@ -82,6 +82,7 @@ if __name__ == "__main__":
             model_name,
             device_map="auto",
             torch_dtype="auto",
+            use_safetensors=True,
         )
 
         # Use our custom Stoic teacher
