@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "54fceeca34ab3a36c327ef42735a24693176aaa8b051f10cf8e20a3d8cbed672",
+          "hash": "1e9184bf772846a4560b87375b657d1e43dbacdf10036655b211957c727f81dd",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -53,7 +53,7 @@
       "externals": 1,
       "files": [
         {
-          "hash": "39ca3234a652820b5536ac600e864c2973e62dce3befa1978f0979ee18dd42a0",
+          "hash": "33ce6f3993f32e16b953697c53f8f7cdc9e5e8c044beb9de1f4e30d08d6d5bfb",
           "importsFiles": [
             "aspire/config.py",
             "aspire/trainer.py"
@@ -1158,20 +1158,20 @@
             {
               "in": "critic_scores",
               "kind": "raise",
-              "line": 91
+              "line": 132
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 157
+              "line": 198
             },
             {
               "in": "from_checkpoint",
               "kind": "raise",
-              "line": 164
+              "line": 205
             }
           ],
-          "hash": "b2b50b5901dc65c65f3b91f813d2c1e5959a02862e31074169bc8c10435454fe",
+          "hash": "cfc153f3d1b059018cbf65783a2f3ba73405a5989a18cef46d97bf26d88324b0",
           "importsFiles": [
             "aspire/config.py",
             "aspire/critic/__init__.py",
@@ -1276,7 +1276,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 106,
+                  "line": 147,
                   "name": "eval",
                   "target": null
                 }
@@ -1318,7 +1318,7 @@
                   "via": "_device_of"
                 },
                 {
-                  "line": 106,
+                  "line": 147,
                   "name": "eval",
                   "target": null,
                   "via": "critic_scores"
@@ -2059,7 +2059,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 51,
+      "testedBy": 52,
       "unresolvedNamed": [
         {
           "path": "aspire/cli.py",
@@ -5848,40 +5848,40 @@
             {
               "in": "_get_client",
               "kind": "except",
-              "line": 870
+              "line": 929
             },
             {
               "in": "_get_client",
               "kind": "raise",
-              "line": 871
+              "line": 930
             },
             {
               "in": "_get_client",
               "kind": "except",
-              "line": 876
+              "line": 935
             },
             {
               "in": "_get_client",
               "kind": "raise",
-              "line": 877
+              "line": 936
             },
             {
               "in": "critique",
               "kind": "except",
-              "line": 938
+              "line": 997
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 980
+              "line": 1039
             },
             {
               "in": "critique",
               "kind": "raise",
-              "line": 1076
+              "line": 1135
             }
           ],
-          "hash": "33120cc87535bdfe1a7c5ec537a8a8546d527122d5c40a7d48e44b610f4d5bc2",
+          "hash": "ce61894570cd43391ec68afc052a641cf858aa565cc8dbd848d90cfc0e78d874",
           "importOrder": [
             "integrations/code/config.py",
             "integrations/code/analysis.py"
@@ -5944,35 +5944,35 @@
             {
               "in": "collect_files",
               "kind": "except",
-              "line": 240
+              "line": 247
             },
             {
               "in": "collect_from_quality_repos",
               "kind": "except",
-              "line": 270
+              "line": 280
             },
             {
               "in": "generate_training_pairs",
               "kind": "except",
-              "line": 304
+              "line": 314
             },
             {
               "in": "__getitem__",
               "kind": "raise",
-              "line": 415
+              "line": 425
             },
             {
               "in": "__iter__",
               "kind": "except",
-              "line": 456
+              "line": 466
             },
             {
               "in": "__iter__",
               "kind": "except",
-              "line": 477
+              "line": 487
             }
           ],
-          "hash": "5375cf0416a7d7cdee21c8683d0d5db98da0945118150b48d142a37c9afc3cc9",
+          "hash": "5e44697eddd3e2cbfe0d3714f3de445094ba826e10a987f6d3110539b29689d9",
           "importOrder": [
             "integrations/code/config.py",
             "integrations/code/code_teacher.py",
@@ -6311,7 +6311,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 22,
+      "testedBy": 23,
       "unresolvedSites": 0
     },
     {
@@ -6335,7 +6335,7 @@
           "path": "ASPIRE-SPEC.md"
         },
         {
-          "hash": "2d7d72107829c8b20fe8ef7819ae3bd410a7300e765dfd7e966325fe84fef207",
+          "hash": "ea500e7481479d93831d5c3e4bfb930950dc4926b0895080708ff4535d90630d",
           "path": "CHANGELOG.md"
         },
         {
@@ -6423,7 +6423,7 @@
           "path": "passport.json"
         },
         {
-          "hash": "e407b1c580d46f7a7e96c015594edfb58db345750ddcbb8d98782335e79151d7",
+          "hash": "bebb603f46a24fa39aa66e357c034e164f04b9d57f2db7555aa276ec8dde1c3a",
           "path": "pyproject.toml"
         },
         {
@@ -6431,7 +6431,7 @@
           "path": "requirements-dev.txt"
         },
         {
-          "hash": "6d6c6fffd7b855cabd1bdddd61b6409c4c1ed3b987a19593aa40007bd7faeba8",
+          "hash": "39e91a58a7f698057abe253b44c1b25c8242f44c16a7699ef424242a48acf7c5",
           "path": "uv.lock"
         }
       ],
@@ -6960,6 +6960,22 @@
           "path": "tests/integrations/code/test_code_data_extra.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_collect_files_enforces_file_and_line_byte_caps",
+            "test_performance_analyst_and_security_auditor_preserve_detection",
+            "test_performance_analyst_handles_50kb_pathological_inputs_linearly",
+            "test_security_auditor_handles_50kb_pathological_select_linearly"
+          ],
+          "hash": "f4799f461fbbe657227bb39be141703a9e0a3c36d104aff0f2ba6c7edac2848c",
+          "importsFiles": [
+            "integrations/code/code_teacher.py",
+            "integrations/code/config.py",
+            "integrations/code/data.py"
+          ],
+          "path": "tests/integrations/code/test_code_teacher_redos.py",
+          "pytestStyle": true
         },
         {
           "hash": "f1b072d38ced0dd873b2d5ce616e96d966f48c906425a7feb12aab4bcef7c1a9",
@@ -7631,6 +7647,18 @@
         },
         {
           "exports": [
+            "test_final_hidden_preserves_outer_forward_for_prompt_learning_peft",
+            "test_final_hidden_unwraps_peft_lora_without_computing_logits"
+          ],
+          "hash": "7ec0198048e8cc3b3134a6d8ff3f4c5e90c0114b0bb22f1ee5f589e7cc44391c",
+          "importsFiles": [
+            "aspire/judge.py"
+          ],
+          "path": "tests/test_gg12_final_hidden.py",
+          "pytestStyle": true
+        },
+        {
+          "exports": [
             "fake_judge"
           ],
           "hash": "e1457c44bfcc92f655fa2dcf77f3a54dfb167c78c9d5fd2414a28363c7f3fa73",
@@ -7902,7 +7930,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "7a622eaf7448cc30af0780caa530e4acd6b256a8f24e7c5d2105d4e2d08c856b",
+          "hash": "7186c532f6a1110a2fa82dcdc660a90e77b73ed75f25959d172dc5b6c075c25d",
           "importOrder": [
             "aspire/trainer.py",
             "aspire/config.py",
@@ -8327,7 +8355,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 86
+          "files": 88
         },
         {
           "boundary": "integrations",
@@ -8394,7 +8422,7 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 86,
+          "files": 88,
           "job": "ci",
           "runner": "pytest",
           "step": "Run tests with coverage"
@@ -8942,8 +8970,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cec0f994a19ad0c1f5deffefd8d7c81172eb8b47",
-    "tracked": 298
+    "commit": "31968defe5cd600446f5e01f9f23f82f9a132654",
+    "tracked": 300
   },
   "landings": [
     {
@@ -9561,6 +9589,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 88,
+  "testFiles": 90,
   "unassigned": []
 }
